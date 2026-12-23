@@ -146,6 +146,11 @@ button{font-family:inherit}
 .wbook .w:not(.got)::before{content:"🔒";position:absolute;font-size:18px}
 .wbook .w{position:relative}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.book{scroll-behavior:auto}}
+
+.book{overflow-y:hidden}
+.nav{position:sticky;bottom:0;z-index:30;padding:14px 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(to top,var(--desk) 72%,transparent)}
+.top .home{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.top .home:hover{filter:brightness(1.06)}
 .lsay{display:none!important}
 </style>
 </head>
@@ -164,6 +169,7 @@ button{font-family:inherit}
 <span class="chip" id="stars">⭐ 0/10</span>
 <button class="chip snd" id="snd" type="button" aria-pressed="true" aria-label="Âm thanh">🔊</button>
 <span class="chip" id="where">Bìa</span>
+<a class="chip home" id="home" href="./">🏠 Tủ truyện</a>
 </header>
 <main class="book" id="book" tabindex="-1"></main>
 <nav class="nav" aria-label="Lật trang">
@@ -623,11 +629,11 @@ const PAGES=[
 
 const EN=[];
 /* ---------- build the book ---------- */
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s).replace(/ ([!?:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg=(name,label)=>`<svg viewBox="0 0 800 500" role="img" aria-label="${esc(label)}">${SCENES[name]()}</svg>`;
 const bub=(b,k,i)=>`<div${i!=null?` data-k="b${i}_${k}" role="button" tabindex="0"`:''} class="b${b.tail?' '+b.tail:''}${b.shout?' shout':''}" style="left:${b.x}%;top:${b.y}%;max-width:${b.w}%">${esc(b.t)}</div>`;
 const WORDS=PAGES.map((p,i)=>(typeof EN!=='undefined'&&EN[i])||p.en||[]);
-const AUD={"n0":"fr15e642d3af","f0_0":"fraf0476c405","b0_0":"fr1f00473d8b","b0_1":"fr28db248538","w:se lever":"fr717e340525","w:un réveil":"fr10f0937188","w:un rideau":"frb4e988aaf1","n1":"fr5e72f71ced","f1_2":"fr1db102ebb8","b1_0":"frb105458563","w:se brosser les dents":"fr3265d27ab8","w:le dentifrice":"fr88446724e0","w:un lavabo":"frfa2fe96da0","n2":"fr8179858827","f2_1":"fr5cbd6450d7","b2_0":"fr2537dfb3b3","w:le petit déjeuner":"frdd2d926956","w:la confiture":"fr28ddc05c46","w:avoir faim":"fr95bb2e18bd","n3":"fraaa4708574","f3_2":"frc3d413ff0b","b3_0":"fr66751374de","b3_1":"fr695d9edde8","w:traverser":"fr22119f419a","w:attendre":"fr4a08674a7e","w:un passage piéton":"fr18afa9a233","n4":"fr19d7dca885","f4_0":"fr4e2b75f912","b4_0":"frfa2788ca6d","b4_1":"fra392837723","w:après-demain":"fr15e19e37c9","w:lever la main":"fr58c55e5d9a","w:une réponse":"frbf599dd8f2","n5":"fr90d030218c","f5_1":"fr088284c680","b5_0":"fr32ce4056f6","w:goûter":"fr9ff3f31325","w:un morceau":"fra48c6c8205","w:la cantine":"fr5c0452e59a","n6":"frbabf53039c","f6_2":"fr16d0db03dc","b6_0":"fr1ef986c511","w:la récréation":"fr38716ff9a5","w:tout seul":"frac612f414b","w:avec nous":"frf71fc01b94","n7":"fra5571b020c","f7_0":"fr5e2a48ce58","b7_0":"fre673e22fac","w:les devoirs":"frb18c33229d","w:une feuille":"fredd50d1db3","w:un feutre":"frab4edb715c","n8":"fr79f74385ae","f8_1":"frdfa6aca907","b8_0":"fre8ca7c0578","b8_1":"fre6ff3cc105","w:d’abord":"fr3acae09b56","w:ensuite":"fr5ff53ee50b","w:enfin":"fr389dbfe0c6","n9":"fr70c95afa55","f9_2":"frd46f68d052","b9_0":"fr75f65593ab","b9_1":"frba640833ec","w:se coucher":"fr7c910c5985","w:un rêve":"fr957eff41ce","w:moins le quart":"fr01be4946c0"};
+const AUD={"n0":[0,104832],"f0_0":[104832,5328],"b0_0":[110160,6912],"b0_1":[117072,5904],"w:se lever":[122976,4608],"w:un réveil":[127584,5184],"w:un rideau":[132768,4320],"n1":[137088,132624],"f1_2":[269712,17424],"b1_0":[287136,7056],"w:se brosser les dents":[294192,6624],"w:le dentifrice":[300816,6768],"w:un lavabo":[307584,4608],"n2":[312192,97776],"f2_1":[409968,7344],"b2_0":[417312,6192],"w:le petit déjeuner":[423504,6336],"w:la confiture":[429840,6336],"w:avoir faim":[436176,4896],"n3":[441072,114048],"f3_2":[555120,11232],"b3_0":[566352,5760],"b3_1":[572112,7632],"w:traverser":[579744,4752],"w:attendre":[584496,4320],"w:un passage piéton":[588816,7488],"n4":[596304,112752],"f4_0":[709056,4896],"b4_0":[713952,5472],"b4_1":[719424,14256],"w:après-demain":[733680,4896],"w:lever la main":[738576,5472],"w:une réponse":[744048,5616],"n5":[749664,101664],"f5_1":[851328,14112],"b5_0":[865440,7632],"w:goûter":[873072,3888],"w:un morceau":[876960,4752],"w:la cantine":[881712,5184],"n6":[886896,101376],"f6_2":[988272,7632],"b6_0":[995904,7632],"w:la récréation":[1003536,6048],"w:tout seul":[1009584,4320],"w:avec nous":[1013904,4464],"n7":[1018368,117360],"f7_0":[1135728,11664],"b7_0":[1147392,11664],"w:les devoirs":[1159056,5184],"w:une feuille":[1164240,4752],"w:un feutre":[1168992,4320],"n8":[1173312,109008],"f8_1":[1282320,6480],"b8_0":[1288800,5184],"b8_1":[1293984,4608],"w:d’abord":[1298592,4176],"w:ensuite":[1302768,4608],"w:enfin":[1307376,3600],"n9":[1310976,104112],"f9_2":[1415088,7920],"b9_0":[1423008,7776],"b9_1":[1430784,6192],"w:se coucher":[1436976,5040],"w:un rêve":[1442016,4752],"w:moins le quart":[1446768,5472]};const PACK='audio/francais-une-journee.mp3';const PACKLEN=1452240;
 const ENS=[];
 const ensBlock=i=>{const e=ENS[i];return e?`<details class="ens"><summary>🇺🇸 Truyện bằng tiếng Anh</summary><p lang="en">${esc(e.s)}</p><p lang="en"><b>${esc(e.q)}</b></p><p lang="en">${e.o.map((o,j)=>'ABC'[j]+'. '+esc(o)).join('<br>')}</p></details>`:''};
 const CREDIT=Object.keys(AUD).length?'<p class="credit">🔊 Giọng đọc tiếng Pháp do máy tạo: Supertonic 3, giọng nữ.</p>':'';
@@ -790,6 +796,23 @@ if(HAS_AUD)document.documentElement.classList.add('has-aud');
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 const au=new Audio();au.preload='auto';
 let auQ=[],auTok=0,unlocked=false,fbTimer=0;
+/* all clips of the book sit back to back in one mp3 (PACK); AUD gives each clip's [byte offset, length] */
+let pack=null,packP=null,base=0;const clipU={};
+/* a host may put a tag in front of the file (e.g. content credentials), so the clips start at
+   size - PACKLEN; check that an mp3 frame starts there, else at 0, else at the first frame found */
+async function findBase(b){
+  const n=Math.min(b.size,65536),h=new Uint8Array(await b.slice(0,n).arrayBuffer());
+  const fr=x=>x>=0&&x+1<n&&h[x]===255&&(h[x+1]&224)===224;
+  const t=b.size-PACKLEN;if(fr(t))return t;if(fr(0))return 0;
+  for(let i=0;i+1<n;i++)if(fr(i))return i;
+  return Math.max(t,0);
+}
+function loadPack(){
+  if(!packP&&HAS_AUD)packP=fetch(PACK).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(async b=>{base=await findBase(b);pack=b}).catch(()=>{packP=null});
+  return packP;
+}
+if(HAS_AUD)loadPack();
+function clipURL(c){const k=c.join('_');return clipU[k]||(clipU[k]=URL.createObjectURL(pack.slice(base+c[0],base+c[0]+c[1],'audio/mpeg')))}
 const SILENT='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABQAAAqAAbW1tbW1tbW1tbW1tbW1tbW1tbZKSkpKSkpKSkpKSkpKSkpKSkpKStra2tra2tra2tra2tra2tra2trbb29vb29vb29vb29vb29vb29vb2///////////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQDYAAAAAAAAAKgvT9wHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
 function unlock(){
   if(unlocked||!HAS_AUD)return;unlocked=true;
@@ -802,17 +825,13 @@ function hush(){
   if(speakBtn){speakBtn.classList.remove('on');speakBtn=null}
   if(TTS)try{speechSynthesis.cancel()}catch(e){}
 }
-const CLIP={"fr15e642d3af":[0,104832],"fraf0476c405":[104832,5328],"fr1f00473d8b":[110160,6912],"fr28db248538":[117072,5904],"fr717e340525":[122976,4608],"fr10f0937188":[127584,5184],"frb4e988aaf1":[132768,4320],"fr5e72f71ced":[137088,132624],"fr1db102ebb8":[269712,17424],"frb105458563":[287136,7056],"fr3265d27ab8":[294192,6624],"fr88446724e0":[300816,6768],"frfa2fe96da0":[307584,4608],"fr8179858827":[312192,97776],"fr5cbd6450d7":[409968,7344],"fr2537dfb3b3":[417312,6192],"frdd2d926956":[423504,6336],"fr28ddc05c46":[429840,6336],"fr95bb2e18bd":[436176,4896],"fraaa4708574":[441072,114048],"frc3d413ff0b":[555120,11232],"fr66751374de":[566352,5760],"fr695d9edde8":[572112,7632],"fr22119f419a":[579744,4752],"fr4a08674a7e":[584496,4320],"fr18afa9a233":[588816,7488],"fr19d7dca885":[596304,112752],"fr4e2b75f912":[709056,4896],"frfa2788ca6d":[713952,5472],"fra392837723":[719424,14256],"fr15e19e37c9":[733680,4896],"fr58c55e5d9a":[738576,5472],"frbf599dd8f2":[744048,5616],"fr90d030218c":[749664,101664],"fr088284c680":[851328,14112],"fr32ce4056f6":[865440,7632],"fr9ff3f31325":[873072,3888],"fra48c6c8205":[876960,4752],"fr5c0452e59a":[881712,5184],"frbabf53039c":[886896,101376],"fr16d0db03dc":[988272,7632],"fr1ef986c511":[995904,7632],"fr38716ff9a5":[1003536,6048],"frac612f414b":[1009584,4320],"frf71fc01b94":[1013904,4464],"fra5571b020c":[1018368,117360],"fr5e2a48ce58":[1135728,11664],"fre673e22fac":[1147392,11664],"frb18c33229d":[1159056,5184],"fredd50d1db3":[1164240,4752],"frab4edb715c":[1168992,4320],"fr79f74385ae":[1173312,109008],"frdfa6aca907":[1282320,6480],"fre8ca7c0578":[1288800,5184],"fre6ff3cc105":[1293984,4608],"fr3acae09b56":[1298592,4176],"fr5ff53ee50b":[1302768,4608],"fr389dbfe0c6":[1307376,3600],"fr70c95afa55":[1310976,104112],"frd46f68d052":[1415088,7920],"fr75f65593ab":[1423008,7776],"frba640833ec":[1430784,6192],"fr7c910c5985":[1436976,5040],"fr957eff41ce":[1442016,4752],"fr01be4946c0":[1446768,5472]};
-let PACK=null,packP=null,clipUrl='';
-const loadPack=()=>packP||(packP=fetch('audio/tap51.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{const u=new Uint8Array(b);PACK=u[0]===73&&u[1]===68&&u[2]===51?b.slice(10+(u[6]<<21|u[7]<<14|u[8]<<7|u[9])):b/* bỏ qua thẻ ID3 đầu tệp nếu có */}).catch(()=>{packP=null;throw 0}));
-loadPack().catch(()=>{});
-const clipSrc=id=>{if(clipUrl)URL.revokeObjectURL(clipUrl);const [o,l]=CLIP[id];return clipUrl=URL.createObjectURL(new Blob([PACK.slice(o,o+l)],{type:'audio/mpeg'}))};
+function auEnd(){if(speakBtn){speakBtn.classList.remove('on');speakBtn=null}}
 function auNext(tok){
-  if(tok===auTok&&auQ.length&&!PACK){loadPack().then(()=>auNext(tok),()=>{if(tok===auTok)hush()});return}
   if(tok!==auTok)return;
-  const id=auQ.shift();
-  if(!id){if(speakBtn){speakBtn.classList.remove('on');speakBtn=null}return}
-  au.src=clipSrc(id);
+  const c=auQ.shift();
+  if(!c)return auEnd();
+  if(!pack){const p=loadPack();if(!p)return auEnd();auQ.unshift(c);p.then(()=>{if(tok!==auTok)return;if(pack)auNext(tok);else auEnd()});return}
+  au.src=clipURL(c);
   try{const p=au.play();if(p&&p.catch)p.catch(()=>{if(tok===auTok)auNext(tok)})}catch(e){auNext(tok)}
 }
 au.addEventListener('ended',()=>{if(au.src.startsWith('data:'))return;const t=auTok;setTimeout(()=>auNext(t),160)});
@@ -873,12 +892,15 @@ book.addEventListener('click',ev=>{
 let cur=0;
 const go=i=>{i=Math.max(0,Math.min(TOTAL-1,i));book.scrollTo({left:i*book.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 function sync(){
-  const was=cur;cur=Math.round(book.scrollLeft/Math.max(1,book.clientWidth));if(was!==cur)hush();
+  const was=cur;cur=Math.round(book.scrollLeft/Math.max(1,book.clientWidth));if(was!==cur)hush();fit();
   document.getElementById('prev').disabled=cur===0;
   document.getElementById('next').disabled=cur===TOTAL-1;
   document.getElementById('where').textContent=cur===0?'Bìa':cur===TOTAL-1?'Giấy khen':`Trang ${cur}/${N}`;
   dots.querySelectorAll('.dot').forEach((d,i)=>{d.classList.toggle('on',i===cur);d.setAttribute('aria-current',i===cur?'page':'false')});
 }
+function fit(){const p=all[cur];if(p)book.style.height=p.offsetHeight+'px'}
+try{const ro=new ResizeObserver(()=>fit());all.forEach(p=>ro.observe(p))}catch(e){}
+addEventListener('resize',fit);fit();
 let tick;book.addEventListener('scroll',()=>{cancelAnimationFrame(tick);tick=requestAnimationFrame(sync)},{passive:true});
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-go]');if(t)go(+t.dataset.go)});
 document.getElementById('prev').addEventListener('click',()=>go(cur-1));
