@@ -104,7 +104,7 @@ button{font-family:inherit}
 .finale .btn{justify-self:start}
 .finale .x{position:absolute;top:8px;right:10px;width:36px;height:36px;border-radius:50%;border:2.5px solid #4a3542;background:#fff;color:#4a3542;font:800 20px/1 Nunito,system-ui,sans-serif;cursor:pointer}
 .say{display:none;align-items:center;gap:6px;margin:0 0 10px;font:800 15px/1 "Baloo 2",system-ui,sans-serif;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
-.tts-vi .say{display:inline-flex}
+.tts-vi .say,.has-aud .say{display:inline-flex}
 .say.on{background:#fff3a8}
 .enw{margin-top:10px;padding-top:10px;border-top:2.5px dashed var(--ink)}
 .enw h4{margin:0 0 6px;font:800 17px/1.2 "Baloo 2",system-ui,sans-serif}
@@ -115,7 +115,17 @@ button{font-family:inherit}
 .w b{font:800 17px/1 "Baloo 2",system-ui,sans-serif}
 .w small{font-size:13px;opacity:.8}
 .wh{display:none;margin:6px 0 0;font-size:13px;opacity:.75}
-.tts-en .wh{display:block}
+.tts-en .wh,.has-aud .wh{display:block}
+.lsay{display:inline-grid;place-items:center;width:36px;height:36px;margin-left:8px;vertical-align:middle;border-radius:50%;border:2.5px solid var(--ink);background:#fff;color:var(--ink);font-size:17px;line-height:1;cursor:pointer;box-shadow:0 2px 0 var(--ink)}
+.lsay.on{background:#fff3a8}
+.scene .b[data-k]{cursor:pointer;pointer-events:auto;transition:transform .15s}
+.scene .b[data-k]:active{transform:scale(1.06)}
+.scene .b.on{box-shadow:0 0 0 3px #ff8fb1,0 0 14px #ffd23f}
+.credit{margin:8px 0 0;font-size:12.5px;line-height:1.35;opacity:.78}
+.say+.say{margin-left:6px}
+.ens{margin:-2px 0 12px;border:2px dashed #9ec9f0;border-radius:14px;background:#f3f9ff;padding:6px 12px;font-size:15.5px;line-height:1.45}
+.ens summary{cursor:pointer;font:800 15px/1.6 "Baloo 2",system-ui,sans-serif;color:#2f6fb0}
+.ens p{margin:6px 0}
 .album,.wbook{margin-top:16px;border:2.5px solid var(--ink);border-radius:18px;padding:12px 14px 14px}
 .album{background:#fff3f8}
 .wbook{background:#eefaf4}
@@ -579,7 +589,7 @@ const PAGES=[
   [bb('Ôi, chú rùa kìa!',4,8,22)],
   [['Mặc kệ, túi ni lông của người khác.','Rùa biển có thể ăn nhầm túi ni lông vì tưởng là sứa.'],['Nhờ bố nhặt túi lên, bỏ vào thùng rác.','Đúng rồi! Con đã giúp chú rùa và biển sạch hơn.'],['Ném thêm đồ xuống nước cho rùa chơi.','Đồ vứt xuống biển làm hại các con vật dưới nước.']],1,
   ['Không vứt rác xuống biển, sông, hồ.','Rùa biển hay ăn nhầm túi ni lông.','Đi chơi xong mang rác về hoặc bỏ đúng thùng.'],
-  [['sea turtle','rùa biển','🐢'],['ocean','đại dương','🌊'],['rubbish','rác','🚯']]),
+  [['sea turtle','rùa biển','🐢'],['ocean','đại dương','🌊'],['trash','rác','🚯']]),
  pg('plant','Cùng bố trồng cây','Bố và Bơ trồng một cây non trước nhà. Bơ hỏi vì sao phải trồng cây.','Vì sao chúng ta nên trồng cây?',
   [bb('Vì sao phải trồng cây hả bố?',4,4,32)],
   [['Cây cho bóng mát, cho không khí trong lành.','Chính xác! Cây nhả khí ô-xi để chúng ta thở.'],['Để cây chắn hết đường đi.','Trồng cây đúng chỗ thì không chắn đường đâu.'],['Để hái hết lá chơi.','Lá giúp cây sống và lớn lên đấy.']],0,
@@ -616,8 +626,12 @@ const EN=[];
 /* ---------- build the book ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg=(name,label)=>`<svg viewBox="0 0 800 500" role="img" aria-label="${esc(label)}">${SCENES[name]()}</svg>`;
-const bub=b=>`<div class="b${b.tail?' '+b.tail:''}${b.shout?' shout':''}" style="left:${b.x}%;top:${b.y}%;max-width:${b.w}%">${esc(b.t)}</div>`;
+const bub=(b,k,i)=>`<div${i!=null?` data-k="b${i}_${k}" role="button" tabindex="0"`:''} class="b${b.tail?' '+b.tail:''}${b.shout?' shout':''}" style="left:${b.x}%;top:${b.y}%;max-width:${b.w}%">${esc(b.t)}</div>`;
 const WORDS=PAGES.map((p,i)=>(typeof EN!=='undefined'&&EN[i])||p.en||[]);
+const AUD={"w:bicycle":[0,4032],"w:both sides":[4032,5112],"w:dig":[9144,3072],"w:electricity":[12216,5112],"w:enough":[17328,3672],"w:flower":[21000,3912],"w:forest":[24912,4152],"w:full":[29064,3432],"w:leftovers":[32496,5232],"w:light":[37728,3432],"w:new":[41160,3072],"w:ocean":[44232,3672],"w:old":[47904,3432],"w:paper":[51336,3672],"w:park":[55008,3312],"w:pencil case":[58320,5232],"w:pick":[63552,2952],"w:plant":[66504,3672],"w:plastic bottle":[70176,5472],"w:recycle":[75648,4392],"w:save water":[80040,4992],"w:sea turtle":[85032,4632],"w:smoke":[89664,3912],"w:switch":[93576,3672],"w:tap":[97248,3432],"w:trash":[100680,3792],"w:trash can":[104472,4872],"w:tree":[109344,3312],"w:turn off":[112656,4272],"w:walk":[116928,3312]};const PACK='audio/bao-ve-trai-dat.mp3';const PACKLEN=120240;
+const ENS=[];
+const ensBlock=i=>{const e=ENS[i];return e?`<details class="ens"><summary>🇺🇸 Truyện bằng tiếng Anh</summary><p lang="en">${esc(e.s)}</p><p lang="en"><b>${esc(e.q)}</b></p><p lang="en">${e.o.map((o,j)=>'ABC'[j]+'. '+esc(o)).join('<br>')}</p></details>`:''};
+const CREDIT=Object.keys(AUD).length?'<p class="credit">🔊 Giọng đọc: tiếng Anh Mỹ Kokoro-82M, giọng af_sarah (Apache 2.0). Phần tiếng Việt dùng giọng đọc có sẵn trên máy.</p>':'';
 const wchip=(w,i)=>`<button class="w" type="button" data-en="${esc(w[0])}" data-p="${i}"><span class="em" aria-hidden="true">${w[2]||'🔤'}</span><span class="tx"><b lang="en">${esc(w[0])}</b><small>${esc(w[1])}</small></span></button>`;
 const enw=i=>WORDS[i].length?`<div class="enw"><h4>🎁 Quà tiếng Anh: ${WORDS[i].length} từ mới</h4><div class="ws">${WORDS[i].map(w=>wchip(w,i)).join('')}</div><p class="wh">Chạm vào từ để nghe đọc tiếng Anh.</p></div>`:'';
 const N=PAGES.length;
@@ -626,17 +640,17 @@ const cover=`<section class="pg" id="bia"><article class="sheet"><div class="bod
 <ul class="cast"><li><b>May</b>, 7 tuổi: chị cả, hay suy nghĩ, thích tìm hiểu.</li><li><b>Bơ</b>, 6 tuổi: em trai hiếu động, tò mò mọi thứ.</li><li><b>Jun</b>, 2 tuổi: em gái út bé xíu, lúc nào cũng đòi theo anh chị.</li></ul>
 <button class="btn" type="button" data-go="1">Mở trang 1 ›</button></div></div></article></section>`;
 const pages=PAGES.map((p,i)=>`<section class="pg" id="trang-${i+1}" data-i="${i}"><article class="sheet"><header class="ph"><span class="no">${i+1}</span><h2>${esc(p.title)}</h2></header>
-<div class="body"><figure class="scene">${svg(p.scene,p.title)}${p.bubbles.map(bub).join('')}</figure>
-<div class="quiz"><button class="say" type="button" data-say="${i}"><span aria-hidden="true">🔊</span> Nghe kể</button><p class="story">${esc(p.story)}</p><h3 class="q">${esc(p.q||'Bạn sẽ làm gì?')}</h3>
+<div class="body"><figure class="scene">${svg(p.scene,p.title)}${p.bubbles.map((b,k)=>bub(b,k,i)).join('')}</figure>
+<div class="quiz"><button class="say" type="button" data-say="${i}"><span aria-hidden="true">🔊</span> Nghe kể</button>${AUD['e'+i]?`<button class="say" type="button" data-sayen="${i}"><span aria-hidden="true">🇺🇸</span> Nghe tiếng Anh</button>`:''}<p class="story">${esc(p.story)}</p>${ensBlock(i)}<h3 class="q">${esc(p.q||'Bạn sẽ làm gì?')}</h3>
 ${p.opts.map((o,j)=>`<button class="opt" type="button" data-p="${i}" data-o="${j}"><span class="k">${'ABC'[j]}</span><span>${esc(o[0])}</span></button>`).join('')}
-<p class="fb" aria-live="polite"></p><div class="lesson" hidden><h3>⭐ ${esc(p.lt||'Bài học')}</h3><ul>${p.lesson.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>${enw(i)}</div></div></div></article></section>`).join('');
+<p class="fb" aria-live="polite"></p><div class="lesson" hidden><h3>⭐ ${esc(p.lt||'Bài học')}${(AUD['l'+i]||'speechSynthesis' in window)?`<button class="lsay" type="button" data-i="${i}" aria-label="Nghe bài học">🔊</button>`:''}</h3><ul>${p.lesson.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>${enw(i)}</div></div></div></article></section>`).join('');
 const NW=WORDS.reduce((a,w)=>a+w.length,0);
 const album=`<div class="album"><h3>📒 Album sticker <span class="cnt" id="albn">0/${N}</span></h3><p>Mỗi câu trả lời đúng mở một sticker. Chạm vào sticker để mở lại trang đó.</p><div class="stks">${PAGES.map((p,i)=>`<button class="stk" type="button" data-go="${i+1}" data-k="${i}" aria-label="Trang ${i+1}: ${esc(p.title)}"><span class="pic"><svg viewBox="0 0 800 500" aria-hidden="true">${SCENES[p.scene]()}</svg></span><span class="cap">${i+1}. ${esc(p.title)}</span></button>`).join('')}</div></div>`;
 const wbook=NW?`<div class="wbook"><h3>🔤 Sổ từ tiếng Anh <span class="cnt" id="wbn">0/${NW}</span></h3><p>Trả lời đúng mỗi trang để mở từ mới. Chạm vào từ đã mở để nghe đọc.</p><div class="ws">${WORDS.map((ws,i)=>ws.map(w=>wchip(w,i)).join('')).join('')}</div></div>`:'';
 const end=`<section class="pg" id="giay-khen"><article class="sheet"><div class="body"><figure class="scene">${svg('end','May, Bơ, Jun ăn mừng bên ngôi sao lớn')}</figure>
 <div class="intro"><p class="big">Giấy khen</p><h3 id="endline">Con đã sưu tầm được 0/${N} ngôi sao!</h3><p>Con đã biết bảo vệ Trái Đất trong ${N} tình huống. Bố mẹ rất tự hào về con!</p>
 <button class="btn" type="button" id="again">Đọc lại từ đầu</button>
-<div class="parent"><h3>Dành cho bố mẹ</h3><p>Cùng con làm "thanh tra năng lượng" trong một tuần: con nhắc cả nhà tắt đèn, khóa vòi nước. Mỗi lần nhắc đúng, con được một sticker.</p></div></div></div>${album}${wbook}</article></section>`;
+<div class="parent"><h3>Dành cho bố mẹ</h3><p>Cùng con làm "thanh tra năng lượng" trong một tuần: con nhắc cả nhà tắt đèn, khóa vòi nước. Mỗi lần nhắc đúng, con được một sticker.</p>${CREDIT}</div></div></div>${album}${wbook}</article></section>`;
 const book=document.getElementById('book');
 book.innerHTML=cover+pages+end;
 const all=[...book.children],TOTAL=all.length;
@@ -771,7 +785,61 @@ function voices(){
 }
 if(TTS){voices();try{speechSynthesis.addEventListener('voiceschanged',voices)}catch(e){}setTimeout(voices,700);setTimeout(voices,2500)}
 const voiceFor=lang=>{const L=lang.toLowerCase();return VO.find(v=>(v.lang||'').toLowerCase().replace('_','-')===L)||VO.find(v=>(v.lang||'').toLowerCase().startsWith(L.slice(0,2)))};
-function hush(){if(speakBtn){speakBtn.classList.remove('on');speakBtn=null}if(TTS)try{speechSynthesis.cancel()}catch(e){}}
+/* recorded voice: one <audio> for the whole book, a queue of clips */
+const HAS_AUD=Object.keys(AUD).length>0;
+if(HAS_AUD)document.documentElement.classList.add('has-aud');
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+const au=new Audio();au.preload='auto';
+let auQ=[],auTok=0,unlocked=false,fbTimer=0;
+/* all clips of the book sit back to back in one mp3 (PACK); AUD gives each clip's [byte offset, length] */
+let pack=null,packP=null,base=0;const clipU={};
+/* a host may put a tag in front of the file (e.g. content credentials), so the clips start at
+   size - PACKLEN; check that an mp3 frame starts there, else at 0, else at the first frame found */
+async function findBase(b){
+  const n=Math.min(b.size,65536),h=new Uint8Array(await b.slice(0,n).arrayBuffer());
+  const fr=x=>x>=0&&x+1<n&&h[x]===255&&(h[x+1]&224)===224;
+  const t=b.size-PACKLEN;if(fr(t))return t;if(fr(0))return 0;
+  for(let i=0;i+1<n;i++)if(fr(i))return i;
+  return Math.max(t,0);
+}
+function loadPack(){
+  if(!packP&&HAS_AUD)packP=fetch(PACK).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(async b=>{base=await findBase(b);pack=b}).catch(()=>{packP=null});
+  return packP;
+}
+if(HAS_AUD)loadPack();
+function clipURL(c){const k=c.join('_');return clipU[k]||(clipU[k]=URL.createObjectURL(pack.slice(base+c[0],base+c[0]+c[1],'audio/mpeg')))}
+const SILENT='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABQAAAqAAbW1tbW1tbW1tbW1tbW1tbW1tbZKSkpKSkpKSkpKSkpKSkpKSkpKStra2tra2tra2tra2tra2tra2trbb29vb29vb29vb29vb29vb29vb2///////////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQDYAAAAAAAAAKgvT9wHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
+function unlock(){
+  if(unlocked||!HAS_AUD)return;unlocked=true;
+  if(au.src&&!au.paused)return;
+  try{au.src=SILENT;const p=au.play();if(p&&p.catch)p.catch(()=>{unlocked=false})}catch(e){unlocked=false}
+}
+['pointerdown','touchend','keydown'].forEach(t=>document.addEventListener(t,unlock,{capture:true,passive:true}));
+function hush(){
+  clearTimeout(fbTimer);auQ=[];auTok++;try{au.pause()}catch(e){}
+  if(speakBtn){speakBtn.classList.remove('on');speakBtn=null}
+  if(TTS)try{speechSynthesis.cancel()}catch(e){}
+}
+function auEnd(){if(speakBtn){speakBtn.classList.remove('on');speakBtn=null}}
+function auNext(tok){
+  if(tok!==auTok)return;
+  const c=auQ.shift();
+  if(!c)return auEnd();
+  if(!pack){const p=loadPack();if(!p)return auEnd();auQ.unshift(c);p.then(()=>{if(tok!==auTok)return;if(pack)auNext(tok);else auEnd()});return}
+  au.src=clipURL(c);
+  try{const p=au.play();if(p&&p.catch)p.catch(()=>{if(tok===auTok)auNext(tok)})}catch(e){auNext(tok)}
+}
+au.addEventListener('ended',()=>{if(au.src.startsWith('data:'))return;const t=auTok;setTimeout(()=>auNext(t),160)});
+au.addEventListener('error',()=>{if(au.src.startsWith('data:'))return;auNext(auTok)});
+function play(keys,btn){
+  const ids=keys.map(k=>AUD[k]).filter(Boolean);
+  if(!ids.length)return false;
+  const was=speakBtn;hush();
+  if(btn&&was===btn)return true;
+  auQ=ids;unlocked=true;
+  if(btn){speakBtn=btn;btn.classList.add('on')}
+  auNext(auTok);return true;
+}
 function say(text,lang,rate,btn){
   if(!TTS)return;
   const was=speakBtn;hush();
@@ -783,11 +851,34 @@ function say(text,lang,rate,btn){
     speechSynthesis.speak(u);
   }catch(e){}
 }
+/* after an answer: read its hint, then the lesson when it is right (sound chip on) */
+/* public build: only US-English clips are recorded; the rest uses the device's Vietnamese voice */
+const lessonTxt=i=>[].concat(PAGES[i].lesson||[]).join(' ');
+function sayKey(k,el){
+  let m=/^b(\d+)_(\d+)$/.exec(k);if(m){const b=PAGES[+m[1]].bubbles[+m[2]];if(b)say(b.t,'vi-VN',.95,el);return}
+  m=/^l(\d+)$/.exec(k);if(m)say(lessonTxt(+m[1]),'vi-VN',.95,el);
+}
+function voiceFb(i,j,ok){
+  if(!sound)return;
+  const keys=j===ok?[`f${i}_${j}`,`l${i}`]:[`f${i}_${j}`];
+  hush();fbTimer=setTimeout(()=>{if(keys.every(k=>AUD[k]))play(keys,null);else say(PAGES[i].opts[j][1]+(j===ok?'. '+lessonTxt(i):''),'vi-VN',.95,null)},j===ok?650:180);
+}
+addEventListener('pagehide',hush);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
 book.addEventListener('click',ev=>{
   const s=ev.target.closest('.say');
-  if(s){const p=PAGES[+s.dataset.say];say(`${p.story} ${p.q||'Bạn sẽ làm gì?'} ${p.opts.map((o,j)=>'ABC'[j]+'. '+o[0]).join(' ')}`,'vi-VN',.95,s);return}
+  if(s&&s.dataset.sayen!=null){play([`e${s.dataset.sayen}`],s);return}
+  if(s){const i=+s.dataset.say,p=PAGES[i];if(!play([`n${i}`],s))say(`${p.story} ${p.q||'Bạn sẽ làm gì?'} ${p.opts.map((o,j)=>'ABC'[j]+'. '+o[0]).join(' ')}`,'vi-VN',.95,s);return}
+  const l=ev.target.closest('.lsay');
+  if(l){const k=`l${l.dataset.i}`;if(!play([k],l))sayKey(k,l);return}
+  const bb=ev.target.closest('.b[data-k]');
+  if(bb){if(!play([bb.dataset.k],bb))sayKey(bb.dataset.k,bb);return}
   const w=ev.target.closest('.w');
-  if(w&&!w.disabled){say(w.dataset.en,'en-GB',.8,null);if(!RM.matches)w.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:300})}
+  if(w&&!w.disabled){if(!play(['w:'+w.dataset.en.trim().toLowerCase()],null))say(w.dataset.en,'en-US',.8,null);if(!RM.matches)w.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:300})}
+});
+book.addEventListener('keydown',ev=>{
+  const bb=ev.target.closest&&ev.target.closest('.b[data-k]');
+  if(bb&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();if(!play([bb.dataset.k],bb))sayKey(bb.dataset.k,bb)}
 });
 book.addEventListener('click',ev=>{
   const b=ev.target.closest('.opt');if(!b)return;
@@ -795,6 +886,7 @@ book.addEventListener('click',ev=>{
   if(j===p.ok){if(!st.solved.includes(i))st.solved.push(i)}else{st.wrong[i]=[...new Set([...(st.wrong[i]||[]),j])]}
   save();const {fb}=paint(i,j===p.ok);fb.textContent=p.opts[j][1];fb.className='fb '+(j===p.ok?'good':'bad');tally();
   if(j===p.ok)celebrate(b,fresh);else wobble(b);
+  voiceFb(i,j,p.ok);
 });
 
 /* ---------- paging ---------- */

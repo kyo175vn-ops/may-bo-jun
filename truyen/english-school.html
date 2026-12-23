@@ -104,7 +104,7 @@ button{font-family:inherit}
 .finale .btn{justify-self:start}
 .finale .x{position:absolute;top:8px;right:10px;width:36px;height:36px;border-radius:50%;border:2.5px solid #4a3542;background:#fff;color:#4a3542;font:800 20px/1 Nunito,system-ui,sans-serif;cursor:pointer}
 .say{display:none;align-items:center;gap:6px;margin:0 0 10px;font:800 15px/1 "Baloo 2",system-ui,sans-serif;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
-.tts-vi .say{display:inline-flex}
+.tts-vi .say,.has-aud .say{display:inline-flex}
 .say.on{background:#fff3a8}
 .enw{margin-top:10px;padding-top:10px;border-top:2.5px dashed var(--ink)}
 .enw h4{margin:0 0 6px;font:800 17px/1.2 "Baloo 2",system-ui,sans-serif}
@@ -115,7 +115,17 @@ button{font-family:inherit}
 .w b{font:800 17px/1 "Baloo 2",system-ui,sans-serif}
 .w small{font-size:13px;opacity:.8}
 .wh{display:none;margin:6px 0 0;font-size:13px;opacity:.75}
-.tts-en .wh{display:block}
+.tts-en .wh,.has-aud .wh{display:block}
+.lsay{display:inline-grid;place-items:center;width:36px;height:36px;margin-left:8px;vertical-align:middle;border-radius:50%;border:2.5px solid var(--ink);background:#fff;color:var(--ink);font-size:17px;line-height:1;cursor:pointer;box-shadow:0 2px 0 var(--ink)}
+.lsay.on{background:#fff3a8}
+.scene .b[data-k]{cursor:pointer;pointer-events:auto;transition:transform .15s}
+.scene .b[data-k]:active{transform:scale(1.06)}
+.scene .b.on{box-shadow:0 0 0 3px #ff8fb1,0 0 14px #ffd23f}
+.credit{margin:8px 0 0;font-size:12.5px;line-height:1.35;opacity:.78}
+.say+.say{margin-left:6px}
+.ens{margin:-2px 0 12px;border:2px dashed #9ec9f0;border-radius:14px;background:#f3f9ff;padding:6px 12px;font-size:15.5px;line-height:1.45}
+.ens summary{cursor:pointer;font:800 15px/1.6 "Baloo 2",system-ui,sans-serif;color:#2f6fb0}
+.ens p{margin:6px 0}
 .album,.wbook{margin-top:16px;border:2.5px solid var(--ink);border-radius:18px;padding:12px 14px 14px}
 .album{background:#fff3f8}
 .wbook{background:#eefaf4}
@@ -557,9 +567,9 @@ const SCENES={cover:()=>COVER()+stk(92,420,'✏️',34)+stk(708,420,'🏫',34),e
  comein:()=>classroom()+door(40,130,'#c98b5f')+K('bin',260,'worried','down',{fx:'sweat'})+A('teacher',640,'smile','down',{f:1}),
  toilet:()=>classroom()+A('teacher',660,'smile','down',{f:1})+K('bin',380,'worried','stop'),
  hand:()=>classroom()+A('teacher',670,'smile','point',{f:1})+K('na',200,'joy','wave')+K('bin',330,'think','chin')+K('nhi',460,'smile','down',{s:.95}),
- subjects:()=>room('#eaf6ea','#e9cfa9')+fcard(250,150,'🔢','Maths','#fff6e0')+fcard(400,150,'🔤','English','#e9f4ff')+fcard(550,150,'🎨','Art','#ffe9f1')+K('na',300,'think','chin')+K('bin',500,'happy','point',{f:1}),
+ subjects:()=>room('#eaf6ea','#e9cfa9')+fcard(250,150,'🔢','Math','#fff6e0')+fcard(400,150,'🔤','English','#e9f4ff')+fcard(550,150,'🎨','Art','#ffe9f1')+K('na',300,'think','chin')+K('bin',500,'happy','point',{f:1}),
  playground:()=>outside()+slide(380,440)+swingSet(80,440)+K('na',700,'joy','point',{f:1})+K('jun',540,'happy','down',{f:1}),
- again:()=>classroom(T(400,136,'What colour is it?',28,'#ffffff'))+A('teacher',660,'smile','down',{f:1})+K('bin',300,'think','chin',{fx:'question'}),
+ again:()=>classroom(T(400,136,'What color is it?',28,'#ffffff'))+A('teacher',660,'smile','down',{f:1})+K('bin',300,'think','chin',{fx:'question'}),
 };
 const PAGES=[
  pg('things','Pen, pencil, book','Trên bàn của May có bút bi, bút chì và quyển sách. May cầm cây bút chì lên.','"Pencil" là gì?',
@@ -587,28 +597,28 @@ const PAGES=[
   [['Chạy thẳng vào chỗ ngồi.','Vào lớp muộn cần xin phép cô trước.'],['May I come in?','Đúng rồi! Em có thể vào lớp không ạ?'],['Goodbye!','Đó là câu tạm biệt mất rồi.']],1,
   ['May I come in? = Em xin phép vào lớp ạ.','Cô đồng ý: "Come in, please."','Cố gắng đi học đúng giờ nhé.'],
   [['may I','cho phép em','🙋'],['come in','vào','🚪'],['late','muộn','⏰']]),
- pg('toilet','May I go to the toilet?','Đang giờ học, Bơ muốn đi vệ sinh.','Bơ xin phép cô thế nào?',
+ pg('toilet','May I go to the bathroom?','Đang giờ học, Bơ muốn đi vệ sinh.','Bơ xin phép cô thế nào?',
   [bb('Con muốn đi vệ sinh...',4,8,28)],
-  [['May I go to the toilet, please?','Chính xác! Em xin phép đi vệ sinh ạ.'],['I’m hungry!','Câu này là "Con đói".'],['Sit down, please.','Đó là câu cô nói để mời ngồi.']],0,
-  ['May I go to the toilet, please?','Xin phép cô trước khi ra khỏi lớp.','Rửa tay sạch sau khi đi vệ sinh.'],
-  [['toilet','nhà vệ sinh','🚻'],['go','đi','🚶'],['please','làm ơn','🙏']]),
+  [['May I go to the bathroom, please?','Chính xác! Em xin phép đi vệ sinh ạ.'],['I’m hungry!','Câu này là "Con đói".'],['Sit down, please.','Đó là câu cô nói để mời ngồi.']],0,
+  ['May I go to the bathroom, please?','Xin phép cô trước khi ra khỏi lớp.','Rửa tay sạch sau khi đi vệ sinh.'],
+  [['bathroom','nhà vệ sinh','🚻'],['go','đi','🚶'],['please','làm ơn','🙏']]),
  pg('hand','Put your hand up','Cô hỏi: "Who knows the answer?" May biết câu trả lời.','May nên làm gì?',
   [bb('Who knows the answer?',58,4,28,'r')],
   [['Hét thật to câu trả lời.','Hét to làm ồn lớp học đấy.'],['Chạy lên bảng luôn.','Chờ cô gọi đã nhé.'],['Giơ tay, chờ cô gọi tên.','Đúng rồi! Put your hand up = giơ tay lên.']],2,
   ['Put your hand up = giơ tay lên.','Question = câu hỏi, Answer = câu trả lời.','Chờ đến lượt mình phát biểu.'],
   [['hand','bàn tay','✋'],['question','câu hỏi','❓'],['answer','câu trả lời','💡']]),
- pg('subjects','Maths, English, Art','Trên tường có ba tấm thẻ: Maths, English, Art. Bơ thích môn vẽ tranh nhất.','"Art" là môn học gì?',
+ pg('subjects','Math, English, Art','Trên tường có ba tấm thẻ: Math, English, Art. Bơ thích môn vẽ tranh nhất.','"Art" là môn học gì?',
   [bb('I like Art!',78,20,16)],
-  [['Môn Toán.','Môn Toán là "Maths".'],['Môn Tiếng Anh.','Môn Tiếng Anh là "English".'],['Môn Mĩ thuật (vẽ tranh).','Chính xác! Art là môn Mĩ thuật.']],2,
-  ['Maths = Toán, English = Tiếng Anh.','Art = Mĩ thuật, Music = Âm nhạc.','I like Art. = Tớ thích môn Mĩ thuật.'],
-  [['maths','môn Toán','🔢'],['English','môn Tiếng Anh','🔤'],['art','môn Mĩ thuật','🎨']]),
+  [['Môn Toán.','Môn Toán là "Math".'],['Môn Tiếng Anh.','Môn Tiếng Anh là "English".'],['Môn Mĩ thuật (vẽ tranh).','Chính xác! Art là môn Mĩ thuật.']],2,
+  ['Math = Toán, English = Tiếng Anh.','Art = Mĩ thuật, Music = Âm nhạc.','I like Art. = Tớ thích môn Mĩ thuật.'],
+  [['math','môn Toán','🔢'],['English','môn Tiếng Anh','🔤'],['art','môn Mĩ thuật','🎨']]),
  pg('playground','Slide and swing','Giờ ra chơi, sân trường có cầu trượt và xích đu. Jun muốn chơi cầu trượt.','"Slide" là gì?',
   [bb('Slide! Slide!',62,8,18,'r')],
   [['Cầu trượt.','Đúng rồi! Slide là cầu trượt.'],['Xích đu.','Xích đu là "swing".'],['Quả bóng.','Quả bóng là "ball".']],0,
   ['Slide = cầu trượt, Swing = xích đu.','Playground = sân chơi.','Xếp hàng chờ lượt, không chen lấn.'],
   [['slide','cầu trượt','🛝'],['swing','xích đu','🪢'],['playground','sân chơi','🏞️']]),
  pg('again','Say that again, please','Cô hỏi nhanh quá, Bơ nghe chưa rõ câu hỏi.','Bơ nên nói gì?',
-  [bb('What colour is it?',62,4,24,'r')],
+  [bb('What color is it?',62,4,24,'r')],
   [['Im lặng, cúi mặt xuống.','Không sao đâu, cứ hỏi lại cô nhé.'],['Sorry, can you say that again, please?','Chính xác! Xin lỗi, cô nói lại được không ạ?'],['I’m fine, thank you.','Câu này để trả lời "How are you?".']],1,
   ['Can you say that again, please? = Cô nói lại được không ạ?','I don’t understand. = Con chưa hiểu.','Hỏi lại khi chưa hiểu là rất tốt.'],
   [['again','lại, lần nữa','🔁'],['understand','hiểu','💡'],['slowly','chậm rãi','🐢']]),
@@ -618,8 +628,12 @@ const EN=[];
 /* ---------- build the book ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg=(name,label)=>`<svg viewBox="0 0 800 500" role="img" aria-label="${esc(label)}">${SCENES[name]()}</svg>`;
-const bub=b=>`<div class="b${b.tail?' '+b.tail:''}${b.shout?' shout':''}" style="left:${b.x}%;top:${b.y}%;max-width:${b.w}%">${esc(b.t)}</div>`;
+const bub=(b,k,i)=>`<div${i!=null?` data-k="b${i}_${k}" role="button" tabindex="0"`:''} class="b${b.tail?' '+b.tail:''}${b.shout?' shout':''}" style="left:${b.x}%;top:${b.y}%;max-width:${b.w}%">${esc(b.t)}</div>`;
 const WORDS=PAGES.map((p,i)=>(typeof EN!=='undefined'&&EN[i])||p.en||[]);
+const AUD={"b0_0":[0,7032],"b2_0":[7032,6552],"b3_0":[13584,7392],"b6_0":[20976,6912],"b7_0":[27888,5712],"b8_0":[33600,5952],"b9_0":[39552,6312],"e0":[45864,82872],"e1":[128736,82992],"e2":[211728,101352],"e3":[313080,69312],"e4":[382392,80712],"e5":[463104,74592],"e6":[537696,84312],"e7":[622008,82752],"e8":[704760,84672],"e9":[789432,82632],"w:again":[872064,3672],"w:answer":[875736,3792],"w:art":[879528,3192],"w:bathroom":[882720,3912],"w:book":[886632,2952],"w:class":[889584,3672],"w:close":[893256,3672],"w:come in":[896928,3792],"w:english":[900720,3912],"w:eraser":[904632,4272],"w:go":[908904,2952],"w:hand":[911856,3432],"w:late":[915288,3432],"w:math":[918720,3432],"w:may i":[922152,3792],"w:open":[925944,3432],"w:page":[929376,3672],"w:pen":[933048,3312],"w:pencil":[936360,3792],"w:playground":[940152,4392],"w:please":[944544,3672],"w:question":[948216,4032],"w:ruler":[952248,3672],"w:school bag":[955920,5112],"w:sit down":[961032,4872],"w:slide":[965904,4152],"w:slowly":[970056,4272],"w:stand up":[974328,4512],"w:swing":[978840,3792],"w:understand":[982632,4752]};const PACK='audio/english-school.mp3';const PACKLEN=987384;
+const ENS=[{"t":"Pen, pencil, book","s":"On May's desk, there is a pen, a pencil and a book. May picks up the pencil.","b":["This is my pencil."],"q":"What is a \"pencil\"?","o":["A pen with ink.","A wooden stick for writing and drawing.","Something you read."]},{"t":"Ruler and eraser","s":"Bơ has a ruler, an eraser and a school bag. He writes a word wrong.","b":["Oops! I made a mistake."],"q":"What do we use an eraser for?","o":["To draw straight lines.","To carry books.","To rub out mistakes."]},{"t":"Sit down, please","s":"At the start of the lesson, the class stands up to greet the teacher. She smiles: \"Good morning, class. Sit down, please.\"","b":["Sit down, please."],"q":"When the teacher says \"Sit down, please\", what do the children do?","o":["They sit down.","They stand up.","They run outside."]},{"t":"Open your book","s":"The teacher says, \"Open your book, please.\"","b":["Open your book, please."],"q":"What does \"Open your book\" mean?","o":["Close the book.","Open the book.","Put the book in your bag."]},{"t":"May I come in?","s":"Bơ is late for class. The classroom door is open, and the teacher is teaching.","b":["Oh no, I'm late!"],"q":"How does Bơ ask to come in?","o":["He runs straight to his seat.","May I come in?","Goodbye!"]},{"t":"May I go to the bathroom?","s":"During the lesson, Bơ needs to go to the bathroom.","b":["I need to go..."],"q":"How does Bơ ask the teacher?","o":["May I go to the bathroom, please?","I'm hungry!","Sit down, please."]},{"t":"Put your hand up","s":"The teacher asks, \"Who knows the answer?\" May knows the answer.","b":["Who knows the answer?"],"q":"What should May do?","o":["Shout the answer very loudly.","Run to the board.","Put her hand up and wait for the teacher to call her name."]},{"t":"Math, English, Art","s":"There are three cards on the wall: Math, English, Art. Bơ likes drawing best.","b":["I like Art!"],"q":"What do we do in Art class?","o":["We count numbers.","We learn English words.","We draw and paint."]},{"t":"Slide and swing","s":"At break time, there is a slide and a swing in the schoolyard. Jun wants to go on the slide.","b":["Slide! Slide!"],"q":"What is a \"slide\"?","o":["You climb up and slide down.","You sit and swing back and forth.","A ball."]},{"t":"Say that again, please","s":"The teacher asks a question too fast. Bơ doesn't hear it clearly.","b":["What color is it?"],"q":"What should Bơ say?","o":["Say nothing and look down.","Sorry, can you say that again, please?","I'm fine, thank you."]}];
+const ensBlock=i=>{const e=ENS[i];return e?`<details class="ens"><summary>🇺🇸 Truyện bằng tiếng Anh</summary><p lang="en">${esc(e.s)}</p><p lang="en"><b>${esc(e.q)}</b></p><p lang="en">${e.o.map((o,j)=>'ABC'[j]+'. '+esc(o)).join('<br>')}</p></details>`:''};
+const CREDIT=Object.keys(AUD).length?'<p class="credit">🔊 Giọng đọc: tiếng Anh Mỹ Kokoro-82M, giọng af_sarah (Apache 2.0). Phần tiếng Việt dùng giọng đọc có sẵn trên máy.</p>':'';
 const wchip=(w,i)=>`<button class="w" type="button" data-en="${esc(w[0])}" data-p="${i}"><span class="em" aria-hidden="true">${w[2]||'🔤'}</span><span class="tx"><b lang="en">${esc(w[0])}</b><small>${esc(w[1])}</small></span></button>`;
 const enw=i=>WORDS[i].length?`<div class="enw"><h4>🎁 Quà tiếng Anh: ${WORDS[i].length} từ mới</h4><div class="ws">${WORDS[i].map(w=>wchip(w,i)).join('')}</div><p class="wh">Chạm vào từ để nghe đọc tiếng Anh.</p></div>`:'';
 const N=PAGES.length;
@@ -628,17 +642,17 @@ const cover=`<section class="pg" id="bia"><article class="sheet"><div class="bod
 <ul class="cast"><li><b>May</b>, 7 tuổi: chị cả, hay suy nghĩ, thích tìm hiểu.</li><li><b>Bơ</b>, 6 tuổi: em trai hiếu động, tò mò mọi thứ.</li><li><b>Jun</b>, 2 tuổi: em gái út bé xíu, lúc nào cũng đòi theo anh chị.</li></ul>
 <button class="btn" type="button" data-go="1">Mở trang 1 ›</button></div></div></article></section>`;
 const pages=PAGES.map((p,i)=>`<section class="pg" id="trang-${i+1}" data-i="${i}"><article class="sheet"><header class="ph"><span class="no">${i+1}</span><h2>${esc(p.title)}</h2></header>
-<div class="body"><figure class="scene">${svg(p.scene,p.title)}${p.bubbles.map(bub).join('')}</figure>
-<div class="quiz"><button class="say" type="button" data-say="${i}"><span aria-hidden="true">🔊</span> Nghe kể</button><p class="story">${esc(p.story)}</p><h3 class="q">${esc(p.q||'Bạn sẽ làm gì?')}</h3>
+<div class="body"><figure class="scene">${svg(p.scene,p.title)}${p.bubbles.map((b,k)=>bub(b,k,i)).join('')}</figure>
+<div class="quiz"><button class="say" type="button" data-say="${i}"><span aria-hidden="true">🔊</span> Nghe kể</button>${AUD['e'+i]?`<button class="say" type="button" data-sayen="${i}"><span aria-hidden="true">🇺🇸</span> Nghe tiếng Anh</button>`:''}<p class="story">${esc(p.story)}</p>${ensBlock(i)}<h3 class="q">${esc(p.q||'Bạn sẽ làm gì?')}</h3>
 ${p.opts.map((o,j)=>`<button class="opt" type="button" data-p="${i}" data-o="${j}"><span class="k">${'ABC'[j]}</span><span>${esc(o[0])}</span></button>`).join('')}
-<p class="fb" aria-live="polite"></p><div class="lesson" hidden><h3>⭐ ${esc(p.lt||'Bài học')}</h3><ul>${p.lesson.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>${enw(i)}</div></div></div></article></section>`).join('');
+<p class="fb" aria-live="polite"></p><div class="lesson" hidden><h3>⭐ ${esc(p.lt||'Bài học')}${(AUD['l'+i]||'speechSynthesis' in window)?`<button class="lsay" type="button" data-i="${i}" aria-label="Nghe bài học">🔊</button>`:''}</h3><ul>${p.lesson.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>${enw(i)}</div></div></div></article></section>`).join('');
 const NW=WORDS.reduce((a,w)=>a+w.length,0);
 const album=`<div class="album"><h3>📒 Album sticker <span class="cnt" id="albn">0/${N}</span></h3><p>Mỗi câu trả lời đúng mở một sticker. Chạm vào sticker để mở lại trang đó.</p><div class="stks">${PAGES.map((p,i)=>`<button class="stk" type="button" data-go="${i+1}" data-k="${i}" aria-label="Trang ${i+1}: ${esc(p.title)}"><span class="pic"><svg viewBox="0 0 800 500" aria-hidden="true">${SCENES[p.scene]()}</svg></span><span class="cap">${i+1}. ${esc(p.title)}</span></button>`).join('')}</div></div>`;
 const wbook=NW?`<div class="wbook"><h3>🔤 Sổ từ tiếng Anh <span class="cnt" id="wbn">0/${NW}</span></h3><p>Trả lời đúng mỗi trang để mở từ mới. Chạm vào từ đã mở để nghe đọc.</p><div class="ws">${WORDS.map((ws,i)=>ws.map(w=>wchip(w,i)).join('')).join('')}</div></div>`:'';
 const end=`<section class="pg" id="giay-khen"><article class="sheet"><div class="body"><figure class="scene">${svg('end','May, Bơ, Jun ăn mừng bên ngôi sao lớn')}</figure>
 <div class="intro"><p class="big">Giấy khen</p><h3 id="endline">Con đã sưu tầm được 0/${N} ngôi sao!</h3><p>Con đã học tiếng Anh trong ${N} tình huống. Bố mẹ rất tự hào về con!</p>
 <button class="btn" type="button" id="again">Đọc lại từ đầu</button>
-<div class="parent"><h3>Dành cho bố mẹ</h3><p>Đóng vai cô trò ở nhà: bố mẹ làm cô giáo nói "Stand up! Sit down! Open your book!", con làm theo. Sau đó đổi vai.</p></div></div></div>${album}${wbook}</article></section>`;
+<div class="parent"><h3>Dành cho bố mẹ</h3><p>Đóng vai cô trò ở nhà: bố mẹ làm cô giáo nói "Stand up! Sit down! Open your book!", con làm theo. Sau đó đổi vai.</p>${CREDIT}</div></div></div>${album}${wbook}</article></section>`;
 const book=document.getElementById('book');
 book.innerHTML=cover+pages+end;
 const all=[...book.children],TOTAL=all.length;
@@ -773,7 +787,61 @@ function voices(){
 }
 if(TTS){voices();try{speechSynthesis.addEventListener('voiceschanged',voices)}catch(e){}setTimeout(voices,700);setTimeout(voices,2500)}
 const voiceFor=lang=>{const L=lang.toLowerCase();return VO.find(v=>(v.lang||'').toLowerCase().replace('_','-')===L)||VO.find(v=>(v.lang||'').toLowerCase().startsWith(L.slice(0,2)))};
-function hush(){if(speakBtn){speakBtn.classList.remove('on');speakBtn=null}if(TTS)try{speechSynthesis.cancel()}catch(e){}}
+/* recorded voice: one <audio> for the whole book, a queue of clips */
+const HAS_AUD=Object.keys(AUD).length>0;
+if(HAS_AUD)document.documentElement.classList.add('has-aud');
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+const au=new Audio();au.preload='auto';
+let auQ=[],auTok=0,unlocked=false,fbTimer=0;
+/* all clips of the book sit back to back in one mp3 (PACK); AUD gives each clip's [byte offset, length] */
+let pack=null,packP=null,base=0;const clipU={};
+/* a host may put a tag in front of the file (e.g. content credentials), so the clips start at
+   size - PACKLEN; check that an mp3 frame starts there, else at 0, else at the first frame found */
+async function findBase(b){
+  const n=Math.min(b.size,65536),h=new Uint8Array(await b.slice(0,n).arrayBuffer());
+  const fr=x=>x>=0&&x+1<n&&h[x]===255&&(h[x+1]&224)===224;
+  const t=b.size-PACKLEN;if(fr(t))return t;if(fr(0))return 0;
+  for(let i=0;i+1<n;i++)if(fr(i))return i;
+  return Math.max(t,0);
+}
+function loadPack(){
+  if(!packP&&HAS_AUD)packP=fetch(PACK).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(async b=>{base=await findBase(b);pack=b}).catch(()=>{packP=null});
+  return packP;
+}
+if(HAS_AUD)loadPack();
+function clipURL(c){const k=c.join('_');return clipU[k]||(clipU[k]=URL.createObjectURL(pack.slice(base+c[0],base+c[0]+c[1],'audio/mpeg')))}
+const SILENT='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABQAAAqAAbW1tbW1tbW1tbW1tbW1tbW1tbZKSkpKSkpKSkpKSkpKSkpKSkpKStra2tra2tra2tra2tra2tra2trbb29vb29vb29vb29vb29vb29vb2///////////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQDYAAAAAAAAAKgvT9wHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
+function unlock(){
+  if(unlocked||!HAS_AUD)return;unlocked=true;
+  if(au.src&&!au.paused)return;
+  try{au.src=SILENT;const p=au.play();if(p&&p.catch)p.catch(()=>{unlocked=false})}catch(e){unlocked=false}
+}
+['pointerdown','touchend','keydown'].forEach(t=>document.addEventListener(t,unlock,{capture:true,passive:true}));
+function hush(){
+  clearTimeout(fbTimer);auQ=[];auTok++;try{au.pause()}catch(e){}
+  if(speakBtn){speakBtn.classList.remove('on');speakBtn=null}
+  if(TTS)try{speechSynthesis.cancel()}catch(e){}
+}
+function auEnd(){if(speakBtn){speakBtn.classList.remove('on');speakBtn=null}}
+function auNext(tok){
+  if(tok!==auTok)return;
+  const c=auQ.shift();
+  if(!c)return auEnd();
+  if(!pack){const p=loadPack();if(!p)return auEnd();auQ.unshift(c);p.then(()=>{if(tok!==auTok)return;if(pack)auNext(tok);else auEnd()});return}
+  au.src=clipURL(c);
+  try{const p=au.play();if(p&&p.catch)p.catch(()=>{if(tok===auTok)auNext(tok)})}catch(e){auNext(tok)}
+}
+au.addEventListener('ended',()=>{if(au.src.startsWith('data:'))return;const t=auTok;setTimeout(()=>auNext(t),160)});
+au.addEventListener('error',()=>{if(au.src.startsWith('data:'))return;auNext(auTok)});
+function play(keys,btn){
+  const ids=keys.map(k=>AUD[k]).filter(Boolean);
+  if(!ids.length)return false;
+  const was=speakBtn;hush();
+  if(btn&&was===btn)return true;
+  auQ=ids;unlocked=true;
+  if(btn){speakBtn=btn;btn.classList.add('on')}
+  auNext(auTok);return true;
+}
 function say(text,lang,rate,btn){
   if(!TTS)return;
   const was=speakBtn;hush();
@@ -785,11 +853,34 @@ function say(text,lang,rate,btn){
     speechSynthesis.speak(u);
   }catch(e){}
 }
+/* after an answer: read its hint, then the lesson when it is right (sound chip on) */
+/* public build: only US-English clips are recorded; the rest uses the device's Vietnamese voice */
+const lessonTxt=i=>[].concat(PAGES[i].lesson||[]).join(' ');
+function sayKey(k,el){
+  let m=/^b(\d+)_(\d+)$/.exec(k);if(m){const b=PAGES[+m[1]].bubbles[+m[2]];if(b)say(b.t,'vi-VN',.95,el);return}
+  m=/^l(\d+)$/.exec(k);if(m)say(lessonTxt(+m[1]),'vi-VN',.95,el);
+}
+function voiceFb(i,j,ok){
+  if(!sound)return;
+  const keys=j===ok?[`f${i}_${j}`,`l${i}`]:[`f${i}_${j}`];
+  hush();fbTimer=setTimeout(()=>{if(keys.every(k=>AUD[k]))play(keys,null);else say(PAGES[i].opts[j][1]+(j===ok?'. '+lessonTxt(i):''),'vi-VN',.95,null)},j===ok?650:180);
+}
+addEventListener('pagehide',hush);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
 book.addEventListener('click',ev=>{
   const s=ev.target.closest('.say');
-  if(s){const p=PAGES[+s.dataset.say];say(`${p.story} ${p.q||'Bạn sẽ làm gì?'} ${p.opts.map((o,j)=>'ABC'[j]+'. '+o[0]).join(' ')}`,'vi-VN',.95,s);return}
+  if(s&&s.dataset.sayen!=null){play([`e${s.dataset.sayen}`],s);return}
+  if(s){const i=+s.dataset.say,p=PAGES[i];if(!play([`n${i}`],s))say(`${p.story} ${p.q||'Bạn sẽ làm gì?'} ${p.opts.map((o,j)=>'ABC'[j]+'. '+o[0]).join(' ')}`,'vi-VN',.95,s);return}
+  const l=ev.target.closest('.lsay');
+  if(l){const k=`l${l.dataset.i}`;if(!play([k],l))sayKey(k,l);return}
+  const bb=ev.target.closest('.b[data-k]');
+  if(bb){if(!play([bb.dataset.k],bb))sayKey(bb.dataset.k,bb);return}
   const w=ev.target.closest('.w');
-  if(w&&!w.disabled){say(w.dataset.en,'en-GB',.8,null);if(!RM.matches)w.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:300})}
+  if(w&&!w.disabled){if(!play(['w:'+w.dataset.en.trim().toLowerCase()],null))say(w.dataset.en,'en-US',.8,null);if(!RM.matches)w.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:300})}
+});
+book.addEventListener('keydown',ev=>{
+  const bb=ev.target.closest&&ev.target.closest('.b[data-k]');
+  if(bb&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();if(!play([bb.dataset.k],bb))sayKey(bb.dataset.k,bb)}
 });
 book.addEventListener('click',ev=>{
   const b=ev.target.closest('.opt');if(!b)return;
@@ -797,6 +888,7 @@ book.addEventListener('click',ev=>{
   if(j===p.ok){if(!st.solved.includes(i))st.solved.push(i)}else{st.wrong[i]=[...new Set([...(st.wrong[i]||[]),j])]}
   save();const {fb}=paint(i,j===p.ok);fb.textContent=p.opts[j][1];fb.className='fb '+(j===p.ok?'good':'bad');tally();
   if(j===p.ok)celebrate(b,fresh);else wobble(b);
+  voiceFb(i,j,p.ok);
 });
 
 /* ---------- paging ---------- */
