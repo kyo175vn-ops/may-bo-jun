@@ -146,6 +146,11 @@ button{font-family:inherit}
 .wbook .w:not(.got)::before{content:"🔒";position:absolute;font-size:18px}
 .wbook .w{position:relative}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.book{scroll-behavior:auto}}
+
+.book{overflow-y:hidden}
+.nav{position:sticky;bottom:0;z-index:30;padding:14px 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(to top,var(--desk) 72%,transparent)}
+.top .home{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.top .home:hover{filter:brightness(1.06)}
 </style>
 </head>
 <body>
@@ -163,6 +168,7 @@ button{font-family:inherit}
 <span class="chip" id="stars">⭐ 0/10</span>
 <button class="chip snd" id="snd" type="button" aria-pressed="true" aria-label="Âm thanh">🔊</button>
 <span class="chip" id="where">Bìa</span>
+<a class="chip home" id="home" href="./">🏠 Tủ truyện</a>
 </header>
 <main class="book" id="book" tabindex="-1"></main>
 <nav class="nav" aria-label="Lật trang">
@@ -893,12 +899,15 @@ book.addEventListener('click',ev=>{
 let cur=0;
 const go=i=>{i=Math.max(0,Math.min(TOTAL-1,i));book.scrollTo({left:i*book.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 function sync(){
-  const was=cur;cur=Math.round(book.scrollLeft/Math.max(1,book.clientWidth));if(was!==cur)hush();
+  const was=cur;cur=Math.round(book.scrollLeft/Math.max(1,book.clientWidth));if(was!==cur)hush();fit();
   document.getElementById('prev').disabled=cur===0;
   document.getElementById('next').disabled=cur===TOTAL-1;
   document.getElementById('where').textContent=cur===0?'Bìa':cur===TOTAL-1?'Giấy khen':`Trang ${cur}/${N}`;
   dots.querySelectorAll('.dot').forEach((d,i)=>{d.classList.toggle('on',i===cur);d.setAttribute('aria-current',i===cur?'page':'false')});
 }
+function fit(){const p=all[cur];if(p)book.style.height=p.offsetHeight+'px'}
+try{const ro=new ResizeObserver(()=>fit());all.forEach(p=>ro.observe(p))}catch(e){}
+addEventListener('resize',fit);fit();
 let tick;book.addEventListener('scroll',()=>{cancelAnimationFrame(tick);tick=requestAnimationFrame(sync)},{passive:true});
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-go]');if(t)go(+t.dataset.go)});
 document.getElementById('prev').addEventListener('click',()=>go(cur-1));
