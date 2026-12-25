@@ -43,7 +43,7 @@ G.TET={mai,dao,canh,lixi,chung,longden,de,aodai};if(typeof module!=='undefined')
   var cua=Q('.door[href="truyen/"] svg');
   if(cua){cua.outerHTML=hinh;Q('h1').after(dem);return}
   var pic=Q('.pic');if(!pic)return;
-  pic.innerHTML=hinh;Q('.hero h1').after(dem);
+  pic.innerHTML=hinh;(Q('.visao')||Q('.hero h1')).after(dem);
   var ds=[].slice.call(D.querySelectorAll('.tg:not([data-nn]) .vc'));
   /* nhóm Tết: truyện có sẵn và trò chơi hợp Tết */
   var g=D.createElement('section');g.className='tg';g.id='nhom-tet';g.style.setProperty('--c','#ff8a7a');
