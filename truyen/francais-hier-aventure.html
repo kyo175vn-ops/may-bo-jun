@@ -151,6 +151,9 @@ button{font-family:inherit}
 .nav{position:sticky;bottom:0;z-index:30;padding:14px 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(to top,var(--desk) 72%,transparent)}
 .top .home{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 .top .home:hover{filter:brightness(1.06)}
+.enw .wh,.album>p,.wbook>p{display:none}
+details.parent summary{font:800 16px/1.3 "Baloo 2",system-ui,sans-serif;cursor:pointer}
+details.parent[open] summary{margin-bottom:6px}
 .lsay{display:none!important}
 </style>
 </head>
@@ -575,52 +578,52 @@ const SCENES={cover:()=>COVER()+stk(92,420,'🎒',34)+stk(708,420,'🗼',34),end
  etoiles:()=>nightSky()+ground('#5f9a6a')+tree(690,396,.9)+K('na',260,'joy','point')+K('bin',390,'surprised','point')+A('dad',550,'smile','down',{f:1}),
 };
 const PAGES=[
- pg('oubli','Le sac oublié','Hier matin, May est partie à l’école sans son sac. Maman a couru derrière elle.','Qu’est-ce que May a oublié ?',
+ pg('oubli','Le sac oublié','Hier, May est partie à l’école sans son sac.','Qu’est-ce que May a oublié ?',
   [bb('May ! Ton sac !',58,6,22,'r'),bb('Oh là là !',28,24,16)],
   [['Son sac.','Đúng rồi! Oublier là quên: elle a oublié son sac.'],['Son vélo.','Truyện không nhắc đến xe đạp. Đọc lại câu đầu nhé.'],['Ses chaussures.','May vẫn đi giày mà. Tìm từ đứng sau sans nhé.']],0,
   ['Quá khứ: avoir + oublié. J’ai oublié = tớ đã quên.','Partir đi với être: elle est partie.','Soạn cặp từ tối hôm trước là khỏi quên.'],
   [['oublier','quên','🤯'],['sans','không có','🚫'],['courir','chạy','🏃‍♀️']]),
- pg('bus','Dans le bus','Une vieille dame est montée dans le bus. Il n’y avait plus de place. May s’est levée.','Pourquoi May s’est levée ?',
+ pg('bus','Dans le bus','Il n’y avait plus de place, alors May s’est levée.','Pourquoi May s’est levée ?',
   [bb('Asseyez-vous, madame.',22,8,26),bb('Merci, tu es gentille.',58,24,24,'r')],
   [['Parce qu’elle était arrivée.','May chưa đến nơi. Cô bé đứng dậy vì bà cụ cơ.'],['Pour donner sa place à la dame.','Chính xác! Nhường chỗ cho người già là phép lịch sự.'],['Parce que le siège était sale.','Truyện không nói ghế bẩn. Nghe May nói gì với bà nhé.']],1,
   ['Asseyez-vous = Mời bà ngồi. Với người lớn dùng vous.','Monter đi với être: elle est montée.','Pourquoi hỏi vì sao, trả lời bằng parce que hoặc pour.'],
   [['une place','chỗ ngồi','💺'],['gentille','tốt bụng','💗'],['madame','bà, cô','👵']]),
- pg('zoo','Le singe coquin','Samedi dernier, la famille est allée au zoo. Un singe a volé la casquette de Bơ !','Où est allée la famille ?',
+ pg('zoo','Le singe coquin','Samedi dernier, au zoo, un singe a volé la casquette de Bơ !','Où est allée la famille ?',
   [bb('Hé ! Ma casquette !',42,8,24),bb('Hi hi hi !',66,28,14,'r')],
   [['À la ferme.','Ferme là trang trại. Khỉ thì sống ở đâu nhỉ?'],['À la piscine.','Piscine là bể bơi, ở đó không có khỉ đâu.'],['Au zoo.','Đúng rồi! Aller đi với être: la famille est allée au zoo.']],2,
   ['Samedi dernier = thứ bảy tuần trước.','Voler có hai nghĩa: bay và ăn trộm. Ở đây chú khỉ lấy trộm mũ.','Đi sở thú thì giữ đồ cho chắc nhé.'],
   [['coquin','tinh nghịch','😜'],['voler','lấy trộm, bay','🐒'],['dernier','trước, vừa qua','⏪']]),
- pg('perdu','Où est le doudou ?','Tôm a perdu son ours en peluche. May et lui ont cherché partout. Ils l’ont trouvé derrière l’arbre.','Où était l’ours ?',
+ pg('perdu','Où est le doudou ?','Tôm a perdu son ours et l’a trouvé derrière l’arbre.','Où était l’ours ?',
   [bb('Il était là ce matin...',20,8,24),bb('On va le retrouver !',52,24,24,'r')],
   [['Derrière l’arbre.','Giỏi lắm! Derrière là đằng sau.'],['Dans l’arbre.','Dans là ở trong. Truyện dùng từ khác cơ, đọc lại nhé.'],['Sous le banc.','Sous là ở dưới. Truyện không nhắc đến ghế băng.']],0,
   ['Perdre: j’ai perdu. Trouver: j’ai trouvé.','Vị trí: devant, derrière, dans, sur, sous, à côté de.','Tìm đồ thì nhớ lại lần cuối mình thấy nó ở đâu.'],
   [['perdre','làm mất','😢'],['trouver','tìm thấy','🔎'],['derrière','đằng sau','🌳']]),
- pg('pluie','Pris sous la pluie','Il a commencé à pleuvoir très fort. May voulait se mettre sous un grand arbre, mais il y avait des éclairs.','Où faut-il s’abriter ?',
+ pg('pluie','Pris sous la pluie','Il pleuvait très fort et il y avait des éclairs.','Où faut-il s’abriter ?',
   [bb('Vite, on rentre !',26,8,22),bb('J’adore la pluie !',54,24,22,'r')],
   [['Sous le grand arbre.','Có sét thì cây cao rất nguy hiểm, không được đứng dưới.'],['Dans une maison.','Chính xác! Có sét thì vào trong nhà là an toàn nhất.'],['Au milieu du terrain de football.','Giữa sân trống khi có sét cũng nguy hiểm lắm.']],1,
   ['Il pleut = trời đang mưa. Il a plu = trời đã mưa.','Un éclair là tia chớp.','Có sấm sét: vào nhà, tránh xa cây cao và bãi trống.'],
   [['s’abriter','trú mưa','🏠'],['un éclair','tia chớp','⚡'],['fort','mạnh, to','💪']]),
- pg('genou','Bơ est tombé','Bơ roulait trop vite et il est tombé de son vélo. Son genou saigne un peu.','Qu’est-ce qu’il faut faire d’abord ?',
+ pg('genou','Bơ est tombé','Bơ est tombé de son vélo, son genou saigne.','Qu’est-ce qu’il faut faire d’abord ?',
   [bb('Aïe ! Ça fait mal !',12,8,24),bb('N’aie pas peur.',52,24,20,'r')],
   [['Mettre de la terre dessus.','Terre là đất. Đất có vi trùng, vết thương sẽ bị nhiễm trùng.'],['Remonter tout de suite sur le vélo.','Em đang đau mà. Lo cho vết thương trước đã.'],['Laver le genou avec de l’eau propre.','Đúng rồi! Rửa bằng nước sạch trước, rồi mới dán băng.']],2,
   ['Tomber đi với être: il est tombé, elle est tombée.','Ça fait mal = đau quá.','Rửa sạch, lau khô, dán băng, và báo người lớn.'],
   [['le genou','đầu gối','🦵'],['un pansement','băng dán','🩹'],['propre','sạch','🧼']]),
- pg('gateau','Qui a mangé le gâteau ?','Maman a fait un gâteau pour papi. Quand May est entrée dans la cuisine, il manquait une part. Bơ avait du chocolat autour de la bouche !','Qu’est-ce que Bơ doit dire ?',
+ pg('gateau','Qui a mangé le gâteau ?','Il manque une part, et Bơ a du chocolat autour de la bouche !','Qu’est-ce que Bơ doit dire ?',
   [bb('Bơ... tu as quelque chose à dire ?',8,6,34),bb('Euh...',66,24,12,'r')],
   [['C’est moi. Je suis désolé.','Chính xác! Nhận lỗi và xin lỗi là rất dũng cảm.'],['C’est le chat !','Đổ cho mèo là nói dối: mentir. Mèo oan lắm!'],['Quel gâteau ?','Sô cô la còn dính quanh miệng kìa!']],0,
   ['Je suis désolé (bé trai), je suis désolée (bé gái).','Il manque une part = thiếu mất một miếng.','Nói thật xong là lòng nhẹ hẳn.'],
   [['une part','một phần bánh','🍰'],['désolé','xin lỗi','🙇'],['mentir','nói dối','🤥']]),
- pg('musee','Au musée des dinosaures','La classe a visité le musée. Le guide a dit : « Ce dinosaure était plus long que trois bus ! »','Quelle phrase dit la même chose ?',
+ pg('musee','Au musée des dinosaures','« Ce dinosaure était plus long que trois bus ! »','Quelle phrase dit la même chose ?',
   [bb('Il est énorme !',44,6,20)],
   [['Trois bus sont plus longs que le dinosaure.','Bị ngược rồi. Con khủng long mới là bên dài hơn.'],['Le dinosaure était plus petit qu’un bus.','Plus petit là nhỏ hơn, trái với lời chú hướng dẫn.'],['Trois bus sont moins longs que le dinosaure.','Giỏi quá! Moins ... que là kém hơn, nói ngược lại mà vẫn cùng ý.']],2,
   ['Plus ... que = hơn. Moins ... que = kém. Aussi ... que = bằng.','Était là quá khứ của est, dùng khi tả chuyện ngày xưa.','Ở bảo tàng: nhìn bằng mắt, đừng sờ vào hiện vật.'],
   [['énorme','khổng lồ','🦕'],['plus long que','dài hơn','📏'],['un guide','người hướng dẫn','🧑‍🏫']]),
- pg('lettre','Une carte pour papi et mamie','May a écrit une carte : « Chers papi et mamie, nous avons passé de bonnes vacances chez vous. »','Comment May peut-elle finir sa carte ?',
+ pg('lettre','Une carte pour papi et mamie','May a écrit une carte pour ses grands-parents.','Comment May peut-elle finir sa carte ?',
   [bb('Il manque la fin...',14,8,24)],
   [['Bon appétit !','Câu này nói trước bữa ăn cơ.'],['Gros bisous, May','Đúng rồi! Gros bisous là hôn thật nhiều, hay viết cuối thư cho người thân.'],['Allô, qui est là ?','Allô dùng khi nghe điện thoại, không viết trong thư.']],1,
   ['Mở đầu: Cher papi, Chère mamie, Chers amis.','Kết thư cho người thân: Gros bisous hoặc Je vous embrasse.','Nhớ ký tên ở cuối thư.'],
   [['une carte','tấm thiệp','💌'],['cher, chère','thân mến','✉️'],['un bisou','nụ hôn','😘']]),
- pg('etoiles','Une étoile filante','Hier soir, papa, May et Bơ ont regardé le ciel. Soudain, une étoile filante est passée. May a fait un vœu en secret.','Qu’est-ce que May a fait ?',
+ pg('etoiles','Une étoile filante','Soudain, une étoile filante ! May a fait un vœu.','Qu’est-ce que May a fait ?',
   [bb('Vous avez vu ?!',26,8,22),bb('Chut, c’est un secret...',46,26,28)],
   [['Elle a fait un vœu.','Tuyệt vời! Faire un vœu là ước một điều.'],['Elle a attrapé une étoile.','Attraper là bắt lấy. Sao ở xa lắm, không bắt được đâu.'],['Elle s’est endormie.','S’endormir là ngủ thiếp đi. May đang háo hức lắm mà.']],0,
   ['Hier soir = tối hôm qua. Soudain = bỗng nhiên.','Faire: j’ai fait. Voir: j’ai vu.','Sao băng thật ra là mẩu đá vũ trụ cháy sáng khi rơi vào bầu khí quyển.'],
@@ -632,8 +635,18 @@ const EN=[];
 const esc=s=>String(s).replace(/ ([!?:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg=(name,label)=>`<svg viewBox="0 0 800 500" role="img" aria-label="${esc(label)}">${SCENES[name]()}</svg>`;
 const bub=(b,k,i)=>`<div${i!=null?` data-k="b${i}_${k}" role="button" tabindex="0"`:''} class="b${b.tail?' '+b.tail:''}${b.shout?' shout':''}" style="left:${b.x}%;top:${b.y}%;max-width:${b.w}%">${esc(b.t)}</div>`;
+/* lean text: short story (src/lean/stories.json), short hints, one-line lesson */
+const LEAN_S=[];
+{const sents=s=>String(s).replace(/([.!?…])\s+/g,'$1\u0001').split('\u0001').map(x=>x.trim()).filter(Boolean);
+PAGES.forEach((p,i)=>{
+  if(LEAN_S[i])p.story=LEAN_S[i];
+  p.opts=p.opts.map((o,j)=>{const ss=sents(o[1]);let f=ss[0]||'';
+    if(j!==p.ok){f='';for(const x of ss){f=(f?f+' ':'')+x;if(f.length>=18)break}}
+    return [String(o[0]).replace(/([^.])\.$/,'$1'),f]});
+  if(Array.isArray(p.lesson)&&p.lesson.length){const L=p.lesson;p.lesson=[L[0],...L.slice(1).filter(x=>x.includes('='))].slice(0,3)}
+});}
 const WORDS=PAGES.map((p,i)=>(typeof EN!=='undefined'&&EN[i])||p.en||[]);
-const AUD={"n0":[0,94896],"f0_0":[94896,4752],"b0_0":[99648,7920],"b0_1":[107568,3888],"w:oublier":[111456,3744],"w:sans":[115200,3888],"w:courir":[119088,4176],"n1":[123264,112608],"f1_1":[235872,10080],"b1_0":[245952,7920],"b1_1":[253872,7920],"w:une place":[261792,5040],"w:gentille":[266832,4896],"w:madame":[271728,4176],"n2":[275904,89712],"f2_2":[365616,3888],"b2_0":[369504,8064],"w:coquin":[377568,3600],"w:voler":[381168,3744],"w:dernier":[384912,4032],"n3":[388944,100080],"f3_0":[489024,6336],"b3_0":[495360,9216],"b3_1":[504576,6336],"w:perdre":[510912,3744],"w:trouver":[514656,3744],"w:derrière":[518400,4320],"n4":[522720,117504],"f4_1":[640224,5616],"b4_0":[645840,6192],"b4_1":[652032,6480],"w:s’abriter":[658512,4608],"w:un éclair":[663120,4752],"w:fort":[667872,3744],"n5":[671616,111744],"f5_2":[783360,11232],"b5_0":[794592,9216],"b5_1":[803808,4896],"w:le genou":[808704,4752],"w:un pansement":[813456,4896],"w:propre":[818352,4320],"n6":[822672,127872],"f6_0":[950544,10944],"b6_0":[961488,12960],"w:une part":[974448,4608],"w:désolé":[979056,4320],"w:mentir":[983376,5040],"n7":[988416,125280],"f7_2":[1113696,15264],"b7_0":[1128960,6336],"w:énorme":[1135296,4320],"w:plus long que":[1139616,4752],"w:un guide":[1144368,4608],"n8":[1148976,108720],"f8_1":[1257696,9216],"b8_0":[1266912,7056],"w:une carte":[1273968,4608],"w:cher, chère":[1278576,5184],"w:un bisou":[1283760,4464],"n9":[1288224,128016],"f9_0":[1416240,6624],"b9_0":[1422864,5472],"b9_1":[1428336,8352],"w:une étoile filante":[1436688,7488],"w:un vœu":[1444176,3600],"w:soudain":[1447776,3888]};const PACK='audio/francais-hier-aventure.mp3';const PACKLEN=1451664;
+const AUD={"n0":[0,77760],"f0_0":[77760,4752],"b0_0":[82512,7920],"b0_1":[90432,3888],"w:oublier":[94320,3744],"w:sans":[98064,3888],"w:courir":[101952,4176],"n1":[106128,94752],"f1_1":[200880,10080],"b1_0":[210960,7920],"b1_1":[218880,7920],"w:une place":[226800,5040],"w:gentille":[231840,4896],"w:madame":[236736,4176],"n2":[240912,80064],"f2_2":[320976,3888],"b2_0":[324864,8064],"w:coquin":[332928,3600],"w:voler":[336528,3744],"w:dernier":[340272,4032],"n3":[344304,78912],"f3_0":[423216,6336],"b3_0":[429552,9216],"b3_1":[438768,6336],"w:perdre":[445104,3744],"w:trouver":[448848,3744],"w:derrière":[452592,4320],"n4":[456912,86544],"f4_1":[543456,5616],"b4_0":[549072,6192],"b4_1":[555264,6480],"w:s’abriter":[561744,4608],"w:un éclair":[566352,4752],"w:fort":[571104,3744],"n5":[574848,94320],"f5_2":[669168,11232],"b5_0":[680400,9216],"b5_1":[689616,4896],"w:le genou":[694512,4752],"w:un pansement":[699264,4896],"w:propre":[704160,4320],"n6":[708480,87696],"f6_0":[796176,10944],"b6_0":[807120,12960],"w:une part":[820080,4608],"w:désolé":[824688,4320],"w:mentir":[829008,5040],"n7":[834048,100944],"f7_2":[934992,15264],"b7_0":[950256,6336],"w:énorme":[956592,4320],"w:plus long que":[960912,4752],"w:un guide":[965664,4608],"n8":[970272,86688],"f8_1":[1056960,9216],"b8_0":[1066176,7056],"w:une carte":[1073232,4608],"w:cher, chère":[1077840,5184],"w:un bisou":[1083024,4464],"n9":[1087488,96048],"f9_0":[1183536,6624],"b9_0":[1190160,5472],"b9_1":[1195632,8352],"w:une étoile filante":[1203984,7488],"w:un vœu":[1211472,3600],"w:soudain":[1215072,3888]};const PACK='audio/francais-hier-aventure.mp3';const PACKLEN=1218960;
 const ENS=[];
 const ensBlock=i=>{const e=ENS[i];return e?`<details class="ens"><summary>🇺🇸 Truyện bằng tiếng Anh</summary><p lang="en">${esc(e.s)}</p><p lang="en"><b>${esc(e.q)}</b></p><p lang="en">${e.o.map((o,j)=>'ABC'[j]+'. '+esc(o)).join('<br>')}</p></details>`:''};
 const CREDIT=Object.keys(AUD).length?'<p class="credit">🔊 Giọng đọc tiếng Pháp do máy tạo: Supertonic 3, giọng nữ.</p>':'';
@@ -641,8 +654,7 @@ const wchip=(w,i)=>`<button class="w" type="button" data-en="${esc(w[0])}" data-
 const enw=i=>WORDS[i].length?`<div class="enw"><h4>🎁 Quà tiếng Pháp: ${WORDS[i].length} từ mới</h4><div class="ws">${WORDS[i].map(w=>wchip(w,i)).join('')}</div><p class="wh">Chạm vào từ để nghe đọc tiếng Pháp.</p></div>`:'';
 const N=PAGES.length;
 const cover=`<section class="pg" id="bia"><article class="sheet"><div class="body"><figure class="scene">${svg('cover','May, Bơ và Jun vẫy chào dưới cầu vồng, bên ba lô và tháp Eiffel')}</figure>
-<div class="intro"><p class="big">Français 2: Hier, quelle aventure !</p><h3>Tập 52: Tiếng Pháp cho May</h3><p>${N} tình huống, ${N} câu hỏi. Con xem tranh, chọn cách làm đúng và sưu tầm thật nhiều ngôi sao nhé!</p>
-<ul class="cast"><li><b>May</b>, 7 tuổi: chị cả, hay suy nghĩ, thích tìm hiểu.</li><li><b>Bơ</b>, 6 tuổi: em trai hiếu động, tò mò mọi thứ.</li><li><b>Jun</b>, 2 tuổi: em gái út bé xíu, lúc nào cũng đòi theo anh chị.</li></ul>
+<div class="intro"><p class="big">Français 2: Hier, quelle aventure !</p><h3>Tập 52: Tiếng Pháp cho May</h3>
 <button class="btn" type="button" data-go="1">Mở trang 1 ›</button></div></div></article></section>`;
 const pages=PAGES.map((p,i)=>`<section class="pg" id="trang-${i+1}" data-i="${i}"><article class="sheet"><header class="ph"><span class="no">${i+1}</span><h2>${esc(p.title)}</h2></header>
 <div class="body"><figure class="scene">${svg(p.scene,p.title)}${p.bubbles.map((b,k)=>bub(b,k,i)).join('')}</figure>
@@ -653,9 +665,9 @@ const NW=WORDS.reduce((a,w)=>a+w.length,0);
 const album=`<div class="album"><h3>📒 Album sticker <span class="cnt" id="albn">0/${N}</span></h3><p>Mỗi câu trả lời đúng mở một sticker. Chạm vào sticker để mở lại trang đó.</p><div class="stks">${PAGES.map((p,i)=>`<button class="stk" type="button" data-go="${i+1}" data-k="${i}" aria-label="Trang ${i+1}: ${esc(p.title)}"><span class="pic"><svg viewBox="0 0 800 500" aria-hidden="true">${SCENES[p.scene]()}</svg></span><span class="cap">${i+1}. ${esc(p.title)}</span></button>`).join('')}</div></div>`;
 const wbook=NW?`<div class="wbook"><h3>🔤 Sổ từ tiếng Pháp <span class="cnt" id="wbn">0/${NW}</span></h3><p>Trả lời đúng mỗi trang để mở từ mới. Chạm vào từ đã mở để nghe đọc.</p><div class="ws">${WORDS.map((ws,i)=>ws.map(w=>wchip(w,i)).join('')).join('')}</div></div>`:'';
 const end=`<section class="pg" id="giay-khen"><article class="sheet"><div class="body"><figure class="scene">${svg('end','May, Bơ, Jun ăn mừng bên ngôi sao lớn')}</figure>
-<div class="intro"><p class="big">Giấy khen</p><h3 id="endline">Con đã sưu tầm được 0/${N} ngôi sao!</h3><p>Con đã đọc và hiểu ${N} câu chuyện tiếng Pháp. Bố mẹ rất tự hào về con!</p>
+<div class="intro"><p class="big">Giấy khen</p><h3 id="endline">Con đã sưu tầm được 0/${N} ngôi sao!</h3>
 <button class="btn" type="button" id="again">Đọc lại từ đầu</button>
-<div class="parent"><h3>Dành cho bố mẹ</h3><p>Lần đầu, để con nghe và tự đoán. Lần hai, con đọc to theo. Sai không sao, lời giải thích tiếng Việt sẽ hiện ra. Giọng đọc tiếng Pháp do máy tạo.</p>${CREDIT}</div></div></div>${album}${wbook}</article></section>`;
+<details class="parent"><summary>Dành cho bố mẹ</summary><p>Lần đầu, để con nghe và tự đoán. Lần hai, con đọc to theo. Sai không sao, lời giải thích tiếng Việt sẽ hiện ra. Giọng đọc tiếng Pháp do máy tạo.</p>${CREDIT}</details></div></div>${album}${wbook}</article></section>`;
 const book=document.getElementById('book');
 book.innerHTML=cover+pages+end;
 const all=[...book.children],TOTAL=all.length;
@@ -808,7 +820,7 @@ async function findBase(b){
   return Math.max(t,0);
 }
 function loadPack(){
-  if(!packP&&HAS_AUD)packP=fetch(PACK).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(async b=>{base=await findBase(b);pack=b}).catch(()=>{packP=null});
+  if(!packP&&HAS_AUD)packP=fetch(PACK+'?v='+PACKLEN).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(async b=>{base=await findBase(b);pack=b}).catch(()=>{packP=null});
   return packP;
 }
 if(HAS_AUD)loadPack();

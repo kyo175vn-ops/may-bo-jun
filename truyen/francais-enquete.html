@@ -151,6 +151,9 @@ button{font-family:inherit}
 .nav{position:sticky;bottom:0;z-index:30;padding:14px 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(to top,var(--desk) 72%,transparent)}
 .top .home{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 .top .home:hover{filter:brightness(1.06)}
+.enw .wh,.album>p,.wbook>p{display:none}
+details.parent summary{font:800 16px/1.3 "Baloo 2",system-ui,sans-serif;cursor:pointer}
+details.parent[open] summary{margin-bottom:6px}
 .lsay{display:none!important}
 </style>
 </head>
@@ -576,12 +579,12 @@ const SCENES={cover:()=>COVER()+stk(92,420,'🔍',34)+stk(708,420,'🧩',34),end
  tresor:()=>garden()+em(430,420,'🧰',90)+K('na',250,'joy','cheer')+K('bin',590,'joy','cheer',{f:1})+K('jun',700,'joy','cheer',{f:1}),
 };
 const PAGES=[
- pg('traces','Les traces de pattes','Le lait de Jun a disparu ! Par terre, May trouve des traces de pattes et des poils gris.','Qui a bu le lait ?',
+ pg('traces','Les traces de pattes','Le lait a disparu ! Il reste des traces de pattes et des poils gris.','Qui a bu le lait ?',
   [bb('Une détective regarde toujours par terre.',28,4,38)],
   [['Papa, parce qu’il a soif.','Bố đâu có để lại dấu chân mèo!'],['Le chat gris.','Đúng rồi! Des poils gris là lông xám, des pattes là chân con vật.'],['Le poisson rouge.','Cá không có chân nên không để lại dấu đâu.']],1,
   ['Boire: il boit, il a bu.','Un pied là chân người, une patte là chân con vật.','Thám tử giỏi thì nhìn dấu vết trước khi kết luận.'],
   [['une trace','dấu vết','🐾'],['une patte','chân con vật','🐈'],['disparaître','biến mất','💨']]),
- pg('boites','Les trois boîtes','Le trésor n’est pas dans la boîte rouge. Il n’est pas non plus dans la boîte de droite.','Dans quelle boîte est le trésor ?',
+ pg('boites','Les trois boîtes','Le trésor n’est pas dans la boîte rouge, ni dans la boîte de droite.','Dans quelle boîte est le trésor ?',
   [bb('Une seule est la bonne.',4,6,26)],
   [['Dans la boîte A.','Hộp A màu đỏ: la boîte rouge, đã bị loại rồi.'],['Dans la boîte C.','Hộp C ở bên phải: la boîte de droite, cũng bị loại.'],['Dans la boîte B.','Giỏi quá! Loại dần từng hộp thì còn lại hộp B màu xanh.']],2,
   ['Pas non plus = cũng không.','À gauche = bên trái, au milieu = ở giữa, à droite = bên phải.','Mẹo hack não: gạch bỏ điều không thể, còn lại là đáp án.'],
@@ -591,27 +594,27 @@ const PAGES=[
   [['Nhi.','Chính xác! Tôm cao nhất, rồi đến Tí, Nhi thấp nhất.'],['Tôm.','Tôm là người cao nhất: le plus grand. Câu hỏi là le plus petit.'],['Tí.','Tí đứng giữa: cao hơn Nhi nhưng thấp hơn Tôm.']],0,
   ['Plus grand que = cao hơn. Le plus grand = cao nhất.','Le plus petit = thấp nhất, nhỏ nhất.','Mẹo hack não: vẽ ba vạch cao thấp ra giấy là thấy ngay.'],
   [['le plus grand','cao nhất','🥇'],['le plus petit','thấp nhất','🐜'],['entre','ở giữa','↔️']]),
- pg('message','Le message secret','Bơ a trouvé un message codé : 2 - 15 - 14, puis 10 - 15 - 21 - 18. May a la clé : A = 1, B = 2, C = 3...','Que dit le message ?',
+ pg('message','Le message secret','Le message : 2 - 15 - 14, puis 10 - 15 - 21 - 18. La clé : A = 1, B = 2, C = 3...','Que dit le message ?',
   [bb('B, c’est 2... O, c’est 15...',8,4,30),bb('C’est magique !',68,8,20,'r')],
   [['BON SOIR','Soir bắt đầu bằng S, là số 19. Từ thứ hai bắt đầu bằng số 10 cơ.'],['BON JOUR','Tuyệt vời! 2-15-14 là BON, 10-15-21-18 là JOUR. Ghép lại thành bonjour!'],['AU REVOIR','A là số 1, mà mật mã bắt đầu bằng số 2.']],1,
   ['Bảng chữ cái tiếng Pháp cũng có 26 chữ: J đọc là ji, G đọc là gé.','Bon + jour = ngày tốt lành, thành lời chào.','Con thử viết tên mình bằng số xem!'],
   [['un message','tin nhắn','💬'],['une clé','chìa khóa','🗝️'],['une lettre','chữ cái, lá thư','🔤']]),
- pg('balance','Un kilo de plumes','La marchande demande : « Qu’est-ce qui est le plus lourd : un kilo de plumes ou un kilo de pommes ? »','Quelle est la bonne réponse ?',
+ pg('balance','Un kilo de plumes','Qu’est-ce qui est le plus lourd : un kilo de plumes ou un kilo de pommes ?','Quelle est la bonne réponse ?',
   [bb('C’est un piège !',10,6,22)],
   [['Les pommes.','Táo nặng hơn lông vũ, nhưng ở đây mỗi bên đều đúng một cân.'],['Les plumes.','Nhìn thì nhiều hơn, nhưng cũng chỉ một cân thôi.'],['C’est pareil.','Đúng rồi! Un kilo là một ki-lô-gam, bên nào cũng nặng như nhau.']],2,
   ['Lourd = nặng, léger = nhẹ.','C’est pareil = như nhau cả.','Câu đố mẹo: đọc kĩ từng chữ trước khi trả lời.'],
   [['lourd','nặng','🏋️'],['une plume','lông vũ','🪶'],['un piège','cái bẫy','🪤']]),
- pg('inconnu','Un appel bizarre','Le téléphone sonne. Une voix inconnue demande : « Tes parents sont à la maison ? » Maman est sous la douche.','Que doit répondre May ?',
+ pg('inconnu','Un appel bizarre','Une voix inconnue demande : « Tes parents sont à la maison ? »','Que doit répondre May ?',
   [bb('Allô ? Qui est à l’appareil ?',4,8,30)],
   [['Maman est occupée. Rappelez plus tard, s’il vous plaît.','Chính xác! May lịch sự mà không để người lạ biết chuyện trong nhà.'],['Non, je suis toute seule.','Đừng bao giờ nói với người lạ là con ở nhà một mình.'],['J’habite au 12, rue des Lilas.','Địa chỉ nhà là bí mật, không nói cho người lạ.']],0,
   ['Allô ? chỉ dùng khi nghe điện thoại.','Rappelez plus tard = Xin gọi lại sau.','Không cho người lạ biết tên, địa chỉ, hay chuyện con ở nhà một mình.'],
   [['inconnu','lạ, không quen','❓'],['occupé','đang bận','🙅‍♀️'],['rappeler','gọi lại','☎️']]),
- pg('carte','La carte au trésor','La carte dit : « Va tout droit jusqu’à la fontaine. Tourne à gauche, puis prends la deuxième rue à droite. »','Que fait-on après la fontaine ?',
+ pg('carte','La carte au trésor','« Va tout droit jusqu’à la fontaine. Tourne à gauche, puis prends la deuxième rue à droite. »','Que fait-on après la fontaine ?',
   [bb('Et après la fontaine ?',4,8,26)],
   [['On tourne à droite.','À droite là bên phải, việc đó làm sau cùng.'],['On tourne à gauche.','Đúng rồi! Tourne à gauche là rẽ trái.'],['On continue tout droit.','Đi thẳng là để đến đài phun nước. Đến nơi rồi thì rẽ.']],1,
   ['Va tout droit = đi thẳng. Tourne à gauche = rẽ trái.','Jusqu’à = cho đến. Puis = rồi sau đó.','La première, la deuxième, la troisième: thứ nhất, thứ hai, thứ ba.'],
   [['tout droit','đi thẳng','⬆️'],['tourner','rẽ','↩️'],['une fontaine','đài phun nước','⛲']]),
- pg('menteur','Un seul dit la vérité','Quelqu’un a cassé la fenêtre avec le ballon. Tí dit : « C’est Nhi ! » Nhi dit : « Ce n’est pas moi. » Tôm dit : « Ce n’est pas moi. » Un seul des trois dit la vérité.','Qui a cassé la fenêtre ?',
+ pg('menteur','Un seul dit la vérité','Tí dit : « C’est Nhi ! » Nhi et Tôm disent : « Ce n’est pas moi. »','Qui a cassé la fenêtre ?',
   [bb('Un seul dit la vérité... Hmm !',50,2,34,'r')],
   [['Nhi.','Nếu là Nhi thì cả Tí và Tôm đều nói thật, thành hai người nói thật rồi.'],['Tí.','Nếu là Tí thì cả Nhi và Tôm đều nói thật, cũng là hai người.'],['Tôm.','Siêu quá! Nếu là Tôm thì Tí nói sai, Tôm nói sai, chỉ có Nhi nói thật.']],2,
   ['Dire la vérité = nói thật. Mentir = nói dối.','Ce n’est pas moi = Không phải tớ.','Mẹo hack não: thử từng người, xem trường hợp nào khớp với đề.'],
@@ -621,7 +624,7 @@ const PAGES=[
   [['Soixante-dix ans.','Chính xác! 7 x 10 = 70. Người Pháp đọc 70 là soixante-dix, tức 60 + 10.'],['Dix-sept ans.','Dix-sept là 17, tức là cộng. Dix fois là gấp mười cơ.'],['Quatre-vingts ans.','Quatre-vingts là 80, bốn lần hai mươi. Tính lại 7 x 10 nhé.']],0,
   ['70 = soixante-dix (60 + 10).','80 = quatre-vingts (4 x 20).','90 = quatre-vingt-dix (4 x 20 + 10). Đếm tiếng Pháp cũng hack não!'],
   [['soixante-dix','bảy mươi','🔢'],['dix fois','mười lần','✖️'],['l’âge','tuổi','🎂']]),
- pg('tresor','Le trésor, enfin !','May ouvre le coffre. Dedans, il y a un mot : « Le vrai trésor, c’est ce qu’on partage avec les autres. » Et douze bonbons pour trois enfants !','Combien de bonbons pour chacun ?',
+ pg('tresor','Le trésor, enfin !','Dans le coffre, il y a douze bonbons pour trois enfants !','Combien de bonbons pour chacun ?',
   [bb('On a réussi !',18,8,20),bb('Et maintenant, on partage !',46,24,30,'r')],
   [['Trois.','3 x 3 = 9, vẫn còn thừa ba cái kẹo.'],['Quatre.','Bravo! 12 chia 3 là 4. Chia đều cho cả ba chị em.'],['Douze.','Douze là tất cả số kẹo. Phải chia cho ba bạn nhỏ cơ.']],1,
   ['Partager = chia sẻ. Chacun = mỗi người.','On a réussi ! = Mình làm được rồi!','Vui mà có người cùng chia thì thành vui gấp ba.'],
@@ -633,8 +636,18 @@ const EN=[];
 const esc=s=>String(s).replace(/ ([!?:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg=(name,label)=>`<svg viewBox="0 0 800 500" role="img" aria-label="${esc(label)}">${SCENES[name]()}</svg>`;
 const bub=(b,k,i)=>`<div${i!=null?` data-k="b${i}_${k}" role="button" tabindex="0"`:''} class="b${b.tail?' '+b.tail:''}${b.shout?' shout':''}" style="left:${b.x}%;top:${b.y}%;max-width:${b.w}%">${esc(b.t)}</div>`;
+/* lean text: short story (src/lean/stories.json), short hints, one-line lesson */
+const LEAN_S=[];
+{const sents=s=>String(s).replace(/([.!?…])\s+/g,'$1\u0001').split('\u0001').map(x=>x.trim()).filter(Boolean);
+PAGES.forEach((p,i)=>{
+  if(LEAN_S[i])p.story=LEAN_S[i];
+  p.opts=p.opts.map((o,j)=>{const ss=sents(o[1]);let f=ss[0]||'';
+    if(j!==p.ok){f='';for(const x of ss){f=(f?f+' ':'')+x;if(f.length>=18)break}}
+    return [String(o[0]).replace(/([^.])\.$/,'$1'),f]});
+  if(Array.isArray(p.lesson)&&p.lesson.length){const L=p.lesson;p.lesson=[L[0],...L.slice(1).filter(x=>x.includes('='))].slice(0,3)}
+});}
 const WORDS=PAGES.map((p,i)=>(typeof EN!=='undefined'&&EN[i])||p.en||[]);
-const AUD={"n0":[0,109872],"f0_1":[109872,5328],"b0_0":[115200,15408],"w:une trace":[130608,5040],"w:une patte":[135648,4752],"w:disparaître":[140400,5760],"n1":[146160,91872],"f1_2":[238032,5472],"b1_0":[243504,7344],"w:un trésor":[250848,5328],"w:au milieu":[256176,4464],"w:non plus":[260640,4608],"n2":[265248,75312],"f2_0":[340560,3456],"b2_0":[344016,10368],"w:le plus grand":[354384,5616],"w:le plus petit":[360000,5616],"w:entre":[365616,3456],"n3":[369072,141984],"f3_1":[511056,5040],"b3_0":[516096,11808],"b3_1":[527904,5040],"w:un message":[532944,5472],"w:une clé":[538416,4176],"w:une lettre":[542592,4608],"n4":[547200,92160],"f4_2":[639360,5040],"b4_0":[644400,5328],"w:lourd":[649728,3888],"w:une plume":[653616,4896],"w:un piège":[658512,4608],"n5":[663120,139968],"f5_0":[803088,23904],"b5_0":[826992,10944],"w:inconnu":[837936,4752],"w:occupé":[842688,4320],"w:rappeler":[847008,4032],"n6":[851040,104256],"f6_1":[955296,5904],"b6_0":[961200,6912],"w:tout droit":[968112,3888],"w:tourner":[972000,3744],"w:une fontaine":[975744,6048],"n7":[981792,129744],"f7_2":[1111536,3600],"b7_0":[1115136,12384],"w:la vérité":[1127520,5184],"w:casser":[1132704,3888],"w:quelqu’un":[1136592,4464],"n8":[1141056,89856],"f8_0":[1230912,7632],"b8_0":[1238544,11376],"b8_1":[1249920,6912],"w:soixante-dix":[1256832,7200],"w:dix fois":[1264032,4032],"w:l’âge":[1268064,4464],"n9":[1272528,121680],"f9_1":[1394208,3744],"b9_0":[1397952,5328],"b9_1":[1403280,8496],"w:partager":[1411776,4752],"w:réussir":[1416528,5616],"w:chacun":[1422144,4032]};const PACK='audio/francais-enquete.mp3';const PACKLEN=1426176;
+const AUD={"n0":[0,99216],"f0_1":[99216,5328],"b0_0":[104544,15408],"w:une trace":[119952,5040],"w:une patte":[124992,4752],"w:disparaître":[129744,5760],"n1":[135504,83376],"f1_2":[218880,5472],"b1_0":[224352,7344],"w:un trésor":[231696,5328],"w:au milieu":[237024,4464],"w:non plus":[241488,4608],"n2":[246096,75312],"f2_0":[321408,3456],"b2_0":[324864,10368],"w:le plus grand":[335232,5616],"w:le plus petit":[340848,5616],"w:entre":[346464,3456],"n3":[349920,129600],"f3_1":[479520,5040],"b3_0":[484560,11808],"b3_1":[496368,5040],"w:un message":[501408,5472],"w:une clé":[506880,4176],"w:une lettre":[511056,4608],"n4":[515664,77040],"f4_2":[592704,5040],"b4_0":[597744,5328],"w:lourd":[603072,3888],"w:une plume":[606960,4896],"w:un piège":[611856,4608],"n5":[616464,109872],"f5_0":[726336,23904],"b5_0":[750240,10944],"w:inconnu":[761184,4752],"w:occupé":[765936,4320],"w:rappeler":[770256,4032],"n6":[774288,95184],"f6_1":[869472,5904],"b6_0":[875376,6912],"w:tout droit":[882288,3888],"w:tourner":[886176,3744],"w:une fontaine":[889920,6048],"n7":[895968,82368],"f7_2":[978336,3600],"b7_0":[981936,12384],"w:la vérité":[994320,5184],"w:casser":[999504,3888],"w:quelqu’un":[1003392,4464],"n8":[1007856,89856],"f8_0":[1097712,7632],"b8_0":[1105344,11376],"b8_1":[1116720,6912],"w:soixante-dix":[1123632,7200],"w:dix fois":[1130832,4032],"w:l’âge":[1134864,4464],"n9":[1139328,82656],"f9_1":[1221984,3744],"b9_0":[1225728,5328],"b9_1":[1231056,8496],"w:partager":[1239552,4752],"w:réussir":[1244304,5616],"w:chacun":[1249920,4032]};const PACK='audio/francais-enquete.mp3';const PACKLEN=1253952;
 const ENS=[];
 const ensBlock=i=>{const e=ENS[i];return e?`<details class="ens"><summary>🇺🇸 Truyện bằng tiếng Anh</summary><p lang="en">${esc(e.s)}</p><p lang="en"><b>${esc(e.q)}</b></p><p lang="en">${e.o.map((o,j)=>'ABC'[j]+'. '+esc(o)).join('<br>')}</p></details>`:''};
 const CREDIT=Object.keys(AUD).length?'<p class="credit">🔊 Giọng đọc tiếng Pháp do máy tạo: Supertonic 3, giọng nữ.</p>':'';
@@ -642,8 +655,7 @@ const wchip=(w,i)=>`<button class="w" type="button" data-en="${esc(w[0])}" data-
 const enw=i=>WORDS[i].length?`<div class="enw"><h4>🎁 Quà tiếng Pháp: ${WORDS[i].length} từ mới</h4><div class="ws">${WORDS[i].map(w=>wchip(w,i)).join('')}</div><p class="wh">Chạm vào từ để nghe đọc tiếng Pháp.</p></div>`:'';
 const N=PAGES.length;
 const cover=`<section class="pg" id="bia"><article class="sheet"><div class="body"><figure class="scene">${svg('cover','May, Bơ và Jun vẫy chào dưới cầu vồng, bên kính lúp và mảnh ghép')}</figure>
-<div class="intro"><p class="big">Français 3: May mène l’enquête</p><h3>Tập 53: Tiếng Pháp cho May</h3><p>${N} tình huống, ${N} câu hỏi. Con xem tranh, chọn cách làm đúng và sưu tầm thật nhiều ngôi sao nhé!</p>
-<ul class="cast"><li><b>May</b>, 7 tuổi: chị cả, hay suy nghĩ, thích tìm hiểu.</li><li><b>Bơ</b>, 6 tuổi: em trai hiếu động, tò mò mọi thứ.</li><li><b>Jun</b>, 2 tuổi: em gái út bé xíu, lúc nào cũng đòi theo anh chị.</li></ul>
+<div class="intro"><p class="big">Français 3: May mène l’enquête</p><h3>Tập 53: Tiếng Pháp cho May</h3>
 <button class="btn" type="button" data-go="1">Mở trang 1 ›</button></div></div></article></section>`;
 const pages=PAGES.map((p,i)=>`<section class="pg" id="trang-${i+1}" data-i="${i}"><article class="sheet"><header class="ph"><span class="no">${i+1}</span><h2>${esc(p.title)}</h2></header>
 <div class="body"><figure class="scene">${svg(p.scene,p.title)}${p.bubbles.map((b,k)=>bub(b,k,i)).join('')}</figure>
@@ -654,9 +666,9 @@ const NW=WORDS.reduce((a,w)=>a+w.length,0);
 const album=`<div class="album"><h3>📒 Album sticker <span class="cnt" id="albn">0/${N}</span></h3><p>Mỗi câu trả lời đúng mở một sticker. Chạm vào sticker để mở lại trang đó.</p><div class="stks">${PAGES.map((p,i)=>`<button class="stk" type="button" data-go="${i+1}" data-k="${i}" aria-label="Trang ${i+1}: ${esc(p.title)}"><span class="pic"><svg viewBox="0 0 800 500" aria-hidden="true">${SCENES[p.scene]()}</svg></span><span class="cap">${i+1}. ${esc(p.title)}</span></button>`).join('')}</div></div>`;
 const wbook=NW?`<div class="wbook"><h3>🔤 Sổ từ tiếng Pháp <span class="cnt" id="wbn">0/${NW}</span></h3><p>Trả lời đúng mỗi trang để mở từ mới. Chạm vào từ đã mở để nghe đọc.</p><div class="ws">${WORDS.map((ws,i)=>ws.map(w=>wchip(w,i)).join('')).join('')}</div></div>`:'';
 const end=`<section class="pg" id="giay-khen"><article class="sheet"><div class="body"><figure class="scene">${svg('end','May, Bơ, Jun ăn mừng bên ngôi sao lớn')}</figure>
-<div class="intro"><p class="big">Giấy khen</p><h3 id="endline">Con đã sưu tầm được 0/${N} ngôi sao!</h3><p>Con đã đọc và hiểu ${N} câu chuyện tiếng Pháp. Bố mẹ rất tự hào về con!</p>
+<div class="intro"><p class="big">Giấy khen</p><h3 id="endline">Con đã sưu tầm được 0/${N} ngôi sao!</h3>
 <button class="btn" type="button" id="again">Đọc lại từ đầu</button>
-<div class="parent"><h3>Dành cho bố mẹ</h3><p>Lần đầu, để con nghe và tự đoán. Lần hai, con đọc to theo. Sai không sao, lời giải thích tiếng Việt sẽ hiện ra. Giọng đọc tiếng Pháp do máy tạo.</p>${CREDIT}</div></div></div>${album}${wbook}</article></section>`;
+<details class="parent"><summary>Dành cho bố mẹ</summary><p>Lần đầu, để con nghe và tự đoán. Lần hai, con đọc to theo. Sai không sao, lời giải thích tiếng Việt sẽ hiện ra. Giọng đọc tiếng Pháp do máy tạo.</p>${CREDIT}</details></div></div>${album}${wbook}</article></section>`;
 const book=document.getElementById('book');
 book.innerHTML=cover+pages+end;
 const all=[...book.children],TOTAL=all.length;
@@ -809,7 +821,7 @@ async function findBase(b){
   return Math.max(t,0);
 }
 function loadPack(){
-  if(!packP&&HAS_AUD)packP=fetch(PACK).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(async b=>{base=await findBase(b);pack=b}).catch(()=>{packP=null});
+  if(!packP&&HAS_AUD)packP=fetch(PACK+'?v='+PACKLEN).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(async b=>{base=await findBase(b);pack=b}).catch(()=>{packP=null});
   return packP;
 }
 if(HAS_AUD)loadPack();

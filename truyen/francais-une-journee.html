@@ -151,6 +151,9 @@ button{font-family:inherit}
 .nav{position:sticky;bottom:0;z-index:30;padding:14px 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(to top,var(--desk) 72%,transparent)}
 .top .home{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 .top .home:hover{filter:brightness(1.06)}
+.enw .wh,.album>p,.wbook>p{display:none}
+details.parent summary{font:800 16px/1.3 "Baloo 2",system-ui,sans-serif;cursor:pointer}
+details.parent[open] summary{margin-bottom:6px}
 .lsay{display:none!important}
 </style>
 </head>
@@ -575,52 +578,52 @@ const SCENES={cover:()=>COVER()+stk(92,420,'🥐',34)+stk(708,420,'🇫🇷',34)
  dodo:()=>nightRoom()+bed(40,410)+lamp(560,true)+A('mom',670,'smile','hold',{f:1})+K('na',400,'sleep','down')+K('jun',510,'smile','wave'),
 };
 const PAGES=[
- pg('reveil','Le réveil sonne !','Il est sept heures. Le réveil sonne et maman ouvre les rideaux. May se lève tout de suite.','Que fait May à sept heures ?',
+ pg('reveil','Le réveil sonne !','Il est sept heures, le réveil sonne.','Que fait May à sept heures ?',
   [bb('Debout, ma chérie !',58,6,24,'r'),bb('J’arrive, maman !',26,28,22)],
   [['Elle se lève.','Đúng rồi! Se lever là thức dậy, ra khỏi giường: je me lève, elle se lève.'],['Elle se couche.','Se coucher là đi ngủ. Trong truyện May làm ngược lại cơ.'],['Elle se promène.','Se promener là đi dạo. May mới ngủ dậy thôi mà.']],0,
   ['Je me lève, tu te lèves, elle se lève.','Động từ có se thì đổi me, te, se theo người làm.','Il est sept heures = Bây giờ là bảy giờ.'],
   [['se lever','thức dậy','🌅'],['un réveil','đồng hồ báo thức','⏰'],['un rideau','rèm cửa','🪟']]),
- pg('dents','Deux minutes, pas moins !','Dans la salle de bains, May se brosse les dents. Bơ, lui, dort encore debout devant le lavabo.','Qu’est-ce que May dit à Bơ ?',
+ pg('dents','Deux minutes, pas moins !','May se brosse les dents, mais Bơ dort debout.','Qu’est-ce que May dit à Bơ ?',
   [bb('Réveille-toi, Bơ !',20,8,22),bb('Zzz...',58,18,12,'r')],
   [['Brosse-toi les cheveux avec la brosse à dents !','Cheveux là tóc. Bàn chải răng mà chải tóc thì buồn cười quá!'],['Mange le dentifrice !','Dentifrice là kem đánh răng, không ăn được đâu.'],['Brosse-toi les dents pendant deux minutes !','Chính xác! Pendant deux minutes là trong hai phút.']],2,
   ['Brosse-toi les dents ! = Em đánh răng đi!','Bảo ai làm gì thì đưa toi ra sau: lave-toi, lève-toi.','Đánh răng đủ hai phút, sáng và tối.'],
   [['se brosser les dents','đánh răng','🪥'],['le dentifrice','kem đánh răng','🧴'],['un lavabo','bồn rửa mặt','🚰']]),
- pg('petitdej','Le petit déjeuner','Sur la table, il y a des croissants, des fraises et du lait. Il n’y a plus de confiture.','Quelle phrase est vraie ?',
+ pg('petitdej','Le petit déjeuner','Il y a des croissants, des fraises et du lait, mais plus de confiture.','Quelle phrase est vraie ?',
   [bb('J’ai une faim de loup !',56,8,24,'r')],
   [['Il y a beaucoup de confiture.','Đọc lại nhé: il n’y a plus de confiture là hết mứt rồi.'],['Il reste des fraises.','Đúng rồi! Trên bàn vẫn còn dâu tây.'],['Il n’y a pas de lait.','Trên bàn có sữa mà: du lait.']],1,
   ['Il y a = có. Il n’y a plus de = không còn nữa.','Une faim de loup: đói như sói, tức là đói lắm.','Bữa sáng giúp con đủ sức học cả buổi.'],
   [['le petit déjeuner','bữa sáng','🥐'],['la confiture','mứt','🍓'],['avoir faim','đói bụng','😋']]),
- pg('chemin','Sur le chemin de l’école','May, Bơ et papa vont à l’école à pied. Au passage piéton, le petit bonhomme est rouge.','Qu’est-ce qu’il faut faire ?',
+ pg('chemin','Sur le chemin de l’école','Au passage piéton, le petit bonhomme est rouge.','Qu’est-ce qu’il faut faire ?',
   [bb('On est en retard !',36,8,22),bb('La sécurité d’abord.',62,24,22,'r')],
   [['Il faut courir très vite.','Courir là chạy. Đèn đang đỏ mà chạy sang thì nguy hiểm.'],['Il faut traverser les yeux fermés.','Les yeux fermés là nhắm mắt. Sang đường phải nhìn hai bên chứ!'],['Il faut attendre le bonhomme vert.','Chính xác! Chờ người đi bộ màu xanh rồi mới sang.']],2,
   ['Il faut + động từ nguyên mẫu = phải làm gì.','À pied = đi bộ, à vélo = đi xe đạp, en bus = đi xe buýt.','Muộn học cũng phải chờ đèn xanh.'],
   [['traverser','sang đường','🚸'],['attendre','chờ','⏳'],['un passage piéton','vạch qua đường','🚶']]),
- pg('classe','Une question difficile','La maîtresse demande : « Si aujourd’hui c’est lundi, quel jour sera après-demain ? » May lève la main.','Quelle est la bonne réponse ?',
+ pg('classe','Une question difficile','« Si aujourd’hui c’est lundi, quel jour sera après-demain ? »','Quelle est la bonne réponse ?',
   [bb('Moi, maîtresse !',2,30,22),bb('Hmm... demain, c’est mardi...',42,29,28)],
   [['Mercredi.','Giỏi quá! Lundi, mardi, mercredi. Après-demain là ngày kia.'],['Mardi.','Mardi là demain, ngày mai. Cô hỏi après-demain cơ.'],['Dimanche.','Dimanche là hôm qua mất rồi.']],0,
   ['Hier, aujourd’hui, demain, après-demain: hôm qua, hôm nay, ngày mai, ngày kia.','Các ngày: lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche.','Muốn nói thì giơ tay: lever la main.'],
   [['après-demain','ngày kia','📅'],['lever la main','giơ tay','✋'],['une réponse','câu trả lời','💡']]),
- pg('cantine','À la cantine','À midi, May mange à la cantine. Tí regarde ses brocolis et ne les touche pas.','Que peut dire May pour l’aider ?',
+ pg('cantine','À la cantine','À la cantine, Tí ne touche pas ses brocolis.','Que peut dire May pour l’aider ?',
   [bb('Beurk, je n’aime pas ça.',56,8,24,'r')],
   [['Tu es nul !','Câu này làm bạn buồn. Nul là kém cỏi, không nên nói với bạn.'],['Goûte un petit morceau, tu vas voir !','Đúng rồi! Goûter là nếm thử. Rủ bạn thử một miếng nhỏ thôi.'],['Donne-moi ton dessert !','Dessert là món tráng miệng. Đòi đồ của bạn thì không giúp được bạn.']],1,
   ['Je n’aime pas ça = Tớ không thích món đó.','Goûte ! = Nếm thử đi!','Un petit morceau = một miếng nhỏ.'],
   [['goûter','nếm thử','👅'],['un morceau','một miếng','🍽️'],['la cantine','nhà ăn','🥗']]),
- pg('recre','À la récréation','Dans la cour, May et Nhi jouent à chat. Tôm est assis tout seul et il a l’air triste.','Qu’est-ce que May peut lui demander ?',
+ pg('recre','À la récréation','Tôm est assis tout seul, l’air triste.','Qu’est-ce que May peut lui demander ?',
   [bb('Tu ne m’attraperas pas !',36,6,26),bb('...',74,22,8,'r')],
   [['Pourquoi tu es si petit ?','Hỏi vậy làm bạn càng buồn hơn.'],['Tu as quel âge ?','Hỏi tuổi thì bạn vẫn ngồi một mình thôi.'],['Tu veux jouer avec nous ?','Chính xác! Bạn có muốn chơi với bọn tớ không?']],2,
   ['Tu veux + động từ ? = Bạn có muốn ... không?','Avoir l’air triste = trông có vẻ buồn.','Jouer à chat = chơi đuổi bắt.'],
   [['la récréation','giờ ra chơi','🔔'],['tout seul','một mình','🧍'],['avec nous','với bọn tớ','🧑‍🤝‍🧑']]),
- pg('devoirs','Jun veut dessiner','May fait ses devoirs. Jun arrive avec un gros feutre et veut dessiner sur le cahier de May !','Quelle est la meilleure idée ?',
+ pg('devoirs','Jun veut dessiner','Jun veut dessiner sur les devoirs de May !','Quelle est la meilleure idée ?',
   [bb('Moi aussi ! Moi aussi !',56,10,24,'r')],
   [['Donner une feuille blanche à Jun.','Đúng rồi! Jun có giấy riêng để vẽ, vở của May vẫn sạch.'],['Crier sur Jun.','Crier là la hét. Em bé 2 tuổi sẽ sợ và khóc.'],['Laisser Jun dessiner sur le cahier.','Vở bài tập bị vẽ lem thì mai nộp cô sao được?']],0,
   ['Faire ses devoirs = làm bài tập về nhà.','Mon cahier, ton cahier, son cahier: vở của tớ, của bạn, của bạn ấy.','Em nhỏ muốn chơi cùng, hãy cho em việc vừa sức.'],
   [['les devoirs','bài tập về nhà','📚'],['une feuille','tờ giấy','📄'],['un feutre','bút dạ','🖍️']]),
- pg('cuisine','Le petit chef','Papa prépare une soupe. Il dit : « D’abord on lave les légumes, ensuite on les coupe, enfin on les cuit. »','Que fait-on en premier ?',
+ pg('cuisine','Le petit chef','« D’abord on lave les légumes, ensuite on les coupe, enfin on les cuit. »','Que fait-on en premier ?',
   [bb('Tu m’aides, May ?',58,6,22,'r'),bb('Oui, chef !',30,24,16)],
   [['On coupe les légumes.','Couper là cắt, việc này đứng thứ hai: ensuite.'],['On lave les légumes.','Chính xác! D’abord là trước tiên: rửa rau đã.'],['On cuit les légumes.','Cuire là nấu chín, việc cuối cùng: enfin.']],1,
   ['D’abord, ensuite, enfin: trước tiên, tiếp theo, cuối cùng.','On lave, on coupe, on cuit: mình rửa, mình cắt, mình nấu.','Dao và bếp thì để bố mẹ làm.'],
   [['d’abord','trước tiên','1️⃣'],['ensuite','tiếp theo','2️⃣'],['enfin','cuối cùng','🏁']]),
- pg('dodo','Bonne nuit !','Il est neuf heures moins le quart. May a lu une histoire à Jun et elles vont se coucher.','Quelle heure est-il ?',
+ pg('dodo','Bonne nuit !','Il est neuf heures moins le quart, May va se coucher.','Quelle heure est-il ?',
   [bb('Fais de beaux rêves !',58,6,26,'r'),bb('Bonne nuit, maman.',28,28,24)],
   [['Neuf heures et quart.','Et quart là hơn 15 phút: 9 giờ 15.'],['Neuf heures et demie.','Et demie là rưỡi: 9 giờ 30.'],['Huit heures quarante-cinq.','Giỏi quá! Moins le quart là kém 15 phút, tức 8 giờ 45.']],2,
   ['Et quart = hơn 15 phút, et demie = rưỡi, moins le quart = kém 15 phút.','Fais de beaux rêves ! = Chúc con mơ đẹp!','Ngủ đủ giấc thì mai mới vui.'],
@@ -632,8 +635,18 @@ const EN=[];
 const esc=s=>String(s).replace(/ ([!?:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg=(name,label)=>`<svg viewBox="0 0 800 500" role="img" aria-label="${esc(label)}">${SCENES[name]()}</svg>`;
 const bub=(b,k,i)=>`<div${i!=null?` data-k="b${i}_${k}" role="button" tabindex="0"`:''} class="b${b.tail?' '+b.tail:''}${b.shout?' shout':''}" style="left:${b.x}%;top:${b.y}%;max-width:${b.w}%">${esc(b.t)}</div>`;
+/* lean text: short story (src/lean/stories.json), short hints, one-line lesson */
+const LEAN_S=[];
+{const sents=s=>String(s).replace(/([.!?…])\s+/g,'$1\u0001').split('\u0001').map(x=>x.trim()).filter(Boolean);
+PAGES.forEach((p,i)=>{
+  if(LEAN_S[i])p.story=LEAN_S[i];
+  p.opts=p.opts.map((o,j)=>{const ss=sents(o[1]);let f=ss[0]||'';
+    if(j!==p.ok){f='';for(const x of ss){f=(f?f+' ':'')+x;if(f.length>=18)break}}
+    return [String(o[0]).replace(/([^.])\.$/,'$1'),f]});
+  if(Array.isArray(p.lesson)&&p.lesson.length){const L=p.lesson;p.lesson=[L[0],...L.slice(1).filter(x=>x.includes('='))].slice(0,3)}
+});}
 const WORDS=PAGES.map((p,i)=>(typeof EN!=='undefined'&&EN[i])||p.en||[]);
-const AUD={"n0":[0,104832],"f0_0":[104832,5328],"b0_0":[110160,6912],"b0_1":[117072,5904],"w:se lever":[122976,4608],"w:un réveil":[127584,5184],"w:un rideau":[132768,4320],"n1":[137088,132624],"f1_2":[269712,17424],"b1_0":[287136,7056],"w:se brosser les dents":[294192,6624],"w:le dentifrice":[300816,6768],"w:un lavabo":[307584,4608],"n2":[312192,97776],"f2_1":[409968,7344],"b2_0":[417312,6192],"w:le petit déjeuner":[423504,6336],"w:la confiture":[429840,6336],"w:avoir faim":[436176,4896],"n3":[441072,114048],"f3_2":[555120,11232],"b3_0":[566352,5760],"b3_1":[572112,7632],"w:traverser":[579744,4752],"w:attendre":[584496,4320],"w:un passage piéton":[588816,7488],"n4":[596304,112752],"f4_0":[709056,4896],"b4_0":[713952,5472],"b4_1":[719424,14256],"w:après-demain":[733680,4896],"w:lever la main":[738576,5472],"w:une réponse":[744048,5616],"n5":[749664,101664],"f5_1":[851328,14112],"b5_0":[865440,7632],"w:goûter":[873072,3888],"w:un morceau":[876960,4752],"w:la cantine":[881712,5184],"n6":[886896,101376],"f6_2":[988272,7632],"b6_0":[995904,7632],"w:la récréation":[1003536,6048],"w:tout seul":[1009584,4320],"w:avec nous":[1013904,4464],"n7":[1018368,117360],"f7_0":[1135728,11664],"b7_0":[1147392,11664],"w:les devoirs":[1159056,5184],"w:une feuille":[1164240,4752],"w:un feutre":[1168992,4320],"n8":[1173312,109008],"f8_1":[1282320,6480],"b8_0":[1288800,5184],"b8_1":[1293984,4608],"w:d’abord":[1298592,4176],"w:ensuite":[1302768,4608],"w:enfin":[1307376,3600],"n9":[1310976,104112],"f9_2":[1415088,7920],"b9_0":[1423008,7776],"b9_1":[1430784,6192],"w:se coucher":[1436976,5040],"w:un rêve":[1442016,4752],"w:moins le quart":[1446768,5472]};const PACK='audio/francais-une-journee.mp3';const PACKLEN=1452240;
+const AUD={"n0":[0,76896],"f0_0":[76896,5328],"b0_0":[82224,6912],"b0_1":[89136,5904],"w:se lever":[95040,4608],"w:un réveil":[99648,5184],"w:un rideau":[104832,4320],"n1":[109152,108144],"f1_2":[217296,17424],"b1_0":[234720,7056],"w:se brosser les dents":[241776,6624],"w:le dentifrice":[248400,6768],"w:un lavabo":[255168,4608],"n2":[259776,89136],"f2_1":[348912,7344],"b2_0":[356256,6192],"w:le petit déjeuner":[362448,6336],"w:la confiture":[368784,6336],"w:avoir faim":[375120,4896],"n3":[380016,95616],"f3_2":[475632,11232],"b3_0":[486864,5760],"b3_1":[492624,7632],"w:traverser":[500256,4752],"w:attendre":[505008,4320],"w:un passage piéton":[509328,7488],"n4":[516816,87552],"f4_0":[604368,4896],"b4_0":[609264,5472],"b4_1":[614736,14256],"w:après-demain":[628992,4896],"w:lever la main":[633888,5472],"w:une réponse":[639360,5616],"n5":[644976,83808],"f5_1":[728784,14112],"b5_0":[742896,7632],"w:goûter":[750528,3888],"w:un morceau":[754416,4752],"w:la cantine":[759168,5184],"n6":[764352,74592],"f6_2":[838944,7632],"b6_0":[846576,7632],"w:la récréation":[854208,6048],"w:tout seul":[860256,4320],"w:avec nous":[864576,4464],"n7":[869040,93024],"f7_0":[962064,11664],"b7_0":[973728,11664],"w:les devoirs":[985392,5184],"w:une feuille":[990576,4752],"w:un feutre":[995328,4320],"n8":[999648,90720],"f8_1":[1090368,6480],"b8_0":[1096848,5184],"b8_1":[1102032,4608],"w:d’abord":[1106640,4176],"w:ensuite":[1110816,4608],"w:enfin":[1115424,3600],"n9":[1119024,84528],"f9_2":[1203552,7920],"b9_0":[1211472,7776],"b9_1":[1219248,6192],"w:se coucher":[1225440,5040],"w:un rêve":[1230480,4752],"w:moins le quart":[1235232,5472]};const PACK='audio/francais-une-journee.mp3';const PACKLEN=1240704;
 const ENS=[];
 const ensBlock=i=>{const e=ENS[i];return e?`<details class="ens"><summary>🇺🇸 Truyện bằng tiếng Anh</summary><p lang="en">${esc(e.s)}</p><p lang="en"><b>${esc(e.q)}</b></p><p lang="en">${e.o.map((o,j)=>'ABC'[j]+'. '+esc(o)).join('<br>')}</p></details>`:''};
 const CREDIT=Object.keys(AUD).length?'<p class="credit">🔊 Giọng đọc tiếng Pháp do máy tạo: Supertonic 3, giọng nữ.</p>':'';
@@ -641,8 +654,7 @@ const wchip=(w,i)=>`<button class="w" type="button" data-en="${esc(w[0])}" data-
 const enw=i=>WORDS[i].length?`<div class="enw"><h4>🎁 Quà tiếng Pháp: ${WORDS[i].length} từ mới</h4><div class="ws">${WORDS[i].map(w=>wchip(w,i)).join('')}</div><p class="wh">Chạm vào từ để nghe đọc tiếng Pháp.</p></div>`:'';
 const N=PAGES.length;
 const cover=`<section class="pg" id="bia"><article class="sheet"><div class="body"><figure class="scene">${svg('cover','May, Bơ và Jun vẫy chào dưới cầu vồng, bên bánh sừng bò và lá cờ nước Pháp')}</figure>
-<div class="intro"><p class="big">Français 1: Une journée avec May</p><h3>Tập 51: Tiếng Pháp cho May</h3><p>${N} tình huống, ${N} câu hỏi. Con xem tranh, chọn cách làm đúng và sưu tầm thật nhiều ngôi sao nhé!</p>
-<ul class="cast"><li><b>May</b>, 7 tuổi: chị cả, hay suy nghĩ, thích tìm hiểu.</li><li><b>Bơ</b>, 6 tuổi: em trai hiếu động, tò mò mọi thứ.</li><li><b>Jun</b>, 2 tuổi: em gái út bé xíu, lúc nào cũng đòi theo anh chị.</li></ul>
+<div class="intro"><p class="big">Français 1: Une journée avec May</p><h3>Tập 51: Tiếng Pháp cho May</h3>
 <button class="btn" type="button" data-go="1">Mở trang 1 ›</button></div></div></article></section>`;
 const pages=PAGES.map((p,i)=>`<section class="pg" id="trang-${i+1}" data-i="${i}"><article class="sheet"><header class="ph"><span class="no">${i+1}</span><h2>${esc(p.title)}</h2></header>
 <div class="body"><figure class="scene">${svg(p.scene,p.title)}${p.bubbles.map((b,k)=>bub(b,k,i)).join('')}</figure>
@@ -653,9 +665,9 @@ const NW=WORDS.reduce((a,w)=>a+w.length,0);
 const album=`<div class="album"><h3>📒 Album sticker <span class="cnt" id="albn">0/${N}</span></h3><p>Mỗi câu trả lời đúng mở một sticker. Chạm vào sticker để mở lại trang đó.</p><div class="stks">${PAGES.map((p,i)=>`<button class="stk" type="button" data-go="${i+1}" data-k="${i}" aria-label="Trang ${i+1}: ${esc(p.title)}"><span class="pic"><svg viewBox="0 0 800 500" aria-hidden="true">${SCENES[p.scene]()}</svg></span><span class="cap">${i+1}. ${esc(p.title)}</span></button>`).join('')}</div></div>`;
 const wbook=NW?`<div class="wbook"><h3>🔤 Sổ từ tiếng Pháp <span class="cnt" id="wbn">0/${NW}</span></h3><p>Trả lời đúng mỗi trang để mở từ mới. Chạm vào từ đã mở để nghe đọc.</p><div class="ws">${WORDS.map((ws,i)=>ws.map(w=>wchip(w,i)).join('')).join('')}</div></div>`:'';
 const end=`<section class="pg" id="giay-khen"><article class="sheet"><div class="body"><figure class="scene">${svg('end','May, Bơ, Jun ăn mừng bên ngôi sao lớn')}</figure>
-<div class="intro"><p class="big">Giấy khen</p><h3 id="endline">Con đã sưu tầm được 0/${N} ngôi sao!</h3><p>Con đã đọc và hiểu ${N} câu chuyện tiếng Pháp. Bố mẹ rất tự hào về con!</p>
+<div class="intro"><p class="big">Giấy khen</p><h3 id="endline">Con đã sưu tầm được 0/${N} ngôi sao!</h3>
 <button class="btn" type="button" id="again">Đọc lại từ đầu</button>
-<div class="parent"><h3>Dành cho bố mẹ</h3><p>Lần đầu, để con nghe và tự đoán. Lần hai, con đọc to theo. Sai không sao, lời giải thích tiếng Việt sẽ hiện ra. Giọng đọc tiếng Pháp do máy tạo.</p>${CREDIT}</div></div></div>${album}${wbook}</article></section>`;
+<details class="parent"><summary>Dành cho bố mẹ</summary><p>Lần đầu, để con nghe và tự đoán. Lần hai, con đọc to theo. Sai không sao, lời giải thích tiếng Việt sẽ hiện ra. Giọng đọc tiếng Pháp do máy tạo.</p>${CREDIT}</details></div></div>${album}${wbook}</article></section>`;
 const book=document.getElementById('book');
 book.innerHTML=cover+pages+end;
 const all=[...book.children],TOTAL=all.length;
@@ -808,7 +820,7 @@ async function findBase(b){
   return Math.max(t,0);
 }
 function loadPack(){
-  if(!packP&&HAS_AUD)packP=fetch(PACK).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(async b=>{base=await findBase(b);pack=b}).catch(()=>{packP=null});
+  if(!packP&&HAS_AUD)packP=fetch(PACK+'?v='+PACKLEN).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(async b=>{base=await findBase(b);pack=b}).catch(()=>{packP=null});
   return packP;
 }
 if(HAS_AUD)loadPack();

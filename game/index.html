@@ -131,6 +131,11 @@ svg{display:block}
 .how{list-style:none;margin:8px 0 14px;padding:0;text-align:left;display:grid;gap:7px}
 .how li{display:flex;gap:10px;align-items:center;background:#fff;border:2.5px solid var(--ink);border-radius:15px;padding:7px 12px;font-size:16.5px;line-height:1.3}
 .how li:before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--pink);border:2.5px solid var(--ink)}
+[hidden]{display:none!important}
+.hbtn{display:flex;gap:12px;justify-content:center;margin:0 0 12px}
+.btn.ic{padding:8px 18px}.btn.ic svg,.btn.big svg,.btn.go svg{width:30px;height:30px;vertical-align:-7px}
+.band h2 .chip{display:inline-flex;width:auto;font-size:20px;vertical-align:4px}
+.day .cards,.band .cards{margin-top:12px}
 .lvs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 16px}
 .lvs button{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:7px 4px 8px;font:800 18px/1.1 var(--f);display:grid;justify-items:center;gap:3px}
 .lvs button[aria-pressed=true]{background:var(--sun);box-shadow:0 4px 0 var(--ink)}
@@ -1935,6 +1940,842 @@ Art.bear=(m=0)=>E(0,14,92,12,'#4a3542',0,'opacity=".14"')
  +E(0,-88,68,64,'#7cc6ff',5)+E(0,-82,42,40,'#fff3d8',3)+G(0,-116,1,P('M0 0 L-24 -12 V12 Z M0 0 L24 -12 V12 Z','#ff6b8a',3.5)+dot(0,0,5,'#ffd23f'))
  +E(-72,-262,30,30,'#c98b5f',5)+E(72,-262,30,30,'#c98b5f',5)+E(-72,-262,16,16,'#ffc4d2',0)+E(72,-262,16,16,'#ffc4d2',0)
  +E(0,-200,92,80,'#c98b5f',5)+E(0,-168,42,32,'#ffe9cf',0)+(m===1?C('M-44 -204 Q-32 -218 -20 -204 M20 -204 Q32 -218 44 -204',6):E(-32,-204,11,14,INK,0)+E(32,-204,11,14,INK,0)+dot(-28,-209,4,'#fff')+dot(36,-209,4,'#fff'))+E(0,-184,14,10,INK,0)+(m===2?C('M-14 -150 Q0 -164 14 -150',5):P('M-17 -162 Q0 -134 17 -162 Z','#ff6b8a',4))+E(-60,-176,14,8,'#ff9fb6',0,'opacity=".8"')+E(60,-176,14,8,'#ff9fb6',0,'opacity=".8"');}
+/* ---------- chữ gọn ----------
+   Màn hình chỉ hiện bản ngắn, giọng đọc vẫn đọc câu đầy đủ. Mỗi dòng: câu đầy đủ|bản ngắn (bỏ trống là không hiện).
+   Tra cả câu trước, rồi tra từng câu nhỏ. Bấm vào khung câu hỏi thì thấy lại câu đầy đủ. */
+const GON_L=`
+Bạn ấy thấy thế nào|
+Đó là cảm xúc gì|
+Khuôn mặt lúc đó thế nào|
+Con nói thế nào|
+Việc nào làm trước|Làm gì trước?
+Bấm các bước làm hòa theo thứ tự|Làm hòa thế nào?
+Ở đây không có đèn|Không có đèn!
+Nhìn trái, nhìn phải, rồi giơ tay nhé|👀 ✋
+Chờ đèn người đi bộ màu xanh rồi mới đi|🟢 mới đi
+Đang chơi thì cả nhà tối om|
+Con làm gì trước, làm gì sau|
+Chạy thật nhanh đi tìm bố mẹ|Chạy đi tìm
+Tự lấy bật lửa thắp nến|Tự thắp nến
+Quay lại thì không thấy mẹ đâu nữa|
+Tìm cô chú nhân viên mặc đồng phục|Tìm nhân viên
+Nói tên mình và số điện thoại bố mẹ|Nói tên, số bố mẹ
+Đi theo người lạ ra ngoài cửa|Theo người lạ
+Chạy khắp nơi để tìm|Chạy khắp nơi
+Đang cắt giấy, Bơ lỡ cắt vào ngón tay, chảy một chút máu|
+Rửa vết thương dưới vòi nước sạch|Rửa nước sạch
+Ép nhẹ bằng khăn sạch rồi dán băng|Ép khăn, dán băng
+Cho ngón tay vào miệng mút|Mút ngón tay
+Giấu đi vì sợ bị mắng|Giấu đi
+Đang chơi đuổi bắt, Nhi vấp ngã, đau quá không đứng lên được|
+Ở bên cạnh động viên bạn|Ở bên bạn
+Kéo bạn đứng dậy thật mạnh|Kéo bạn dậy
+Cười bạn vì vấp ngã|Cười bạn
+Bếp nhà bốc khói, lửa đang to lên|
+Cúi thấp người, chạy ra khỏi nhà|Cúi thấp, chạy ra
+Đứng chờ ở chỗ an toàn|Chờ chỗ an toàn
+Quay lại lấy đồ chơi|Lấy đồ chơi
+Cứu hỏa nghe đây|🚒
+Cấp cứu nghe đây|🚑
+113 nghe đây|🚓
+Cứu hộ nghe đây|🛟
+Có chuyện gì vậy cháu|Có chuyện gì?
+Có chuyện gì vậy|Có chuyện gì?
+Nước nóng đổ vào tay May|
+Rát quá|
+Tránh xa chỗ nóng, gọi người lớn|Gọi người lớn
+Xả nước mát 15 đến 20 phút|Xả nước mát 15 phút
+Để người lớn đưa đi khám|Đi khám
+Bôi kem đánh răng lên|Bôi kem đánh răng
+Chườm đá lạnh thật lâu|Chườm đá
+Trời nóng, mũi Bơ tự nhiên chảy máu|
+Ngồi xuống, báo người lớn|Ngồi, báo người lớn
+Cúi đầu ra phía trước|Cúi đầu
+Bóp hai cánh mũi 10 phút, thở bằng miệng|Bóp mũi 10 phút
+Nghỉ ngơi, không xì mũi mạnh|Nghỉ ngơi
+Chạy nhảy tiếp cho quên đi|Chạy nhảy tiếp
+Bố mẹ xuống tầng một lát|
+Có người lạ gõ cửa cốc cốc|
+Gọi điện cho bố mẹ ngay|Gọi bố mẹ
+Họ cố mở cửa thì gọi 113|Gọi 113
+Ở yên trong phòng khóa cửa|Ở phòng khóa cửa
+Hé cửa ra xem là ai|Hé cửa xem
+Nói to: "Bố mẹ cháu đi vắng!"|"Bố mẹ đi vắng!"
+Có người lạ đang cố mở cửa nhà cháu ạ|Người lạ mở cửa ạ!
+Cháu chào chú, chú khỏe không ạ|Chú khỏe không ạ?
+Ông ngã xuống sàn|
+Con gọi mà ông không đáp|
+Ông ngã, gọi không trả lời|Ông ngã
+Lay vai, gọi to: "Ông ơi!"|Lay vai, gọi ông
+Hô to gọi người lớn ở gần|Gọi người lớn
+Mở cửa đón xe cấp cứu|Mở cửa đón xe
+Đổ nước vào miệng ông|Cho uống nước
+Cố kéo ông đứng dậy|Kéo ông dậy
+Chờ xem ông có tự dậy không|Ngồi chờ
+Ông cháu ngã, gọi không trả lời ạ|Ông ngã, không trả lời ạ!
+Ông cháu tên là ông nội ạ|Ông nội ạ!
+Số 12 đường Hoa Mai, có cổng màu xanh ạ|12 Hoa Mai, cổng xanh ạ!
+Số 12 đường Hoa Mai ạ|12 Hoa Mai ạ!
+Để cháu nhìn ngực ông|
+Khói ngoài hành lang chung cư|Khói hành lang
+Nhà ở tầng cao|
+Ngoài hành lang đầy khói|
+Sờ cửa bằng mu bàn tay: nóng thì không mở|Cửa nóng: không mở
+Chèn khăn ướt vào khe cửa|Chèn khăn ướt
+Gọi 114 hoặc 113, nói rõ số tầng|Gọi 114, nói số tầng
+Ra ban công vẫy khăn, kêu to|Vẫy khăn, kêu to
+Trèo ra ngoài cửa sổ|Trèo cửa sổ
+Trốn trong tủ quần áo|Trốn trong tủ
+Trốn vào tủ quần áo|Trốn trong tủ
+Tầng 9, chung cư Hoa Sen ạ|Tầng 9, Hoa Sen ạ!
+Cháu ở trên cao lắm ạ|Trên cao lắm ạ!
+Trong nhà có mấy người|Mấy người?
+Có cháu và em cháu, hai người ạ|Hai người ạ!
+Tí vừa ăn vừa cười, bỗng ôm cổ không nói được|
+Hỏi: "Bạn có nói được không?"|"Nói được không?"
+Hỏi: "Bạn đau ở đâu?"|"Đau ở đâu?"
+Hô to gọi người lớn đến ngay|Gọi người lớn
+Để người lớn vỗ lưng, ép bụng cho bạn|Người lớn vỗ lưng
+Gọi 115 hoặc 113 nếu vẫn chưa ra|Gọi 115
+Thò tay vào miệng bạn để móc|Móc miệng bạn
+Bảo bạn nằm xuống ngủ|Bảo bạn ngủ
+Bạn cháu hóc kẹo, không thở được ạ|Hóc kẹo, không thở được ạ!
+Bạn cháu thích ăn kẹo ạ|Bạn thích kẹo ạ!
+Ở sân trường Tiểu học Hoa Mai ạ|Trường Hoa Mai ạ!
+Mưa bão to, nước tràn vào sân nhà|
+Nghe lời bố mẹ, lên chỗ cao|Lên chỗ cao
+Tránh xa ổ điện, dây điện|Tránh xa điện
+Mang đèn pin, nước uống, áo phao|Đèn pin, nước, áo phao
+Cần cứu thì gọi 113 hoặc 114|Gọi 113
+Ra sân lội nước cho vui|Lội nước chơi
+Đứng trú dưới gốc cây to|Trú dưới cây
+Lội qua chỗ nước chảy xiết|Lội nước xiết
+Cháu cần giúp gì|Cần giúp gì?
+Nước ngập vào nhà cháu, nhà có 4 người ạ|Nhà ngập, 4 người ạ!
+Trời mưa to ghê ạ|Mưa to ghê ạ!
+Tí kể nhỏ: có người lớn hay đánh bạn đau và dặn không được nói với ai|
+Nghe bạn kể, không trêu bạn|Nghe bạn kể
+Nói: "Không phải lỗi của bạn"|"Không phải lỗi của bạn"
+Kể ngay với bố mẹ hoặc cô giáo|Kể bố mẹ, cô giáo
+Hứa giữ bí mật giúp bạn|Giữ bí mật
+Bảo bạn: "Chắc tại bạn hư"|"Tại bạn hư"
+Tổng đài bảo vệ trẻ em 111 nghe đây|☎️ 111
+Cháu muốn kể chuyện gì|Có chuyện gì?
+Bạn cháu bị người lớn đánh đau nhiều lần ạ|Bạn cháu bị đánh ạ!
+Cháu gọi nhầm số ạ|Cháu nhầm số ạ!
+Giữ để hít thở|Hít thở
+Con ăn sữa chua trong tủ lạnh nhé|Sữa chua trong tủ lạnh nhé!
+Tranh "bàn tay" này sai ở đâu|Sai ở đâu?
+Máy vẽ tranh này|🤖
+Chú mèo này có gì lạ|Có gì lạ?
+Cái đồng hồ này sai ở đâu|Sai ở đâu?
+Bạn nhỏ đang đi xe|
+Chỗ nào không đúng|Sai ở đâu?
+Con nhện này thiếu gì|Thiếu gì?
+Trời đang ban ngày|
+Có gì vô lí|Có gì lạ?
+Chú cá này bơi ở đâu vậy|Có gì lạ?
+Chỗ nào đáng ngờ nhất|Chỗ nào đáng ngờ?
+Bấm vào đó|
+Rèn mật khẩu thật khỏe|Mật khẩu khỏe
+Chọn 4 mảnh để quái vật không đoán được|🧩 x4
+Tòa tháp xếp hình của Bơ bị đổ ầm xuống ngay lúc sắp xong|Tháp của Bơ đổ
+Jun làm rơi que kem xuống đất|Jun rơi kem
+Sấm nổ đùng một tiếng khi May đang ngủ|Sấm nổ đùng!
+Bơ mở hộp quà, một chú hề lò xo bật ra|Hề lò xo bật ra!
+Bơ giành mất con gấu bông của Jun|Jun bị giành gấu
+Bạn thân của May chuyển nhà đi xa|Bạn thân chuyển nhà
+Mẹ khen em Jun mà quên khen Bơ|Mẹ quên khen Bơ
+Bơ quay mặt đi|
+Ngày mai May phải lên sân khấu hát trước cả trường|Mai May hát trước trường
+Bơ tập mãi mà vẫn chưa đạp được xe hai bánh|Bơ tập xe mãi chưa được
+Bạn Nhi có hộp bút mới rất đẹp|Nhi có hộp bút mới
+May cũng muốn có như vậy|May cũng muốn
+Ra chơi, không ai rủ Bơ chơi cùng|Không ai rủ Bơ chơi
+May tự nấu được nồi cơm đầu tiên, cả nhà khen ngon|May tự nấu được cơm
+Bơ gọi nhầm cô giáo là mẹ, cả lớp cười|Bơ gọi cô là "mẹ"
+Sắp đến giờ kiểm tra mà May chưa ôn kịp|Sắp kiểm tra, chưa ôn
+Bơ bị bạn đổ lỗi làm vỡ chậu cây, dù Bơ không làm|Bơ bị đổ oan
+May mong đi biển cả tuần, sáng nay trời mưa to nên phải ở nhà|Mưa, không được đi biển
+Hai bạn thân của Bơ thì thầm với nhau và không kể cho Bơ|Bạn thì thầm, không kể Bơ
+May lỡ nói câu làm mẹ buồn, bây giờ không dám nhìn mẹ|May làm mẹ buồn
+Uống một ngụm nước mát|Uống nước
+Nói: "Mình đang rất giận"|"Mình đang giận"
+Ra chỗ khác một lúc rồi quay lại|Ra chỗ khác một lúc
+Kể với bố mẹ chuyện vừa xảy ra|Kể bố mẹ
+Ôm gấu bông thật chặt|Ôm gấu bông
+Vẽ cơn giận ra giấy|Vẽ cơn giận
+Nghĩ xem lần sau làm thế nào|Nghĩ cho lần sau
+Nhờ người mình tin ngồi cạnh|Nhờ người ngồi cạnh
+Ném đồ chơi vào tường|Ném đồ chơi
+Giấu kín, không nói với ai|Giấu kín
+Đổ lỗi cho người khác|Đổ lỗi
+Trêu lại cho bõ tức|Trêu lại
+Giật mình một chút rồi cười thôi|Cười thôi!
+Hít một hơi là hết|
+Cảm xúc vui thì mình chia sẻ với mọi người nhé|Chia sẻ niềm vui!
+Núi lửa đang nóng|Hít thở nào!
+Mình cùng hít thở nào|
+Mát hơn rồi|
+Bình tĩnh rồi, giờ mình làm gì tiếp|Giờ làm gì?
+Hầm nhỏ cho Bơ, cổng đỏ cho May|
+Hầm này nhỏ, chỉ Bơ chui vừa|Hầm nhỏ: Bơ
+Ai đi trước nhỉ|Ai đi trước?
+Cầu gỗ hẹp để May đi|Cầu gỗ: May
+Rồi May giúp Bơ nhé|
+Có bạn giữ nút thì cổng mới mở|Giữ nút để mở cổng
+Cùng giúp nhau nào|
+Màn tiếp theo|
+Nhìn kĩ rồi hẵng đi nhé|Nhìn kĩ nhé!
+Đưa cả May và Bơ tới tấm thảm trái tim nhé|Tới thảm ❤️
+Ông thèm chén trà nóng|Thèm trà nóng
+Hôm nay báo có tin gì nhỉ|Báo có gì nhỉ?
+Nóng quá, bà toát mồ hôi|Nóng quá!
+Bố đi chân đất, lạnh chân quá|Lạnh chân quá!
+Bố rửa xe xong, tay ướt nhẹp|Tay ướt nhẹp
+Ôi, cơm rơi đầy sàn|Cơm rơi đầy sàn
+Chữ nhỏ quá, ông đọc không ra|Chữ nhỏ quá!
+Mấy chậu lan của ông khô đất rồi|Lan khô đất rồi
+Bà đi chợ mà chưa có gì đựng rau|Lấy gì đựng rau?
+Trời sắp mưa, bà lại phải ra ngõ|Sắp mưa rồi!
+Bà xâu kim mãi mà không được|Khó xâu kim quá!
+Sắp đến giờ thời sự rồi|Tới giờ thời sự!
+Tiếng gì của bố ấy nhỉ|
+Trời trở lạnh, bố sắp ra ngoài|Ra ngoài lạnh quá!
+Mẹ nói nhiều, khô hết cả họng|Khô họng quá!
+Mẹ vừa rửa bát, tay còn ướt|Tay còn ướt
+Tối nay cả nhà mình đọc truyện nhé|Đọc truyện nhé!
+Bà nhớ bác con ở xa quá|Nhớ bác con quá!
+Hôm nay mẹ mệt và buồn quá|Mẹ buồn quá
+Ông ngồi lâu, mỏi lưng ghê|Mỏi lưng ghê!
+Một mình bố nấu cơm, việc nhiều quá|Nhiều việc quá!
+Quần áo khô rồi mà mẹ chưa kịp gấp|Chưa kịp gấp đồ
+Lâu lắm rồi chưa ai ôm ông|Ai ôm ông nào?
+Đi chợ về, vai bà mỏi rã|Mỏi vai quá!
+Nhanh lên, con đang bận chơi|Nhanh, con bận chơi!
+Nhặt được ví, đem trả cho người đánh mất|Trả ví nhặt được
+Nhận lỗi khi lỡ làm vỡ lọ hoa|Nhận lỗi vỡ lọ
+Chia nửa cái bánh cho bạn quên mang đồ ăn|Chia bánh cho bạn
+Nhường ghế cho bà cụ trên xe buýt|Nhường ghế cho bà
+Ngã xe ba lần vẫn đứng dậy tập tiếp|Ngã vẫn tập tiếp
+Cảm ơn cô lao công quét sân trường|Cảm ơn cô lao công
+Rủ bạn mới vào chơi cùng|Rủ bạn mới chơi
+Trả sách đúng hẹn như đã hứa|Trả sách đúng hẹn
+Chúc mừng bạn dù mình thua|Thua vẫn chúc mừng
+Tự giác xếp chăn màn gọn gàng|Tự xếp chăn
+Nói dối là đã đánh răng rồi|Nói dối
+Chen ngang khi mọi người xếp hàng|Chen ngang
+Đổ lỗi cho em Jun|Đổ lỗi cho em
+Trêu bạn vì bạn nói ngọng|Trêu bạn nói ngọng
+Vứt vỏ kẹo ra sân trường|Vứt rác ra sân
+Thua cờ nên hất tung bàn cờ|Hất bàn cờ
+Lấy đồ của bạn mà không hỏi|Lấy đồ không hỏi
+Hứa tưới cây rồi quên luôn|Quên lời hứa
+Con thấy một bạn đang khóc một mình|Bạn khóc một mình
+Lại gần, hỏi bạn có sao không|Hỏi thăm bạn
+Cô bán hàng trả thừa tiền cho con|Cô trả thừa tiền
+Trả lại phần thừa cho cô|Trả lại cô
+Con lỡ làm rách sách của bạn|Lỡ rách sách bạn
+Xin lỗi và cùng bạn dán lại|Xin lỗi, dán lại
+Con được tặng món quà con không thích|Quà con không thích
+Cảm ơn người đã tặng|Cảm ơn
+Bà đang xách túi nặng|Bà xách nặng
+Chạy ra xách giúp bà một túi|Xách giúp bà
+Đợi bà mang vào nhà|Ngồi đợi
+Con vẽ sai một nét|Vẽ sai một nét
+Sửa lại hoặc vẽ tiếp thành hình khác|Sửa, vẽ tiếp
+Vò tờ giấy vứt đi|Vò giấy vứt
+Con hứa tưới cây nhưng đang chơi rất vui|Hứa tưới cây, đang mải chơi
+Dừng một chút đi tưới rồi chơi tiếp|Đi tưới rồi chơi
+Để mai tưới cũng được|Để mai
+Bảo em tưới rồi nhận là mình làm|Bảo em làm hộ
+Đội con thắng, đội bạn buồn thiu|Mình thắng, bạn buồn
+Bắt tay và khen đội bạn chơi hay|Bắt tay, khen bạn
+Một bạn trong lớp nói lắp khi đọc bài|Bạn đọc bài nói lắp
+Kiên nhẫn nghe bạn đọc hết|Kiên nhẫn nghe
+Con thấy bạn lấy bút của người khác|Bạn lấy bút người khác
+Nhắc riêng để bạn trả lại|Nhắc riêng bạn
+Hét lên cho cả lớp biết|Hét cho cả lớp
+Con làm bài khó mãi không xong|Bài khó quá
+Nghỉ một chút rồi thử cách khác|Nghỉ rồi thử lại
+Bạn thân nhờ con nói dối cô là bạn bị ốm|Bạn nhờ nói dối cô
+Rủ bạn cùng đến nói thật với cô|Cùng nói thật
+Nói dối giúp vì là bạn thân|Nói dối giúp
+Kể chuyện này cho cả lớp|Kể cả lớp
+Cả nhóm chê ý tưởng của Tí, còn con thấy ý đó hay|Nhóm chê ý hay của Tí
+Nói: "Tớ thấy ý này hay, mình thử xem"|"Tớ thấy ý này hay!"
+Im lặng cho xong chuyện|Im lặng
+Chê cùng cho giống mọi người|Chê theo
+Con được chia phần bánh to hơn em|Bánh con to hơn em
+Chia lại cho đều với em|Chia lại cho đều
+Một bạn nhà nghèo mang hộp cơm đơn sơ, có bạn cười|Bạn bị cười vì cơm đơn sơ
+Ngồi ăn cùng và trò chuyện với bạn|Ngồi ăn cùng bạn
+Chụp ảnh đăng lên mạng|Đăng lên mạng
+Con thắng nhờ trọng tài tính nhầm điểm|Trọng tài tính nhầm
+Nói cho trọng tài biết|Nói trọng tài
+Mừng thầm, không nói gì|Mừng thầm
+Bảo đội bạn xui thôi|"Bạn xui thôi"
+Đang giờ học, con muốn mượn bút chì của Nhi|Mượn bút chì của Nhi
+Con lỡ giẫm vào chân Tí|Giẫm chân Tí
+Bà đưa cho con một quả cam|Bà cho cam
+Các bạn đang đá bóng ở xa, con muốn chơi cùng|Xin đá bóng, bạn ở xa
+Con khát nước và muốn nhờ mẹ|Nhờ mẹ lấy nước
+Jun sắp ngủ, con chúc Jun ngủ ngon|Chúc Jun ngủ ngon
+Trong thư viện, con muốn hỏi chỗ để truyện tranh|Thư viện: hỏi chỗ truyện
+Con không hiểu bài toán cô vừa giảng|Con chưa hiểu bài
+Con giới thiệu mình trước cả lớp|Giới thiệu trước lớp
+Cô Lan mời con ăn món con bị dị ứng|Cô mời món con dị ứng
+Tôm cứ trêu con, con không thích|Tôm trêu con
+Con muốn nhờ bố buộc dây giày|Nhờ bố buộc giày
+Con kể chuyện trước toàn trường|Kể chuyện trước trường
+Mọi người đang ngủ trưa mà Tôm hát ầm lên|Giờ ngủ, Tôm hát ầm
+Con nghĩ khác với ý của nhóm|Con nghĩ khác nhóm
+Con hỏi đường tới quầy sách|Hỏi quầy sách
+Con gọi điện cho ông ở quê, tai ông hơi kém|Gọi ông, ông nghe kém
+Nhi vừa đàn xong, con muốn khen bạn|Khen Nhi đàn hay
+Ở đây mình nên nói giọng nào|Giọng nào?
+Canh kim rồi bấm Nói|
+Dáng nào trông tự tin nhất khi nói|Dáng nào tự tin?
+Đứng thẳng, nhìn vào người nghe|Đứng thẳng, nhìn người nghe
+Cúi mặt, vặn vẹo hai tay|Cúi mặt
+Vuốt theo mũi tên, hoặc bấm mũi tên|Vuốt ➡
+Kéo bàn chải qua mấy con sâu răng|Chà răng
+Cài từ dưới lên trên|Cài ⬆
+Chọn hết món tốt cho sức khỏe|Món tốt?
+Giữ nút để rót, thả ra khi tới vạch|Rót tới vạch
+Bấm đồ dùng cần cho hôm nay|Hôm nay cần gì?
+Hai chiếc đúng chân chưa|Đúng chân chưa?
+Bấm khi mũ ở ngay trên đầu|Đội mũ
+Chọn câu chào lễ phép|Chào thế nào?
+Con chào bố mẹ, con đi học ạ|Con đi học ạ!
+Vào học lúc 7 giờ 15|Học: 7 giờ 15
+Bắt đầu nào|
+Mai có giờ vẽ mà bút chì cũ hết rồi|Bút chì hết rồi
+Vở cũ đã viết hết trang|Vở hết trang
+Tẩy cũ mất rồi, đi học cần có|Tẩy mất rồi
+Tuần này lớp vẽ tranh Tết|Vẽ tranh Tết
+Cô dặn mang keo để làm thủ công|Cô dặn mang keo
+Tất cũ bị thủng ngón cái|Tất thủng
+Bình cũ bị rò nước|Bình rò nước
+Hôm nay cháu mua gì nào|Mua gì nào?
+Đây là thứ con cần, hay thứ con thích|Cần hay thích?
+Cô Lan phải trả lại bao nhiêu|Trả lại bao nhiêu?
+Con nhặt được một chiếc ví ở sân chung cư|Nhặt được ví
+Nhờ bố mẹ tìm người mất để trả|Tìm người trả
+Giữ lại, thế là đủ mua quà|Giữ lại
+Con gom chai nhựa và giấy vụn, bán ve chai được 10.000đ|Bán ve chai: +10.000đ
+Bỏ vào lọ Để dành|Để dành
+Bỏ vào lọ Chia sẻ|Chia sẻ
+Bỏ vào lọ Tiêu|Tiêu
+Lớp con góp tiền mua sách vở tặng các bạn vùng bão lũ|Góp sách cho bạn vùng lũ
+Tôm rủ: "Mình mua chung bộ thẻ bài 25.000đ đi! Mua ngay kẻo hết!"|Tôm rủ mua thẻ 25.000đ
+Để tớ nghĩ một đêm đã nhé|Nghĩ một đêm đã
+Tuần này con chưa góp|Chưa góp
+Lọ Chia sẻ đang trống, con tặng sách cũ|Tặng sách cũ
+Tuần sau con để thêm vào lọ Chia sẻ|Để tuần sau
+mua đồ cần và một chút đồ thích|
+Chưa đủ tiền, nhưng con tự vẽ tấm thiệp thật đẹp|Con tặng thiệp tự vẽ!
+Jun ôm con thật chặt|
+Chúc mừng sinh nhật Jun|🎂
+Chà hai lòng bàn tay vào nhau|Lòng bàn tay
+Chà lòng bàn tay lên mu bàn tay|Mu bàn tay
+Miết vào các kẽ ngón tay|Kẽ ngón
+Chà mu các ngón tay|Mu ngón tay
+Chà các đầu ngón tay|Đầu ngón tay
+Giữ vòi nước để xả sạch bọt xà phòng|Xả nước
+Hôm nay con muốn thử nghề nào trước|Thử nghề nào?
+Làm nghề nào tiếp theo|Nghề nào nữa?
+Giữ và rê ngón tay để phun nước vào lửa|Phun vào lửa!
+Xếp từ dưới lên giống hệt mẫu|Xếp giống mẫu ⬆
+Nhớ kĩ nhé, mẫu sắp giấu đi|Nhớ kĩ nhé!
+Giờ xếp lại từ dưới lên nào|Xếp lại ⬆
+Con dùng gì để giúp|
+Bị xước chân, đi khập khiễng|Xước chân
+Người nóng hầm hập, chỉ muốn nằm|Nóng hầm hập
+Thở khò khè, ngực kêu lạ lắm|Thở khò khè
+Lông rối bù, vướng đầy cỏ may|Lông rối bù
+Bụng kêu ọc ọc, bát ăn trống trơn|Bụng kêu ọc ọc
+Lăn vào vũng bùn, bẩn từ đầu đến đuôi|Lấm đầy bùn
+Bấm để thả tầng nhà cho thật thẳng|Thả cho thẳng
+Cái gì của mình mà người khác gọi nhiều hơn mình|Của mình, người khác gọi nhiều hơn?
+Con gì đi đâu cũng mang nhà theo|Con gì mang nhà theo?
+Cái gì có răng mà không biết nhai|Có răng, không biết nhai?
+Cái gì càng rửa lại càng bẩn|Càng rửa càng bẩn?
+Cái gì có cổ mà không có đầu|Có cổ, không có đầu?
+Cái gì càng lấy đi thì càng to|Càng lấy đi càng to?
+Có 3 quả táo, con lấy 2 quả|3 🍎, con lấy 2
+Con đang có mấy quả|Con có mấy quả?
+Một kí bông và một kí sắt, bên nào nặng hơn|1 kí bông, 1 kí sắt: bên nào nặng?
+Trên cây có 5 con chim|5 🐦 trên cây
+Một tiếng nổ to vang lên, còn mấy con|Đùng! Còn mấy con?
+Cái gì luôn đi tới mà không bao giờ quay lại|Cái gì đi mãi không quay lại?
+Bố của May có ba người con: May, Bơ, và ai nữa|Bố May có 3 con: May, Bơ và?
+Con đang chạy đua và vượt qua bạn đứng thứ hai|Con vượt bạn thứ hai
+Con đứng thứ mấy|Con thứ mấy?
+Một con ốc leo cây cao 5 mét|🐌 Cây cao 5 m
+Ngày leo 3 mét, đêm tụt 2 mét|Ngày +3 m, đêm −2 m
+Ngày thứ mấy lên tới ngọn|Ngày thứ mấy tới ngọn?
+Trong phòng có 4 góc, mỗi góc có 1 con mèo, trước mặt mỗi con có 3 con mèo|4 góc, mỗi góc 1 🐱, mỗi con thấy 3 con
+Có mấy con|Có mấy 🐱?
+Số nào điền vào dấu hỏi|Số nào?
+Bóng nào là của món đồ này|Bóng nào?
+Một quả dưa nặng bằng mấy quả dâu|1 dưa = mấy dâu?
+Một con gà nặng mấy kí|🐔 nặng mấy kí?
+Mỗi hàng, mỗi cột đủ các loại quả, không trùng|Không trùng hàng, cột
+Ô dấu hỏi là quả gì|Ô ? là gì?
+Có tất cả mấy khối|Mấy khối?
+Nhớ đếm cả khối bị che nhé|(cả khối bị che)
+Soi hình này vào gương đặt bên phải, ta thấy hình nào|Soi gương: hình nào?
+Có mấy hình tam giác trong hình này|Mấy hình tam giác?
+Tìm đường tới rương kho báu nhé|Tới rương kho báu!
+Ông lái đò chở mỗi chuyến thêm 2 người|Mỗi chuyến +2 người
+Các bé không được ở bờ sông mà thiếu người lớn|Bé phải có người lớn
+Mỗi chuyến bố chở thêm 1 món|Mỗi chuyến +1 món
+Đừng để gà ở lại một mình với bao thóc|🐔 ăn thóc!
+Vắng bố thì cáo rượt gà, gà mổ thóc|🦊 rượt 🐔, 🐔 ăn thóc
+Làm sao đưa hết sang|
+Bạn nào cũng biết chèo|
+Thuyền nhỏ chỉ chở được 1 gấu, hoặc 2 thỏ|Chở 1 🐻 hoặc 2 🐰
+Bạn nào cũng biết chèo, thuyền chở 2|Thuyền chở 2
+Ở bờ nào mèo đông hơn chuột thì chuột sẽ sợ|🐱 không được đông hơn 🐭
+Thuyền chở 2 bạn và đi theo bạn chèo chậm hơn|Chở 2, tính theo bạn chậm
+Đưa cả bốn bạn sang trong 17 phút|Sang hết trong 17 phút
+Không hình nào lặp lại|Không lặp
+Mỗi hình chỉ dùng một lần trong mật mã này|Không lặp
+Trong mật mã này, một hình có thể xuất hiện hai lần|Có thể lặp
+Xoay dây để điện chạy từ pin tới nhà|🔋 ➡ 🏠
+Món nào cho điện đi qua|Món nào dẫn điện?
+Kéo rác vào đúng thùng nhé|Bỏ đúng thùng
+Mẹo 1: đọc to tên từng món khi nhìn|💡 Đọc to tên
+Mẹo 2: gom các món cùng loại vào một nhóm cho dễ nhớ|💡 Gom nhóm
+Mẹo 3: nối các món thành một câu chuyện thật buồn cười|💡 Nối thành chuyện
+Mẹo 4: nhắm mắt lại và tưởng tượng bức hình trong đầu|💡 Nhắm mắt, tưởng tượng
+Món nào vừa biến mất|Mất món nào?
+Bấm lại theo đúng thứ tự nào|Đúng thứ tự!
+Con muốn chơi với ai|Chơi với ai?
+Hai người cùng chơi|Hai người
+Bấm vào một ô ở hàng dưới của con|Chọn ô hàng dưới
+Khi được lì xì, con làm gì|Được lì xì?
+Nhận bằng hai tay và cảm ơn|Hai tay, cảm ơn
+Mở ra đếm ngay trước mặt|Mở ra đếm
+Con chúc Tết ông bà câu nào|Chúc Tết ông bà?
+Con chúc ông bà mạnh khỏe, sống lâu|Mạnh khỏe, sống lâu ạ!
+Ông bà ơi, lì xì con đi|Lì xì con đi!
+Chúc ông bà học giỏi|Học giỏi ạ!
+Ông Công ông Táo cưỡi con gì về trời|Ông Táo cưỡi gì?
+Bánh chưng tượng trưng cho điều gì|Bánh chưng là gì?
+Tết miền Bắc hay chưng hoa gì|Hoa Tết miền Bắc?
+Ai đã làm ra chiếc bánh chưng đầu tiên trong truyện xưa|Ai làm bánh chưng đầu tiên?
+Đến nhà người khác chúc Tết, con nên làm gì trước|Tới nhà người khác?
+Tối giao thừa cả nhà thường làm gì|Đêm giao thừa?
+Quây quần chờ năm mới|Quây quần
+Ngày xưa, vua Hùng muốn tìm người nối ngôi|Vua Hùng tìm người nối ngôi
+Các hoàng tử đi tìm món ngon vật lạ khắp nơi|Các hoàng tử tìm món lạ
+Lang Liêu nghèo, chỉ có gạo nếp nhà mình trồng|Lang Liêu chỉ có gạo nếp
+Chàng gói bánh vuông như đất, giã bánh tròn như trời|Bánh vuông: đất. Bánh tròn: trời.
+Vua khen bánh ngon và ý nghĩa, rồi truyền ngôi cho chàng|Vua truyền ngôi cho chàng
+Bà nhờ con chọn đủ 5 thứ để gói bánh chưng|Chọn 5 thứ
+Lá ở ngoài cùng, thịt ở giữa|Lá ngoài, thịt giữa
+Đậu ôm lấy thịt, gạo ôm lấy đậu|
+Xếp từ dưới lên: lá, gạo, đậu, thịt, đậu, gạo|⬆ lá, gạo, đậu, thịt, đậu, gạo
+Con còn nhớ thứ tự bà dặn không|Nhớ thứ tự không?
+Gấp bốn mép lá: hai bên trước, trên dưới sau|Gấp: ⬅➡ rồi ⬆⬇
+Gấp bốn mép lá lại|Gấp lá
+Bấm vào mép có mũi tên nhé|➡
+Buộc lạt: kéo từ chấm vàng tới chấm cùng số bên kia|Buộc lạt: nối cùng số
+Giữ nước ngập bánh và lửa cháy đều nhé|Giữ 💧 và 🔥
+Chúc mừng năm mới|Chúc mừng năm mới!
+Cả nhà cùng ăn bánh chưng nào|
+Chuẩn bị cất cánh|Cất cánh!
+Bay về nhà thôi nào|Về nhà!
+“Ăn một quả, trả cục vàng|“Ăn một quả, trả cục vàng
+May túi ba gang, mang đi mà đựng.” Chim thần hứa đưa con ra đảo vàng|May túi ba gang.”
+Trên đảo đầy vàng|
+Con lấy mấy cục|Lấy mấy cục?
+Nhà mình chỉ cần 3 cục là đủ|Cần 3 thôi
+Giữ tay để bay lên, thả ra để hạ xuống|Giữ: ⬆ Thả: ⬇
+Năm 938, Ngô Quyền cho đóng cọc gỗ bịt sắt xuống lòng sông Bạch Đằng|938: Ngô Quyền đóng cọc
+Nước lên che kín bãi cọc|Nước lên che cọc
+Quân ta giả vờ thua để nhử thuyền giặc vào|Giả thua nhử giặc
+Nước rút, thuyền giặc vướng cọc|Nước rút, giặc vướng cọc
+Đất nước độc lập sau hơn một nghìn năm|Độc lập!
+Nước đang cạn|
+Bấm vào các chấm để đóng cọc thật nhanh|Đóng cọc nhanh!
+Quân ta giả vờ thua, chèo ngược về|Giả thua, chèo về!
+Nước đang rút|
+Chờ tới vạch xanh rồi hãy phản công|Tới vạch xanh: đánh!
+Chuyện nào xảy ra trước nhất|Xưa nhất?
+Bấm lần lượt từ xưa đến nay|Xưa ➡ nay
+Tiếp theo là chuyện nào|Rồi tới?
+Vua Hùng dựng nước Văn Lang|Vua Hùng dựng nước
+Hai Bà Trưng cưỡi voi đánh giặc|Hai Bà Trưng
+Ngô Quyền thắng trận Bạch Đằng|Ngô Quyền, Bạch Đằng
+Vua Lý Thái Tổ dời đô về Thăng Long|Lý Thái Tổ dời đô
+Trần Hưng Đạo lại thắng trên sông Bạch Đằng|Trần Hưng Đạo
+Lê Lợi lên ngôi vua, có tích trả gươm Hồ Gươm|Lê Lợi, Hồ Gươm
+Vua Quang Trung thắng trận dịp Tết|Quang Trung
+Bác Hồ đọc Tuyên ngôn Độc lập|Tuyên ngôn Độc lập
+ngọn núi Phú Sĩ đội mũ tuyết|núi Phú Sĩ
+Bí kíp trong két|💡
+Học 20 phút rồi nghỉ 5 phút, đầu óc sẽ tỉnh táo hơn|Học 20 phút, nghỉ 5 phút
+Gấp sách lại và tự nhớ: cách này nhớ lâu hơn đọc đi đọc lại|Gấp sách, tự nhớ lại
+Kể lại bài cho em nghe|Kể lại bài cho em
+Dạy được người khác là mình đã hiểu|
+Ngủ đủ giấc giúp não cất bài học vào chỗ nhớ|Ngủ đủ để nhớ lâu
+Bài khó thì chia thành từng miếng nhỏ, làm xong từng miếng|Chia nhỏ bài khó
+Ôn lại sau 1 ngày, 3 ngày và 1 tuần thì khó quên lắm|Ôn sau 1 ngày, 3 ngày, 1 tuần
+Lúc học, để điện thoại và đồ chơi ở phòng khác|Cất điện thoại khi học
+Sai không đáng sợ|Sai là manh mối
+Mỗi lần sai cho mình thêm một manh mối|
+Vẽ hình hoặc sơ đồ, bài toán sẽ dễ hiểu hơn nhiều|Vẽ hình cho dễ hiểu
+Không hiểu thì hỏi|Không hiểu thì hỏi!
+Người dám hỏi là người học nhanh|
+Con đáp lại thế nào|Đáp thế nào?
+Kéo từ chấm xanh theo nét mờ|Kéo từ 🟢
+Bấm từng chữ để nghe và đọc theo nhé|👆 🔊
+Thấy bạn rơi xuống hồ, con làm gì đầu tiên|Bạn rơi xuống hồ!
+Đi bơi thì phải có ai đi cùng|Đi bơi với ai?
+Chỉ cần đi với bạn|Bạn
+Trước khi xuống nước con làm gì|Trước khi bơi?
+Lên thuyền thì mặc gì|Lên thuyền mặc gì?
+Không có phao, con ném gì cho bạn nổi được|Không có phao, ném gì?
+Can nhựa rỗng đậy kín|Can nhựa rỗng
+Canh mũi tên chỉ vào bạn rồi ném phao|Mũi tên chỉ bạn thì ném!
+Mu bàn tay thấy cửa nóng rực|Cửa nóng rực
+Con làm gì|Làm gì?
+Không mở, tìm lối khác|Tìm lối khác
+Đi xuống bằng cách nào|Xuống bằng gì?
+Quên gấu bông trong phòng rồi|Quên gấu bông!
+Bỏ lại, ra ngoài ngay|Bỏ lại
+Khói đang chui qua khe cửa|Khói qua khe cửa!
+Lấy khăn ướt chèn khe cửa|Chèn khăn ướt
+Dừng lại, nằm xuống, lăn qua lăn lại|Nằm xuống, lăn
+Không ra được, con đứng ở đâu để gọi|Đứng đâu để gọi?
+Cửa sổ, vẫy khăn và hô to|Cửa sổ, vẫy khăn
+Ra ngoài rồi|
+Bấm số để gọi cứu hỏa|Gọi cứu hỏa: số mấy?
+Giữ nút để bò thấp|Bò thấp!
+Khói tới|
+Việc này đèn gì|Đèn gì?
+Mẹ ôm con khi con đi học về|Mẹ ôm con
+Bạn thân rủ con đập tay ăn mừng|Bạn rủ đập tay
+Cô giáo khen con vẽ đẹp|Cô khen con
+Ông bà nắm tay con đi dạo|Ông bà nắm tay
+Bố bế con lên xem pháo hoa|Bố bế con
+Cô hàng xóm mời con sang nhà ăn bánh|Hàng xóm mời sang nhà
+Bạn rủ con sang nhà chơi buổi chiều|Bạn rủ sang nhà
+Bác sĩ cần khám bụng cho con|Bác sĩ khám bụng
+Có trò chơi mới, con muốn tải về máy|Tải trò chơi mới
+Chú họ rủ con đi mua kem|Chú họ rủ mua kem
+Người lạ cho kẹo và rủ con lên xe|Người lạ rủ lên xe
+Có người bảo: "Đây là bí mật, đừng kể bố mẹ"|"Đừng kể bố mẹ"
+Có người chạm vào vùng đồ bơi của con|Chạm vùng đồ bơi
+Người lạ hỏi địa chỉ nhà con|Người lạ hỏi địa chỉ
+Có người đòi chụp ảnh lúc con thay đồ|Chụp ảnh lúc thay đồ
+Người lạ nói: "Mẹ nhờ chú đón con"|"Mẹ nhờ chú đón con"
+Có người ôm con làm con thấy khó chịu|Ôm làm con khó chịu
+Bơ được bà tặng con diều mới|Bơ có diều mới
+Kem của Jun rơi xuống đất mất rồi|Kem của Jun rơi
+Bạn giật đồ chơi của May mà không xin|Bạn giật đồ của May
+Mở hộp ra, một chú ếch nhảy vọt lên|Ếch nhảy vọt lên!
+Đã 9 giờ rưỡi tối, Jun ngáp liên tục|Jun ngáp liên tục
+Bơ sắp lên hát trước cả trường|Bơ sắp hát trước trường
+Chú chó nhà May bị ốm|Chó của May ốm
+May tìm mãi không thấy mẹ ở siêu thị|May lạc mẹ
+Có người cố tình phá lâu đài cát của Bơ|Lâu đài cát bị phá
+Trời đang nắng bỗng đổ mưa đá|Bỗng đổ mưa đá!
+Bơ vừa đi cắm trại cả ngày về|Bơ đi trại cả ngày
+Bấm vào những lời nói đẹp|Bấm lời nói đẹp
+May lỡ làm gãy bút chì màu của Nhi|May làm gãy bút của Nhi
+Nhận lỗi: "Tớ làm gãy bút của cậu"|"Tớ làm gãy bút"
+Hỏi: "Tớ đền cậu cái khác nhé?"|"Tớ đền nhé?"
+Hai bạn lại vẽ cùng nhau|Vẽ cùng nhau
+Bơ và Tí tranh nhau một quả bóng|Bơ, Tí tranh bóng
+Bỏ bóng xuống, hít thở|Hít thở
+Nói: "Tớ cũng muốn chơi"|"Tớ cũng muốn chơi"
+Nghe Tí nói trước|Nghe Tí nói
+Cùng nghĩ cách: mỗi bạn 5 phút|Mỗi bạn 5 phút
+Đập tay và chơi tiếp|Đập tay
+May giận vì Tôm trêu tóc của mình|Tôm trêu tóc May
+Đi ra chỗ khác cho bớt giận|Ra chỗ khác
+Nói: "Tớ buồn khi cậu trêu tóc tớ"|"Tớ buồn đấy"
+Nhận lời xin lỗi của Tôm|Nhận lời xin lỗi
+Rủ Tôm chơi trò mới|Rủ Tôm chơi
+Bơ quên không rủ Tí chơi, Tí ngồi một mình|Bơ quên rủ Tí
+Để ý thấy bạn đang buồn|Thấy bạn buồn
+Lại gần, hỏi: "Cậu sao thế?"|"Cậu sao thế?"
+Nói: "Xin lỗi, tớ quên mất"|"Xin lỗi, tớ quên"
+La hét vào mặt bạn|La hét
+Im lặng giận cả tuần|Giận cả tuần
+Cắt bánh mấy phần cho đều|Cắt mấy phần?
+Bấm vào bạn để đưa kẹo|
+Bấm chọn số miếng|Chọn miếng
+Gấp theo mũi tên nào|Gấp ➡
+Cất vào ngăn nào|Ngăn nào?
+Gấp đôi hai ống quần|Gấp đôi
+Tới buổi tối|🌙
+Chà sạch từng chiếc răng|Chà răng
+Chà qua chà lại lên từng chiếc răng|Chà răng
+Bấm theo thứ tự công thức|Đúng thứ tự!
+Mấy giờ rồi cú mèo ơi|Mấy giờ?
+Nhà mình ra biển mùa hè|🏖️ Biển mùa hè
+Nhà mình lên Sa Pa mùa đông|Sa Pa mùa đông
+Nhà mình đi cắm trại trong rừng|Cắm trại trong rừng
+Nhà mình ngủ lại nhà ông bà, trời đang mưa|Nhà ông bà, trời mưa
+Trên núi rất lạnh|
+Trời nắng, nước biển ấm|
+Ngủ lều, buổi tối rất tối|
+Đổi chỗ các miếng để tranh hiện ra|Đổi chỗ các miếng
+Đặt quả cân cho hai bên bằng nhau|Hai bên bằng nhau
+Đặt quả cân cho thăng bằng|Cân bằng?
+Chú ý có màu cần 2 giọt|(có màu 2 giọt)
+Làm cho tất cả ngôi sao cùng sáng|Mọi ⭐ cùng sáng
+Chuyển tháp bánh sang đĩa ngôi sao|Tháp ➡ đĩa ⭐
+Đưa xe đỏ ra cổng bên phải|🚗 đỏ ➡ cổng
+Ô nào điền vào dấu hỏi|Ô nào?
+Nhặt hết sao rồi đưa rùa về tổ|⭐ rồi về tổ
+Xếp lệnh đưa rùa về tổ|🐢 về tổ
+Lệnh của con sẽ hiện ở đây|…
+Nối bốn xu hồng liền nhau|Nối 4 xu hồng
+Chặn xu vàng|Chặn vàng
+Thanh tre mở thì bấm Nhảy|Tre mở thì nhảy
+Bấm Nhảy để vượt chướng ngại|Nhảy qua!
+Khung xong rồi|
+Chọn giấy màu nào|Giấy màu nào?
+Ở đây có gì nổi tiếng|Có gì nổi tiếng?
+Ga tiếp theo là ga nào|Ga nào tiếp?
+Hành tinh nào gần Mặt Trời nhất|☀️ Gần nhất?
+Bấm lần lượt từ gần đến xa|Gần ➡ xa
+Đó là hành tinh nào|Hành tinh nào?
+Đó là con nào|Con nào?
+Đây là khủng long nào|Con nào?
+Đưa bạn ấy về đúng nhà nhé|Nhà ở đâu?
+Đoán xem: nổi hay chìm|Nổi hay chìm?
+Đặt vào đúng chỗ nhé|Đặt đúng chỗ
+Quét sạch cát để tìm bộ xương|Quét cát
+Con phối đồ thật đẹp nhé|
+Ghép một bạn quái vật thật ngộ|
+Bấm lên bánh để gắn đồ trang trí|👆 lên bánh
+Bấm vào bầu trời để bắn pháo hoa|👆 lên trời
+Chạm vào bạn nào thì bạn ấy kêu|👆
+Chà vết bẩn cho vịt nào|🧽
+Tung xúc xắc xem hôm nay kể chuyện gì nào|🎲
+Bạn ấy trông thế nào|Trông thế nào?
+Tên là gì|Tên gì?
+Con tả cho cả nhà nghe nhé|
+Vì sao bạn ấy lại muốn như thế|Vì sao?
+Lúc đó bạn ấy cảm thấy ra sao|Bạn ấy thấy sao?
+Bạn ấy nói gì|
+Bạn ấy dùng món đồ đó như thế nào|Dùng thế nào?
+Ai đến giúp|
+Con tự nghĩ đoạn kết nhé|Đoạn kết?
+Vui, buồn cười hay bất ngờ đều được|
+Bơ đói rồi|
+Bấm theo phím sáng nhé|
+Đến lượt con|Tới con!
+Đây chỉ là một cách tô|Một cách tô
+Con tô khác cũng được|
+Nhớ rồi, nấu thôi|Nấu!
+Đố con 5 câu|Đố 5 câu
+Súc miệng ục ục|Súc miệng
+Xem lại|👀
+Nhớ rồi|✓
+Gợi ý|💡
+Làm lại|↻
+🎲 Bất ngờ|🎲
+Xong rồi|✓ Xong
+Nghe mẫu|🔊 Mẫu
+Đánh tự do|Tự do
+Nhân vật|🧑
+Nơi chốn|🏰
+Điều mong ước|💭
+Rắc rối|⚡
+Món đồ giúp đỡ|🎁
+Đóng va li|Đóng
+Chèo sang|Chèo
+Khay đang trống|🍽️
+Xếp câu ở đây|…
+Tới lượt con|Tới con
+Nhìn và nhớ nhé|👀
+Chào hỏi|👋
+Màu sắc|🎨
+Số đếm|🔢
+Động vật|🐾
+Món ăn|🍎
+Cơ thể|👂
+Quần áo|👕
+Trong nhà|🏠
+Trường học|🏫
+Đồ chơi|🧸
+Đồ chơi, thể thao|⚽
+Vui chơi|⚽
+Xe cộ|🚗
+Thiên nhiên|🌳
+Gia đình|👪
+Con người|🧒
+Hành động|🏃
+Cảm xúc|😊
+Bên trong cơ thể em|
+Đủ tiền rồi|Đủ tiền rồi!
+Chúng tôi đến ngay|Đến ngay!
+Cháu giỏi lắm|
+Cảm ơn cháu đã lên tiếng|Cảm ơn cháu!
+Các cô sẽ giúp bạn ngay|
+Một câu hỏi thăm cũng làm bạn ấm lòng|Hỏi thăm là ấm lòng
+Thắng mà khiêm tốn thì càng đáng nể|Thắng vẫn khiêm tốn
+Trung thực làm ai cũng tin mình|Trung thực
+Nhận lỗi rồi sửa lỗi là rất dũng cảm|Nhận lỗi là dũng cảm
+Người tặng đã nghĩ tới con đấy|Người tặng nghĩ tới con
+Giúp một chút, bà vui cả ngày|Bà vui cả ngày
+Sai một chút thì sửa, đừng bỏ cuộc|Sai thì sửa
+Giữ lời hứa thì người khác mới tin mình|Giữ lời hứa
+Tôn trọng là để bạn được nói hết câu|Tôn trọng bạn
+Nhắc riêng giúp bạn sửa sai mà không xấu hổ|Nhắc riêng cho bạn đỡ ngại
+Kiên trì là thử thêm một cách nữa|Kiên trì
+Bạn tốt giúp nhau làm điều đúng|Bạn tốt làm điều đúng
+Lên tiếng vì điều mình tin là dũng cảm|Dám lên tiếng
+Công bằng làm cả hai cùng vui|Công bằng
+Giá trị của một người không nằm ở hộp cơm|Quý người, không quý hộp cơm
+Tiến thêm 2 ô|+2 ô
+Lần sau mình chọn khác nhé|
+giúp con suy nghĩ và ghi nhớ|suy nghĩ, ghi nhớ
+lấy chất bổ từ thức ăn|lấy chất bổ
+bơm máu đi khắp người|bơm máu
+Tinh bột cho con sức chạy nhảy|Tinh bột: sức chạy nhảy
+Chất đạm giúp cơ bắp lớn lên|Chất đạm: cơ bắp
+Rau củ giúp bụng khỏe, mắt sáng|Rau củ: bụng khỏe, mắt sáng
+Sữa và trái cây giúp xương chắc, ít ốm|Sữa, trái cây: xương chắc
+Có nước, có cây và có chúng mình|Có chúng mình
+Nhỏ nhất và ở gần Mặt Trời nhất|Nhỏ nhất, gần ☀️ nhất
+Nóng nhất, sáng như sao Hôm, sao Mai|Nóng nhất
+Có vành đai to và đẹp nhất|Vành đai to nhất
+Màu xanh nhạt, nằm nghiêng khi quay|Quay nằm nghiêng
+To nhất trong tám hành tinh|To nhất
+Xa Mặt Trời nhất|Xa ☀️ nhất
+Sát lắm rồi, chỉ sai một chỗ|Sai một chỗ thôi!
+Mỗi lần thử là một manh mối|
+Dây bị đứt|
+Chỉ cần nhập mật khẩu của bố mẹ|Nhập mật khẩu của bố mẹ!
+Chị May ơi, em xếp xong tháp rồi|Em xếp xong tháp rồi!
+Gửi anh một tấm ảnh của em đi|Gửi anh ảnh của em!
+Cho tớ mượn mật khẩu chơi một tí, bạn thân mà|Cho tớ mượn mật khẩu!
+Bà mới học gọi video, tối bà gọi nhé|Tối bà gọi video nhé!
+Ca sĩ nổi tiếng nói sẽ tặng tiền cho mọi người|Ca sĩ nói tặng tiền mọi người
+Hình cử động miệng không khớp tiếng|Miệng không khớp tiếng
+Chị đã chuyển tiền cho mẹ em rồi|Chị chuyển tiền cho mẹ rồi
+Con đọc cho mẹ mật khẩu ở nhà với|Đọc mẹ mật khẩu với!
+Em bấm vào đường dẫn này để nhận: tien-ve-tui.xyz|Bấm vào: tien-ve-tui.xyz
+Ha ha, xem ảnh bạn Tí ngã nè|Xem ảnh Tí ngã nè!
+Mẹ đổi số mới, điện thoại cũ hỏng rồi|Mẹ đổi số mới nè
+Thử thách mới: nhịn thở 2 phút và quay video|Thử thách: nhịn thở 2 phút!
+Tối nay 7 giờ thi đấu cờ vua nhé cả nhà|7 giờ tối thi cờ vua nhé!
+Bố bạn Nhi làm trọng tài|Bố Nhi làm trọng tài
+Mình cũng 8 tuổi, thích vẽ giống bạn|Mình 8 tuổi, thích vẽ
+Chiều nay ra công viên gặp nhé, đừng nói với bố mẹ|Ra công viên nhé, đừng nói bố mẹ!
+Sách "Dế Mèn phiêu lưu kí" con mượn sắp đến hạn trả|Sách "Dế Mèn" sắp hết hạn
+Con mang trả vào thứ Sáu nhé|Trả thứ Sáu nhé!
+Còn 1 cái cuối, chuyển tiền ngay|Còn 1 cái, chuyển tiền ngay!
+Bố đón con lúc 5 giờ ở cổng trường nhé|5 giờ bố đón ở cổng trường
+Nhớ đứng trong sân chờ bố|Đứng trong sân nhé!
+Lớp mình nhớ đọc sách 15 phút tối nay|Tối nay đọc sách 15 phút
+Mai cô hỏi về nhân vật em thích|Mai cô hỏi nhé!
+Gửi mã 6 số vừa nhận trong 5 phút, nếu không sẽ mất tiền|Gửi mã 6 số ngay, không là mất tiền!
+Uống nước chanh nóng là khỏi mọi bệnh|Nước chanh khỏi mọi bệnh!
+Chia sẻ cho 10 người ngay nhé|Gửi 10 người ngay!
+Các em nộp bài vẽ vào thứ Hai|Thứ Hai nộp bài vẽ
+Bạn nào chưa hiểu thì nhắn cô, hỏi bố mẹ cũng được|Chưa hiểu thì nhắn cô
+Nhớ khoe bà cái răng mới|Khoe bà răng mới nhé!
+Angkor Wat có trên lá cờ của Campuchia|Có trên lá cờ Campuchia
+Búp bê gỗ Nga mở ra lại có búp bê nhỏ hơn bên trong|Búp bê lồng búp bê
+Kangaroo con mới sinh chỉ to bằng hạt đậu|Kangaroo mới sinh bằng hạt đậu
+Si-rô ngọt ăn với bánh kếp làm từ nhựa cây phong|Si-rô từ nhựa cây phong
+Trường Thành được xây trong nhiều trăm năm|Xây mấy trăm năm
+Ở Hà Lan, xe đạp còn nhiều hơn người|Xe đạp nhiều hơn người
+Big Ben thật ra là tên quả chuông bên trong tháp|Big Ben là tên quả chuông
+Hươu cao cổ chỉ ngủ vài phút mỗi lần|Hươu cao cổ ngủ vài phút
+Người Hàn Quốc muối kim chi để ăn suốt mùa đông|Kim chi ăn suốt mùa đông
+Tượng Nữ thần Tự do là món quà nước Pháp tặng|Tượng là quà nước Pháp tặng
+Trẻ em Nhật tự dọn lớp học của mình mỗi ngày|Trẻ em Nhật tự dọn lớp
+Tháp Eiffel mùa hè cao hơn mùa đông một chút, vì sắt nở ra khi nóng|Mùa hè tháp cao hơn một chút
+Kim tự tháp Giza đã hơn 4.500 tuổi|Hơn 4.500 tuổi
+Người Ấn Độ chắp hai tay trước ngực để chào|Chắp hai tay để chào
+Rừng Amazon là rừng nhiệt đới lớn nhất thế giới|Rừng nhiệt đới lớn nhất
+Thế vận hội đầu tiên diễn ra ở đây gần 2.800 năm trước|Thế vận hội đầu tiên ở đây
+Tháp Pisa nghiêng vì nền đất bên dưới bị lún|Tháp nghiêng vì đất lún
+Ở đây không có dân làng, chỉ có các nhà khoa học tới làm việc|Chỉ có nhà khoa học
+Lạc đà không bướu ở Peru cho len rất ấm|Lạc đà cho len ấm
+Hòn đảo ở phía tây bắc châu Âu|Đảo, tây bắc châu Âu
+Ở phía bắc của Bắc Mỹ|Phía bắc Bắc Mỹ
+Ở châu Âu, đất thấp ngang mặt biển|Châu Âu
+Ở châu Á, một bán đảo gần Nhật Bản|Châu Á, gần Nhật Bản
+Ở phía đông châu Phi, ngay trên đường xích đạo|Đông châu Phi
+Ở Bắc Mỹ, giữa hai đại dương|Bắc Mỹ, giữa hai đại dương
+Ở châu Á, đất nước rất rộng|Châu Á, rất rộng
+Hòn đảo khổng lồ phía nam|Đảo lớn phía nam
+Ở châu Á, là những hòn đảo phía đông|Các đảo phía đông châu Á
+Ở châu Âu, phía tây|Tây châu Âu
+Ở góc phía bắc châu Phi|Bắc châu Phi
+Ở phía nam châu Á, hình như chiếc nón ngược|Nam châu Á
+Ở Nam Mỹ, nước rộng nhất vùng này|Rộng nhất Nam Mỹ
+Hàng xóm phía tây nam của Việt Nam|Cạnh Việt Nam
+Ở phía bắc, nước rộng nhất thế giới|Rộng nhất thế giới
+Ở phía nam châu Âu|Nam châu Âu
+Ở châu Âu, hình như chiếc ủng|Châu Âu, hình chiếc ủng
+Tận cùng phía nam trái đất|Tận cùng phía nam
+Ở phía tây Nam Mỹ, cạnh dãy núi dài|Tây Nam Mỹ
+Nhớ đúng thứ tự nhé|Nhớ đúng thứ tự!
+Thử nối thành một câu chuyện|
+Ngoài trời mưa to|
+Tôi không phải chim nhưng bay trên trời|Không phải chim mà bay
+Người ta ngồi trong tôi|Người ngồi bên trong
+Tai tôi dài|Tai dài
+Tôi thích cà rốt|Thích cà rốt
+Tôi nhảy tưng tưng|Nhảy tưng tưng
+Tôi màu vàng và dài|Vàng và dài
+Khỉ rất thích tôi|Khỉ rất thích
+Tôi rơi từ trên trời|Rơi từ trên trời
+Tôi trắng và lạnh|Trắng và lạnh
+Tôi ở trên trời ban đêm|Trên trời ban đêm
+Lúc tôi tròn, lúc tôi gầy|Lúc tròn, lúc gầy
+Mũi tôi dài, thân tôi to|Mũi dài, thân to
+`;
+const GON_R=[
+[/^Đếm cách (\d+) để làm (.+)$/,'+$1: $2'],[/^Đếm lùi (\d+), từ (\d+) để làm (.+)$/,'Từ $2, −$1: $3'],[/^Bộ phận nào (.+)$/,(m,a)=>'Gì '+(GON.get(a)||a)+'?'],[/^Tìm (.+) trên bản đồ$/,'Tìm $1'],[/^Nhà mình (?:đi|lên) (.+)$/,'Đi $1'],
+[/^(Cún Đốm|Mèo Miu|Thỏ Bông|Vẹt Xanh): (.+)$/,(m,a,b)=>a+': '+(GON.get(b)||b)],[/^(.+) cho (?:Jun|May|Bơ) đây$/,'$1'],[/^Bữa (.+) đủ chất$/,''],
+[/^Mình đi đến (.+)$/,'Tới $1'],[/^Còn (\d+) hơi nữa$/,'Còn $1 hơi'],
+[/^(.+) đi tới ô sáng nhé$/,'$1 ➡ ô sáng'],[/^Cổng (.+) đang đóng$/,'Cổng $1 đóng'],[/^Nhờ bạn đứng lên nút (.+) nhé$/,'Đứng lên nút $1'],
+[/^Con nói gì khi đưa cho (.+)$/,'Nói gì với $1?'],[/^Đến trường lúc (.+)$/,'$1'],[/^Sớm (\d+) phút$/,'Sớm $1 phút!'],
+[/^Tuần (\d+): mẹ cho (.+?) (\S+đ)$/,'Tuần $1: +$3'],[/^Thêm một tuần nữa: (\S+đ)$/,'+$1'],[/^(Chia vào ba lọ nhé|Chia vào lọ nào đây|Mình để dành thêm một tuần nhé)$/,''],
+[/^Còn thiếu (\S+đ) nữa$/,'Thiếu $1. Để dành tiếp!'],[/^Giá (\S+đ), con đưa cô (\S+đ)$/,'Giá $1, đưa $2'],[/^(Bữa .+): hứng đủ bốn nhóm món nhé$/,'Đủ 4 nhóm'],
+[/^(.+): có cần rửa tay không$/,'$1?'],[/^Khách số (\d+) đặt chiếc bánh này$/,'Khách $1'],[/^(.+) đang sợ$/,'$1 sợ'],[/^Vuốt ve để bạn ấy bình tĩnh đã nhé$/,'Vuốt ve nhé!'],
+[/^(\d+) quả dưa nặng bằng mấy quả táo$/,'$1 dưa = mấy táo?'],[/^Ai đứng thứ hai, tính từ người (.+)$/,'Thứ hai từ $1?'],
+[/^Mật mã có (\d+) hình$/,'$1 hình'],[/^Con có (\d+) lần thử$/,'$1 lần thử'],[/^Nhìn kĩ (\d+) món này nhé$/,'Nhớ $1 món'],
+[/^(?:Mình bay tới nơi có|Tìm) Vạn Lý Trường Thành.*$/,'Tìm Vạn Lý Trường Thành'],[/^Mình bay tới nơi có chuột túi.*$/,'Tìm chuột túi kangaroo'],[/^Mình bay tới nơi có đền đá.*$/,'Tìm đền Angkor Wat'],[/^Mình bay tới nơi có (.+)$/,'Tìm $1'],[/^Nước nào có (.+)$/,'$1: nước nào?'],[/^Hôm nay học (\d+) chữ$/,'$1 chữ'],
+[/^(.+): tìm (\d+) thứ nguy hiểm$/,'$2 thứ nguy hiểm!'],[/^Có (\d+) bạn$/,'$1 bạn'],[/^Chia đều (\d+) viên kẹo cho (\d+) bạn$/,'$1 🍬 cho $2 bạn'],
+[/^(.+): nhớ các bước nhé$/,'$1: nhớ nhé!'],[/^Làm (.+) theo thứ tự nào$/,'Đúng thứ tự!'],[/^Bấm thật nhanh: (.+)$/,'Nhanh: $1!'],[/^Hái (\d+) cây rau nào$/,'Hái $1 🥬'],
+[/^Chọn (\d+) món cần nhất$/,'Chọn $1 món'],[/^Bắt đầu từ (\d+), mỗi lần (thêm|bớt) (\d+)$/,(m,a,b,c)=>`Từ ${a}, ${b==='thêm'?'+':'−'}${c}`],[/^Pha màu (.+?)( nào)?$/,'Pha $1'],
+[/^Tìm (\d+) từ đang trốn$/,'Tìm $1 từ'],[/^Câu (.+) món bằng sắt thép$/,'Câu $1 món sắt'],[/^Con (.+): xếp đúng thứ tự nhé$/,'Con $1'],[/^(.+): xếp đúng thứ tự nhé$/,'$1'],
+[/^Tàu đang ở (.+), đi vào Nam$/,'$1 ⬇ Nam'],[/^Tới ga .+$/,''],[/^Đếm từ 1 lên để làm (.+)$/,'1, 2, 3… $1'],[/^(.+ và kéo dài \d+ phút)$/,m=>m.replace(' và kéo dài ',' + ')],[/^Mấy giờ thì xong$/,'Mấy giờ xong?'],
+[/^Bóng của (.+) đâu nhỉ$/,'Bóng của $1?'],[/^Bóng màu (.+)$/,'Màu $1'],[/^Thả vào giỏ màu .+ nào$/,''],[/^(.+) chui vào lỗ nào$/,'$1'],[/^Chỉnh đồng hồ thành$/,'⏰'],
+[/^Ngày xửa ngày xưa, có$/,'Có'],[/^Bạn ấy có một điều ước:$/,'Ước:'],[/^May quá, bạn ấy có$/,'Có:'],[/^Còn (\d+) thứ$/,'$1'],[/^Két số (\d+)$/,'Két $1'],[/^Ga (.+)$/,'$1']];
+const GON=new Map(GON_L.trim().split('\n').map(l=>{const i=l.lastIndexOf('|');return[l.slice(0,i),l.slice(i+1)]}));
+/* cắt dấu câu cuối, tách biểu tượng và số thứ tự ở đầu */
+const gon1=s=>{const k=s.replace(/[.!?…]+$/,'').trim();for(const q of[s.trim(),k])if(GON.has(q))return GON.get(q);if(!/[.!?] /.test(k))for(const[r,v]of GON_R)if(r.test(k))return k.replace(r,v).trim();return null};
+function gon(t){if(!/[A-Za-zÀ-ỹĐđ]{2}/.test(t))return t;const w=gon1(t);if(w!==null)return w;
+  const pre=x=>{const w=gon1(x);if(w!==null)return w;const m=x.match(/^\s*([^\p{L}"“\d]+|\d+\. )(?=\S)(.+)$/su);if(m){const r=gon1(m[2]);if(r!==null)return (m[1]+r).trim()}return null};
+  const p0=pre(t);if(p0!==null)return p0;
+  const L=t.trim().split(/(?<=[.!?])\s+/);if(L.length<2)return t;let hit=0;const o=L.map(s=>{const r=pre(s);if(r===null)return s;hit++;return /[^.!?…:]$/.test(r)&&/\p{L}$/u.test(r)?r+'.':r}).filter(Boolean);
+  return hit&&o.length?o.join(' ').replace(/([^.])\.$/,'$1'):hit?t:t}
+/* thay chữ ngay khi trò vẽ ra, trước khi hiện lên màn hình */
+function gonDom(root){const one=n=>{const p=n.parentElement,t=n.data;if(!p||t.trim().length<5||p.closest('[data-full],svg'))return;const r=gon(t);if(r!==t&&r!==t.trim())n.data=(/^\s/.test(t)?' ':'')+r+(/\s$/.test(t)?' ':'')};
+  const all=e=>{if(e.nodeType===3)return one(e);if(e.nodeType!==1||e.namespaceURI!=='http://www.w3.org/1999/xhtml')return;const w=document.createTreeWalker(e,5,{acceptNode:x=>x.nodeType===3?1:x.nodeName==='svg'?2:3});while(w.nextNode())one(w.currentNode)};
+  new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)all(n)}).observe(root,{childList:true,subtree:true})}
+/* máy đang đọc được tiếng Việt thì lời nhắn chỉ hiện vài chữ; tắt tiếng thì hiện đủ */
+const brief=()=>!!(S.voice&&hasVoice('vi'));
+/* lời nhắn: giữ nguyên nếu đã ngắn hoặc có từ ngoại ngữ, không thì lấy ý đầu; phần giải thích để giọng đọc nói */
+const gonToast=(t,k,g)=>{if(!brief()||/<|[぀-ヿ一-鿿]/.test(t)||few(t)<=4||/english|francais|nihongo/.test(g.zone))return t;const r=gon(t);if(r!==t&&few(r)<=5)return r;
+  const f=t.split(/(?<=[.!?:])\s+/)[0].replace(/:$/,'');if(few(f)<=4)return f;return k==='bad'?'Thử lại nhé!':k==='ok'?'Đúng rồi!':few(f)<=7?f:t};
+const few=t=>t.replace(/<[^>]+>/g,' ').split(/\s+/).filter(x=>/\p{L}/u.test(x)).length;
 
 /* ---------- tiện ích chung ---------- */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -2075,7 +2916,7 @@ function enPlay(t,{force,cb,vol,lang='en'}={}){
       if(i)await new Promise(r=>setTimeout(r,260));if(id!==enN)return;
       await new Promise(r=>{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=a;g.gain.value=(lang==='en'?1.7:1.4)*(vol||1);s.connect(g);g.connect(AC.destination);const T=setTimeout(r,a.duration*1000+500);s.onended=()=>{clearTimeout(T);r()};s.start();enSrc=s})}
     if(id===enN){enSrc=null;duck(false);cb&&cb()}
-  }catch(e){if(id===enN){enSrc=null;speak(t,{lang:{fr:'fr-FR',ja:'ja-JP'}[lang]||'en-US',force,cb,vol})}}})();return true;
+  }catch(e){if(id===enN){enSrc=null;speak0(t,{lang:{fr:'fr-FR',ja:'ja-JP'}[lang]||'en-US',force,cb,vol})}}})();return true;
 }
 
 /* ---------- giọng đọc của máy ---------- */
@@ -2089,7 +2930,23 @@ const hasVoice=l=>!voices.length||!!bestV(l);
 let sayT=0,sayN=0,cutN=0;
 /* iPhone có lúc bỏ qua cancel() khi câu vừa bắt đầu, nên nhắc lại vài lần; dừng ngay nếu đã có câu mới */
 const cutVi=()=>{const n=++cutN;try{speechSynthesis.cancel()}catch(e){}return n};
-function speak(t,{lang='vi',rate,force,queue,cb,vol}={}){
+/* Hàng chờ giọng đọc: câu mới do trò tự đọc luôn đợi câu đang đọc xong; chỉ khi bé vừa bấm thì câu mới mới được cắt câu cũ.
+   prot = câu trả kết quả (đúng, sai, lời khen); q:1 = câu hỏi. Chuyển sang câu hỏi mới phải đợi hết câu kết quả, xem Ctx.after. */
+let talk=null,line=[],inputAt=-1e4,goodAt=-1e4;
+for(const v of['pointerdown','pointerup','touchend','click','keydown'])window.addEventListener(v,()=>{inputAt=performance.now()},{capture:true,passive:true});
+{const g=sfx.good;sfx.good=()=>{goodAt=performance.now();g()}}
+const drop1=x=>x.o.cb&&setTimeout(x.o.cb,60);
+const talkRun=x=>{talk=x;x.t0=performance.now();clearTimeout(x.T);x.T=setTimeout(()=>talkEnd(x),4000+[].concat(x.t).join(' ').length*140);speak0(x.t,{...x.o,cb:()=>talkEnd(x)})};
+const talkEnd=x=>{if(talk!==x)return;clearTimeout(x.T);talk=null;x.o.cb&&x.o.cb();if(talk)return;const n=line.shift();if(n){talk=n;n.t0=performance.now();setTimeout(()=>{if(talk===n)talkRun(n)},180)}};
+/* câu kết quả còn đang đọc hoặc đang chờ, được gọi từ mốc t trở đi */
+const talkRes=(t=-1e9)=>[talk,...line].some(x=>x&&x.prot&&x.at>=t);
+function speak(t,o={}){
+  if(!S.voice&&!o.force){o.cb&&setTimeout(o.cb,60);return}
+  const p=performance.now(),u=p-inputAt<120,x={t,o,at:p,prot:!o.q&&(!!o.r||u||p-goodAt<700)};
+  if(talk&&(!u||p-talk.t0<40||o.q&&talkRes())){line=line.filter(y=>{const k=y.prot&&!x.prot;if(!k)drop1(y);return k});line.push(x);return}
+  if(talk)drop1(talk);line.forEach(drop1);line=[];talkRun(x);
+}
+function speak0(t,{lang='vi',rate,force,queue,cb,vol}={}){
   if((lang==='en'||lang==='fr'||lang==='ja')&&enPlay(t,{force,cb,vol,lang}))return;if(Array.isArray(t))t=t.join('. ');stopEn();
   const ss=window.speechSynthesis;if(!ss||(!S.voice&&!force)||!hasVoice(lang)){cb&&setTimeout(cb,60);return}
   t=String(t).replace(/<[^>]+>/g,' ').replace(/[☀-➿️]|[\ud83c-\ud83e][\udc00-\udfff]/g,'').replace(/(\d)\.(\d{3})/g,'$1$2').replace(/(\d)đ/g,'$1 đồng');
@@ -2097,7 +2954,7 @@ function speak(t,{lang='vi',rate,force,queue,cb,vol}={}){
   sayT=setTimeout(()=>{try{const u=new SpeechSynthesisUtterance(t),v=bestV(lang);u.lang=lang==='vi'?'vi-VN':lang==='en'?'en-US':lang;if(v)u.voice=v;u.rate=rate||(lang==='vi'?1:.86);u.pitch=1.08;if(vol)u.volume=vol;
     let done=0;const fin=()=>{if(done)return;done=1;if(id===sayN)duck(false);cb&&cb()};u.onend=u.onerror=fin;u.sid=id;u.onstart=()=>{if(cn===cutN)return;try{const n=speak.u;ss.cancel();if(n!==u&&n.sid===sayN)setTimeout(()=>{if(n.sid===sayN)ss.speak(n)},60)}catch(e){}};speak.u=u;duck(true);ss.speak(u);setTimeout(fin,1200+t.length*130)}catch(e){cb&&cb()}},queue?0:70);
 }
-const hush=()=>{stopEn();clearTimeout(sayT);const id=++sayN;cutVi();duck(false);for(const t of[60,180,400,900])setTimeout(()=>{if(id===sayN)try{speechSynthesis.cancel()}catch(e){}},t)};
+const hush=()=>{talk=null;line=[];stopEn();clearTimeout(sayT);const id=++sayN;cutVi();duck(false);for(const t of[60,180,400,900])setTimeout(()=>{if(id===sayN)try{speechSynthesis.cancel()}catch(e){}},t)};
 /* rời trò: tắt cả nốt nhạc đã hẹn trước của trò cũ */
 const cutFx=()=>{if(!AC)return;const o=outG;o.gain.setTargetAtTime(0,AC.currentTime,.03);setTimeout(()=>o.disconnect(),300);outG=AC.createGain();outG.gain.value=.55;outG.connect(AC.destination);const m=musG.gain.value;musG.disconnect();musG=AC.createGain();musG.gain.value=m;musG.connect(outG);duck(false)};
 
@@ -2123,6 +2980,11 @@ const IC={
   voice:svg('0 0 24 24','<path d="M3 9 H7 L12 4.5 V19.5 L7 15 H3 Z" fill="#7cc6ff" stroke="#4a3542" stroke-width="2.2" stroke-linejoin="round"/><path d="M15.5 8.5 Q18 12 15.5 15.5 M18.5 6 Q22.5 12 18.5 18" fill="none" stroke="#4a3542" stroke-width="2.2" stroke-linecap="round"/>'),
   mute:svg('0 0 24 24','<path d="M3 9 H7 L12 4.5 V19.5 L7 15 H3 Z" fill="#fff" stroke="#4a3542" stroke-width="2.2" stroke-linejoin="round"/><path d="M15 9 L21 15 M21 9 L15 15" stroke="#4a3542" stroke-width="2.4" stroke-linecap="round"/>'),
   music:svg('0 0 24 24','<path d="M9 18 V6 L19 4 V16" fill="none" stroke="#4a3542" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="6.6" cy="18" rx="3.2" ry="2.6" fill="#ff8fb1" stroke="#4a3542" stroke-width="2"/><ellipse cx="16.6" cy="16" rx="3.2" ry="2.6" fill="#ff8fb1" stroke="#4a3542" stroke-width="2"/>'),
+  home:svg('0 0 24 24','<path d="M3 12 L12 4 L21 12 M6 10 V20 H18 V10" fill="#fff" stroke="#4a3542" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 20 V14 H14 V20" fill="#ff8fb1" stroke="#4a3542" stroke-width="2.2" stroke-linejoin="round"/>'),
+  again:svg('0 0 24 24','<path d="M19 12 a7 7 0 1 1-2.2-5.1" fill="none" stroke="#4a3542" stroke-width="3.4" stroke-linecap="round"/><path d="M19.6 2.6 V8.6 H13.6 Z" fill="#4a3542"/>'),
+  play:svg('0 0 24 24','<path d="M7 4 L20 12 L7 20 Z" fill="#fff" stroke="#4a3542" stroke-width="2.6" stroke-linejoin="round"/>'),
+  up:svg('0 0 24 24','<path d="M12 3 L21 13 H15.5 V21 H8.5 V13 H3 Z" fill="#ffd23f" stroke="#4a3542" stroke-width="2.4" stroke-linejoin="round"/>'),
+  idea:svg('0 0 24 24','<path d="M8.5 16 Q5 13 5 9.5 A7 7 0 0 1 19 9.5 Q19 13 15.5 16 Z" fill="#ffd23f" stroke="#4a3542" stroke-width="2.3" stroke-linejoin="round"/><path d="M9 19 H15 M10.5 22 H13.5" stroke="#4a3542" stroke-width="2.4" stroke-linecap="round"/>'),
   book:svg('0 0 24 24','<path d="M4 4 H18 Q20 4 20 6 V20 H6 Q4 20 4 18 Z" fill="#ff8fb1" stroke="#4a3542" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 4 V20" stroke="#4a3542" stroke-width="2"/><path d="M14 8 l1.2 2.4 2.6.4 -1.9 1.8 .5 2.6 -2.4-1.2 -2.4 1.2 .5-2.6 -1.9-1.8 2.6-.4z" fill="#ffd23f" stroke="#4a3542" stroke-width="1"/>'),
   heart:svg('0 0 24 24','<path d="M12 21 C2 14 2 5 8 4.5 C10.5 4.4 12 6.6 12 7.6 C12 6.6 13.5 4.4 16 4.5 C22 5 22 14 12 21 Z" fill="#ff6b8a" stroke="#4a3542" stroke-width="2.2" stroke-linejoin="round"/>'),
   hand:svg('0 0 24 24','<path d="M8 12 V5 a1.8 1.8 0 0 1 3.6 0 V10 l5.6 1.4 q2 .6 1.6 2.6 l-1 5 q-.4 2-2.4 2 H11 q-1.4 0-2.4-1.2 L4.6 15 q-.8-1.4.4-2.2 q1.2-.6 2.2.4 Z" fill="#ffe2cf" stroke="#4a3542" stroke-width="2" stroke-linejoin="round"/>')
@@ -2164,7 +3026,8 @@ class Ctx{
       return this.raw(el,'click',g,o)}return this.raw(el,ev,fn,o)}
   raw(el,ev,fn,o){const f=e=>{if(!this.dead)return fn(e)};el.addEventListener(ev,f,o);this.off.push(()=>el.removeEventListener(ev,f,o));return el}
   tap(el,fn){this.hot.add(el);return this.on(el,'click',e=>{if(!this.over)fn(e,el)})}
-  after(ms,fn){const t=setTimeout(()=>{if(!this.dead)fn()},ms);this.off.push(()=>clearTimeout(t));return t}
+  /* hẹn giờ chuyển câu (từ 0,9 giây trở lên) đợi thêm nếu lời kết quả chưa đọc xong */
+  after(ms,fn){const t0=performance.now(),go=n=>{if(this.dead)return;if(ms>=900&&n<150&&talkRes(t0-400))setTimeout(()=>go(n+1),120);else if(n)this.after(200,fn);else fn()};const t=setTimeout(()=>go(0),ms);this.off.push(()=>clearTimeout(t));return t}
   every(ms,fn){const t=setInterval(()=>{if(!this.dead&&!document.hidden)fn()},ms);this.off.push(()=>clearInterval(t));return ()=>clearInterval(t)}
   wait(ms){return new Promise(r=>this.after(ms,r))}
   raf(fn,keep){let last=0,on=true;const f=t=>{if(this.dead||!on||(this.over&&!keep))return;const dt=last?Math.min(.05,(t-last)/1000):.016;last=t;if(fn(dt,t/1000)!==false)requestAnimationFrame(f)};requestAnimationFrame(f);return ()=>{on=false}}
@@ -2176,7 +3039,7 @@ class Ctx{
   say(t,o){speak(t,o)}
   en(t,o){speak(t,{lang:'en',...o})}
   sayP(t,o){return new Promise(r=>speak(t,{...o,cb:()=>{if(!this.dead)r()}}))}
-  toast(t,k='ok',o={}){$$('.toast',this.root).forEach(e=>e.remove());const e=this.add('toast'+(k==='bad'?' bad':k==='inf'?' inf':''),t,o.low?'top:auto;bottom:14px':o.top?`top:${o.top}px`:'');if(o.say!==false)this.say(o.say||t);this.clear(e);this.after(o.ms||1900,()=>e.remove());return e}
+  toast(t,k='ok',o={}){$$('.toast',this.root).forEach(e=>e.remove());const e=this.add('toast'+(k==='bad'?' bad':k==='inf'?' inf':''),o.say===false?t:gonToast(t,k,this.g),o.low?'top:auto;bottom:14px':o.top?`top:${o.top}px`:'');if(o.say!==false)this.say(o.say||t,{r:1});this.clear(e);this.after(o.ms||1900,()=>e.remove());return e}
   /* đặt lời nhắn vào chỗ ít che nút bấm và đồ kéo nhất */
   clear(e){const R=this.root.getBoundingClientRect(),h=e.offsetHeight,w=Math.min(e.offsetWidth,R.width),x=R.left+(R.width-w)/2,b=[...this.hot].filter(q=>q.isConnected&&!q.disabled).map(q=>q.getBoundingClientRect()).filter(r=>r.width&&r.width*r.height<R.width*R.height*.4);
     const a=$('.ask',this.root)?.getBoundingClientRect(),cost=y=>b.reduce((t,r)=>t+Math.max(0,Math.min(x+w,r.right)-Math.max(x,r.left))*Math.max(0,Math.min(y+h+5,r.bottom)-Math.max(y-5,r.top)),0);
@@ -2184,8 +3047,8 @@ class Ctx{
     if(by!==y0){e.style.top=by+'px';e.style.bottom='auto'}}
   good(el,t){sfx.good();if(el)burstAt(el);if(t!==false)this.toast(t||pick(YAY))}
   bad(el,t){sfx.bad();if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}if(t!==false)this.toast(t||pick(OOPS),'bad')}
-  ask(t,o={}){const e=h('div','ask',`<span>${t}</span>`);const b=h('button','ib',IC.voice,{ariaLabel:'Đọc lại'});this.tap(b,()=>speak(o.say||t,{lang:o.lang,force:true}));e.append(b);(o.to||this.root).appendChild(e);if(o.auto!==false)this.after(o.wait||120,()=>speak(o.say||t,{lang:o.lang}));
-    e.set=(t2,o2={})=>{o={...o,say:undefined,...o2};t=t2;e.firstChild.innerHTML=t2;if(o2.auto!==false)speak(o.say||t2,{lang:o.lang})};return e}
+  ask(t,o={}){const e=h('div','ask',`<span>${t}</span>`);const b=h('button','ib',IC.voice,{ariaLabel:'Đọc lại'});this.tap(b,()=>speak(o.say||t,{lang:o.lang,force:true}));e.append(b);const sp=e.firstChild;/* bấm vào chữ: hiện câu đầy đủ và đọc lại */this.on(sp,'click',()=>{if(/<button/.test(t))return;const f=!sp.hasAttribute('data-full');sp.toggleAttribute('data-full',f);sp.innerHTML=t;speak(o.say||t,{lang:o.lang,force:true})});(o.to||this.root).appendChild(e);if(o.auto!==false)this.after(o.wait||120,()=>speak(o.say||t,{lang:o.lang,q:1}));
+    e.set=(t2,o2={})=>{o={...o,say:undefined,...o2};t=t2;sp.removeAttribute('data-full');sp.innerHTML=t2;if(o2.auto!==false)speak(o.say||t2,{lang:o.lang,q:1})};return e}
   /* sân khấu có tỉ lệ co giãn: toạ độ cố định, tự phóng vừa màn hình */
   stage({H=600,minW=340,maxW=980,bg,t=0,b:bot=0,root=this.root}={}){
     const b=root.getBoundingClientRect(),W=Math.round(clamp(H*b.width/(b.height-t-bot),minW,maxW)),el=this.add('stg','',`width:${W}px;height:${H}px`,'div',root);
@@ -5556,7 +6419,7 @@ const hero=()=>{
    +[[300,570,'#ff8fb1'],[440,582,'#fff'],[820,578,'#ffd23f'],[930,584,'#ff8fb1'],[380,556,'#ffd23f']].map(([x,y,c])=>[0,72,144,216,288].map(a=>_E(x+7*Math.sin(a/57.3),y-7*Math.cos(a/57.3),5,5,c,1.5)).join('')+_E(x,y,4,4,'#ffa96b',1.5)).join(''),'preserveAspectRatio="xMidYMax slice"')};
 
 const sunny=()=>svg('-84 -84 168 168',`${range(12).map(i=>`<path transform="rotate(${i*30})" d="M0 -54 L8 -76 L-8 -76 Z" fill="#ffb020"/>`).join('')}${_E(0,0,46,46,'#ffd23f',4)}<circle cx="-14" cy="-4" r="4.5" fill="${_I}"/><circle cx="14" cy="-4" r="4.5" fill="${_I}"/><path d="M-12 10 Q0 22 12 10" stroke="${_I}" stroke-width="4" fill="none" stroke-linecap="round"/>`,'class="sn"');
-const cardH=(g,o={})=>{const r=rec(g.id),one=g.zone==='jun'||g.free;return `<button class="gc" type="button" data-g="${g.id}"><span class="th">${thumb(g)}</span><b>${g.title}</b><i>${g.skill}</i><span class="pips">${one?`<s>${starRow(r.s[0])}</s>`:r.s.map((n,i)=>`<s title="${LV[i]}">${starRow(n)}</s>`).join('')}</span>${o.done?`<span class="got">Xong!</span>`:isGold(g)?`<span class="got" style="background:var(--sun)">Vàng</span>`:''}</button>`};
+const cardH=(g,o={})=>{const r=rec(g.id),one=g.zone==='jun'||g.free;return `<button class="gc" type="button" data-g="${g.id}"><span class="th">${thumb(g)}</span><b>${g.title}</b><span class="pips">${one?`<s>${starRow(r.s[0])}</s>`:r.s.map((n,i)=>`<s title="${LV[i]}">${starRow(n)}</s>`).join('')}</span>${o.done?`<span class="got">Xong!</span>`:isGold(g)?`<span class="got" style="background:var(--sun)">Vàng</span>`:''}</button>`};
 let hubY=0;
 function renderHub(){
   const w=S.who,jun=w==='jun',dl=daily(),done=S.p[w].d[today()]||[];
@@ -5564,12 +6427,11 @@ function renderHub(){
   $('#hub').innerHTML=`<div class="hero">${hero()}${sunny()}
     <div class="topbar"><span class="chip" title="Tổng số sao">${st(1)}<span id="hStars">${totalStars()}</span></span><span class="sp"></span><button class="ib" id="hAlbum" type="button" aria-label="Sổ sticker">${IC.book}</button><button class="ib${S.music?'':' off'}" id="hMusic" type="button" aria-label="Bật tắt nhạc nền">${IC.music}</button><button class="ib${S.voice?'':' off'}" id="hVoice" type="button" aria-label="Bật tắt giọng đọc">${S.voice?IC.voice:IC.mute}</button></div>
     <h1>Công viên trò chơi<span>của May, Bơ và Jun</span></h1>
-    <div class="askwho">Hôm nay ai chơi nào?</div>
     <div class="who">${['may','jun','bo'].map(k=>`<button type="button" data-w="${k}" aria-pressed="${k===w}">${kidS(BE[k].k,k===w?'joy':'smile',k===w?(k==='bo'?'cheer':'wave'):'down')}<b>${BE[k].n}</b></button>`).join('')}</div></div>
   ${jun?'':`<nav class="zones" aria-label="Các khu">${zs.map(z=>`<button type="button" data-z="${z.id}" style="--c:${z.c}">${z.n.replace('Khu ','')}</button>`).join('')}</nav>
-  <section class="band day" style="--c:var(--sun2)"><h2>Thử thách hôm nay của ${BE[w].n}</h2><p>Chơi xong 3 trò này là được một vé vàng. ${BE[w].n} đang có ${tickets()} vé.</p><div class="cards">${dl.map(id=>cardH(byId[id],{done:done.includes(id)})).join('')}</div></section>`}
-  ${zs.map(z=>`<section class="band" id="z-${z.id}" style="--c:${z.c}"><h2>${z.n}</h2><p>${z.d}</p><div class="cards">${inZone(z.id).map(g=>cardH(g)).join('')}</div></section>`).join('')}
-  <footer class="foot"><p>${jun?'Muốn chơi trò của anh chị, bấm vào May hoặc Bơ ở đầu trang.':'Mỗi trò chỉ vài phút. Chơi xong nhớ kể cho bố mẹ nghe điều con vừa học nhé!'}</p><button class="btn alt sm" id="hPar" type="button">Góc bố mẹ</button></footer>`;
+  <section class="band day" style="--c:var(--sun2)"><h2>Hôm nay <span class="chip" title="Vé vàng: chơi xong 3 trò được một vé">🎟️ ${tickets()}</span></h2><div class="cards">${dl.map(id=>cardH(byId[id],{done:done.includes(id)})).join('')}</div></section>`}
+  ${zs.map(z=>`<section class="band" id="z-${z.id}" style="--c:${z.c}"><h2>${z.n.replace('Khu ','')}</h2><div class="cards">${inZone(z.id).map(g=>cardH(g)).join('')}</div></section>`).join('')}
+  <footer class="foot"><button class="btn alt sm" id="hPar" type="button">Góc bố mẹ</button></footer>`;
 }
 $('#hub').addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
@@ -5598,16 +6460,16 @@ const modal=(html,cls='')=>{const m=$('#modal');m.innerHTML=html?`<div class="ov
 
 function intro(g){
   const w=S.p[S.who];let lv=g.free?1:w.lv;const r=rec(g.id);
-  const p=modal(`<button class="ib x" id="iX" type="button" aria-label="Đóng">${IC.x}</button><h2 style="padding:0 46px">${g.title}</h2><div class="th">${thumb(g)}</div><ul class="how">${g.how.map(t=>`<li>${t}</li>`).join('')}</ul>${g.free?'':`<div class="lvs">${LV.map((n,i)=>`<button type="button" data-l="${i+1}" aria-pressed="${i+1===lv}">${n}<small>${['5 đến 6 tuổi','7 đến 8 tuổi','9 đến 10 tuổi'][i]}</small><s>${starRow(r.s[i])}</s></button>`).join('')}</div>`}<button class="btn go big" id="iGo" type="button">Chơi thôi!</button>`);
+  const p=modal(`<button class="ib x" id="iX" type="button" aria-label="Đóng">${IC.x}</button><h2 style="padding:0 46px">${g.title}</h2><div class="th">${thumb(g)}</div><div class="hbtn"><button class="ib" id="iSay" type="button" aria-label="Nghe cách chơi">${IC.voice}</button><button class="ib" id="iHow" type="button" aria-label="Đọc cách chơi">${IC.idea}</button></div><ul class="how"${brief()?' hidden':''}>${g.how.map(t=>`<li>${t}</li>`).join('')}</ul>${g.free?'':`<div class="lvs">${LV.map((n,i)=>`<button type="button" data-l="${i+1}" aria-pressed="${i+1===lv}">${n}<s>${starRow(r.s[i])}</s></button>`).join('')}</div>`}<button class="btn go big" id="iGo" type="button" aria-label="Chơi">${IC.play} Chơi</button>`);
   const rd=()=>speak(g.title+'. '+g.how.join(' '));rd();
   p.addEventListener('click',e=>{const t=e.target.closest('button');if(!t){if(e.target.closest('.how'))rd();return}
-    if(t.id==='iX')home();else if(t.id==='iGo'){sfx.good();w.lv=lv;save();play(g,lv)}
+    if(t.id==='iSay')rd();else if(t.id==='iHow'){const u=$('.how',p);u.hidden=!u.hidden}else if(t.id==='iX')home();else if(t.id==='iGo'){sfx.good();w.lv=lv;save();play(g,lv)}
     else if(t.dataset.l){lv=+t.dataset.l;sfx.tap();$$('.lvs button',p).forEach(b=>b.setAttribute('aria-pressed',b===t))}});
   $('#iGo').focus({preventScroll:true});
 }
 function play(g,lv){
   closeGame();modal('');$('#hub').hidden=true;const P=$('#play');P.hidden=false;P.style.setProperty('--bg',g.bg||'#cdefff');
-  $('#pTitle').textContent=g.title;$('#pProg').hidden=true;$('#pProg i').style.width='0';$('#pHearts').innerHTML='';
+  $('#pTitle').textContent=brief()?'':g.title;$('#pProg').hidden=true;$('#pProg i').style.width='0';$('#pHearts').innerHTML='';
   const s=$('#stage');s.innerHTML='';s.className=g.scroll?'scr':'';s.style.background='';s.scrollTop=0;
   cur=new Ctx(g,lv,s);cur.t0=Date.now();
   if(g.zone==='english'&&S.voice)for(const p of new Set(['words',{'en-cafe':'cafe','en-train':'train','en-put':'put','en-simon':'simon'}[g.id]||'words']))if(Object.keys(SND.x).length)pack(p).catch(()=>{});
@@ -5628,20 +6490,20 @@ function finish(c,stars,o){
   const g=c.g,w=S.p[S.who],r=w.g[g.id]||(w.g[g.id]={s:[0,0,0],n:0}),was=r.s[0]+r.s[1]+r.s[2],wg=isGold(g),i=c.lv-1,better=stars>r.s[i];
   if(stars){r.s[i]=Math.max(r.s[i],stars);r.n++;const d=today();w.d[d]=[...new Set([...(w.d[d]||[]),g.id])];const ks=Object.keys(w.d).sort();while(ks.length>90)delete w.d[ks.shift()];save()}
   const now=r.s[0]+r.s[1]+r.s[2],nw=stars&&!was,gold=!wg&&isGold(g),dl=daily(),dn=w.d[today()]||[],ticket=stars&&dl.includes(g.id)&&dl.every(x=>dn.includes(x));
-  setTimeout(()=>{if(c.dead)return;hush();if(o.quiet)sfx.star();else if(stars){sfx.win();confetti(stars*55)}else sfx.lose();
-    const lesson=o.lesson||g.lesson,name=c.name;
+  let hold=0;setTimeout(function end(){if(c.dead)return;if(talk&&hold++<120){setTimeout(end,120);return}hush();if(o.quiet)sfx.star();else if(stars){sfx.win();confetti(stars*55)}else sfx.lose();
+    const lesson=o.lesson||g.lesson,name=c.name,bf=brief(),tx=o.text||(stars?'':'Không sao cả. Mỗi lần thử là một lần giỏi hơn!'),long=bf&&few(tx)>6;
     const p=modal(`<h2>${stars?(o.title||`${pick(['Giỏi quá','Tuyệt vời','Siêu quá'])}, ${name}!`):(o.title||'Gần được rồi!')}</h2>
-      <div style="display:flex;justify-content:center;align-items:flex-end;gap:4px"><div style="width:104px;flex:none" class="${stars?'hop':''}">${kidS(c.kid,stars?'joy':'think',stars?'cheer':'chin')}</div>${stars?`<div class="bigstars" style="padding-bottom:22px">${range(3).map(k=>`<span style="animation-delay:${.25+k*.28}s">${st(k<stars)}</span>`).join('')}</div>`:`<p style="padding:0 8px 40px;font:800 21px/1.25 var(--f);text-align:left">${o.text||'Không sao cả. Mỗi lần thử là một lần giỏi hơn!'}</p>`}</div>
+      <div style="display:flex;justify-content:center;align-items:flex-end;gap:4px"><div style="width:104px;flex:none" class="${stars?'hop':''}">${kidS(c.kid,stars?'joy':'think',stars?'cheer':'chin')}</div>${stars?`<div class="bigstars" style="padding-bottom:22px">${range(3).map(k=>`<span style="animation-delay:${.25+k*.28}s">${st(k<stars)}</span>`).join('')}</div>`:`<p style="padding:0 8px 40px;font:800 21px/1.25 var(--f);text-align:left">${long?'Thử lại nhé!':tx}</p>`}</div>
       ${o.pic?`<img class="khung" src="${o.pic}" alt="Tranh con vừa làm">`:''}
-      ${stars&&o.text?`<p style="font:800 19px/1.25 var(--f);margin:0 0 6px">${o.text}</p>`:''}
-      ${lesson?`<div class="learn"><b>Con vừa học được</b>${lesson}</div>`:''}
-      ${stars&&g.ask?`<div class="learn p"><b style="font-size:16px">Bố mẹ hỏi con</b>${g.ask}</div>`:''}
-      ${nw?`<p style="font:800 18px/1.3 var(--f);margin:6px 0">Có sticker mới trong sổ: ${g.title}!</p>`:gold?`<p style="font:800 18px/1.3 var(--f);margin:6px 0">Sticker ${g.title} đã lên màu vàng!</p>`:''}
-      ${ticket?`<p style="font:800 20px/1.3 var(--f);margin:6px 0;background:var(--sun);border:3px solid var(--ink);border-radius:14px;padding:6px">Xong cả 3 thử thách hôm nay. Tặng ${name} một vé vàng!</p>`:''}
-      <div class="row" style="margin-top:12px"><button class="btn alt" id="eHome" type="button">Về công viên</button><button class="btn" id="eAgain" type="button">Chơi lại</button>${stars>=2&&c.lv<3&&!g.free&&g.zone!=='jun'?`<button class="btn go" id="eUp" type="button">Lên mức ${LV[c.lv]}</button>`:''}</div>`);
+      ${stars&&o.text&&!long?`<p style="font:800 19px/1.25 var(--f);margin:0 0 6px">${o.text}</p>`:''}
+      <div id="eMore"${bf?' hidden':''}>${long?`<p style="font:800 18px/1.3 var(--f);margin:6px 0">${tx}</p>`:''}${lesson?`<div class="learn"><b>Con vừa học được</b>${lesson}</div>`:''}
+      ${stars&&g.ask?`<div class="learn p"><b style="font-size:16px">Bố mẹ hỏi con</b>${g.ask}</div>`:''}</div>
+      ${nw?`<p style="font:800 18px/1.3 var(--f);margin:6px 0">⭐ Sticker mới!</p>`:gold?`<p style="font:800 18px/1.3 var(--f);margin:6px 0">🌟 Sticker vàng!</p>`:''}
+      ${ticket?`<p style="font:800 20px/1.3 var(--f);margin:6px 0;background:var(--sun);border:3px solid var(--ink);border-radius:14px;padding:6px">🎟️ +1 vé vàng!</p>`:''}
+      <div class="row" style="margin-top:12px">${bf&&(lesson||g.ask||long)?`<button class="btn alt ic" id="eIdea" type="button" aria-label="Con vừa học được gì">${IC.idea}</button>`:''}<button class="btn alt ic" id="eHome" type="button" aria-label="Về công viên">${IC.home}</button><button class="btn ic" id="eAgain" type="button" aria-label="Chơi lại">${IC.again}</button>${stars>=2&&c.lv<3&&!g.free&&g.zone!=='jun'?`<button class="btn go" id="eUp" type="button" aria-label="Lên mức ${LV[c.lv]}">${IC.up} ${LV[c.lv]}</button>`:''}</div>`);
     if(stars)range(stars).forEach(k=>setTimeout(()=>sfx.star(),300+k*280));
     setTimeout(()=>{if($('#eHome'))speak((stars?`Giỏi quá ${name}! `:'Không sao cả, thử lại nhé! ')+(lesson?lesson:''))},1200);
-    p.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;sfx.tap();if(t.id==='eHome')home();else if(t.id==='eAgain')play(g,c.lv);else if(t.id==='eUp'){w.lv=c.lv+1;save();play(g,c.lv+1)}});
+    p.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;sfx.tap();if(t.id==='eIdea'){const m=$('#eMore',p);m.hidden=!m.hidden}else if(t.id==='eHome')home();else if(t.id==='eAgain')play(g,c.lv);else if(t.id==='eUp'){w.lv=c.lv+1;save();play(g,c.lv+1)}});
   },o.wait??700);
 }
 
@@ -5701,6 +6563,8 @@ addEventListener('pagehide',quiet);addEventListener('freeze',quiet);addEventList
 
 renderHub();musicOn();if(byId[location.hash.slice(1)])route();
 cloudInit();
+
+gonDom($('#stage'));
 
 </script>
 </body>
