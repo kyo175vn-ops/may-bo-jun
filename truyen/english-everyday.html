@@ -151,6 +151,9 @@ button{font-family:inherit}
 .nav{position:sticky;bottom:0;z-index:30;padding:14px 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(to top,var(--desk) 72%,transparent)}
 .top .home{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 .top .home:hover{filter:brightness(1.06)}
+.enw .wh,.album>p,.wbook>p{display:none}
+details.parent summary{font:800 16px/1.3 "Baloo 2",system-ui,sans-serif;cursor:pointer}
+details.parent[open] summary{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -633,6 +636,16 @@ const EN=[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg=(name,label)=>`<svg viewBox="0 0 800 500" role="img" aria-label="${esc(label)}">${SCENES[name]()}</svg>`;
 const bub=(b,k,i)=>`<div${i!=null?` data-k="b${i}_${k}" role="button" tabindex="0"`:''} class="b${b.tail?' '+b.tail:''}${b.shout?' shout':''}" style="left:${b.x}%;top:${b.y}%;max-width:${b.w}%">${esc(b.t)}</div>`;
+/* lean text: short story (src/lean/stories.json), short hints, one-line lesson */
+const LEAN_S=["Bơ muốn chơi bóng cùng bạn.","Bố gọi: \"Let's go!\"","May muốn hỏi chỗ bán sữa.","Đến giờ đi ngủ.","\"It's rainy!\"","Sinh nhật Nhi.","5 + 7 bằng mấy?","Nhi vẽ hoa hướng dương.","\"What time is it?\" \"It's seven o'clock.\"","Tí ngã, xoa đầu gối."];
+{const sents=s=>String(s).replace(/([.!?…])\s+/g,'$1\u0001').split('\u0001').map(x=>x.trim()).filter(Boolean);
+PAGES.forEach((p,i)=>{
+  if(LEAN_S[i])p.story=LEAN_S[i];
+  p.opts=p.opts.map((o,j)=>{const ss=sents(o[1]);let f=ss[0]||'';
+    if(j!==p.ok){f='';for(const x of ss){f=(f?f+' ':'')+x;if(f.length>=18)break}}
+    return [String(o[0]).replace(/([^.])\.$/,'$1'),f]});
+  if(Array.isArray(p.lesson)&&p.lesson.length){const L=p.lesson;p.lesson=[L[0],...L.slice(1).filter(x=>x.includes('='))].slice(0,3)}
+});}
 const WORDS=PAGES.map((p,i)=>(typeof EN!=='undefined'&&EN[i])||p.en||[]);
 const AUD={"b1_0":[0,4272],"b3_0":[4272,4992],"b4_0":[9264,4392],"b6_0":[13656,2712],"b8_0":[16368,5952],"e0":[22320,68472],"e1":[90792,69312],"e2":[160104,87912],"e3":[248016,70392],"e4":[318408,79392],"e5":[397800,68232],"e6":[466032,77712],"e7":[543744,73152],"e8":[616896,80832],"e9":[697728,75432],"w:bed":[773160,3072],"w:birthday":[776232,4032],"w:cake":[780264,3192],"w:candle":[783456,3792],"w:care":[787248,3312],"w:clock":[790560,3432],"w:excuse me":[793992,5112],"w:fall":[799104,3552],"w:flower":[802656,3912],"w:go":[806568,2952],"w:good night":[809520,4152],"w:great":[813672,3552],"w:know":[817224,3072],"w:let\u2019s":[820296,3552],"w:milk":[823848,3312],"w:ok":[827160,3672],"w:o\u2019clock":[830832,3912],"w:park":[834744,3312],"w:play":[838056,3432],"w:rainy":[841488,3432],"w:sleepy":[844920,4152],"w:sunny":[849072,3552],"w:sure":[852624,3552],"w:think":[856176,3072],"w:time":[859248,3432],"w:twelve":[862680,3912],"w:umbrella":[866592,4152],"w:well done":[870744,4272],"w:where":[875016,3072],"w:with":[878088,2832]};const PACK='audio/english-everyday.mp3';const PACKLEN=880920;
 const ENS=[{"t":"Can I play with you?","s":"Tí and Nhi are playing ball. Bơ wants to play too.","b":["I want to play too..."],"q":"What does Bơ ask?","o":["Give me the ball!","Can I play with you?","Goodbye!"]},{"t":"Let's go!","s":"The family is getting ready to go to the park. Dad calls, \"Let's go!\"","b":["Let's go!"],"q":"What does \"Let's go!\" mean?","o":["We are leaving now!","Stop!","Sit down!"]},{"t":"Excuse me","s":"At the supermarket, May wants to ask a store worker where the milk is. Mom is right next to her.","b":["How do I ask her?"],"q":"How can May start her question politely?","o":["Hey, you!","Give me milk!","Excuse me, where is the milk?"]},{"t":"Good night!","s":"It's bedtime. May says something to Mom before she goes to bed.","b":["Sleep tight!"],"q":"What does May say?","o":["Good morning, Mom!","Good night, Mom!","Let's go, Mom!"]},{"t":"It's rainy","s":"It starts to rain. Bơ points at the sky: \"It's rainy!\" May quickly opens her umbrella.","b":["It's rainy!"],"q":"What does \"It's rainy\" mean?","o":["Rain is falling.","The sun is shining.","Snow is falling."]},{"t":"Happy birthday!","s":"Today is Nhi's birthday. May goes to her party.","b":["Yay! Cake!"],"q":"What does May say to Nhi?","o":["Happy birthday, Nhi!","Good night, Nhi!","Sorry, Nhi!"]},{"t":"I don't know","s":"The teacher asks, \"What is five plus seven?\" Bơ can't work it out yet.","b":["Hmm..."],"q":"What is an honest thing for Bơ to say?","o":["Say any number.","Say nothing at all.","I don't know. Let me think."]},{"t":"Well done!","s":"Nhi draws a beautiful sunflower. May wants to say something nice to her.","b":["It's so pretty!"],"q":"What does May say to Nhi?","o":["I'm hungry!","Well done, Nhi!","Sit down, Nhi!"]},{"t":"What time is it?","s":"Bơ asks Dad, \"What time is it?\" Dad points at the clock: \"It's seven o'clock.\"","b":["What time is it?"],"q":"What does \"What time is it?\" ask about?","o":["The time on the clock.","The day of the week.","The weather."]},{"t":"Are you OK?","s":"Tí trips and falls. He sits down and rubs his knee. May runs over to him.","b":["Ouch..."],"q":"What does May ask her friend?","o":["Ha ha, Tí fell down!","Let's go!","Are you OK?"]}];
@@ -642,8 +655,7 @@ const wchip=(w,i)=>`<button class="w" type="button" data-en="${esc(w[0])}" data-
 const enw=i=>WORDS[i].length?`<div class="enw"><h4>🎁 Quà tiếng Anh: ${WORDS[i].length} từ mới</h4><div class="ws">${WORDS[i].map(w=>wchip(w,i)).join('')}</div><p class="wh">Chạm vào từ để nghe đọc tiếng Anh.</p></div>`:'';
 const N=PAGES.length;
 const cover=`<section class="pg" id="bia"><article class="sheet"><div class="body"><figure class="scene">${svg('cover','May, Bơ và Jun vẫy chào dưới cầu vồng, bên bóng thoại và cầu vồng')}</figure>
-<div class="intro"><p class="big">English 10: Everyday Talk</p><h3>Tập 47: Tiếng Anh cho bé</h3><p>${N} tình huống, ${N} câu hỏi. Con xem tranh, chọn cách làm đúng và sưu tầm thật nhiều ngôi sao nhé!</p>
-<ul class="cast"><li><b>May</b>, 7 tuổi: chị cả, hay suy nghĩ, thích tìm hiểu.</li><li><b>Bơ</b>, 6 tuổi: em trai hiếu động, tò mò mọi thứ.</li><li><b>Jun</b>, 2 tuổi: em gái út bé xíu, lúc nào cũng đòi theo anh chị.</li></ul>
+<div class="intro"><p class="big">English 10: Everyday Talk</p><h3>Tập 47: Tiếng Anh cho bé</h3>
 <button class="btn" type="button" data-go="1">Mở trang 1 ›</button></div></div></article></section>`;
 const pages=PAGES.map((p,i)=>`<section class="pg" id="trang-${i+1}" data-i="${i}"><article class="sheet"><header class="ph"><span class="no">${i+1}</span><h2>${esc(p.title)}</h2></header>
 <div class="body"><figure class="scene">${svg(p.scene,p.title)}${p.bubbles.map((b,k)=>bub(b,k,i)).join('')}</figure>
@@ -654,9 +666,9 @@ const NW=WORDS.reduce((a,w)=>a+w.length,0);
 const album=`<div class="album"><h3>📒 Album sticker <span class="cnt" id="albn">0/${N}</span></h3><p>Mỗi câu trả lời đúng mở một sticker. Chạm vào sticker để mở lại trang đó.</p><div class="stks">${PAGES.map((p,i)=>`<button class="stk" type="button" data-go="${i+1}" data-k="${i}" aria-label="Trang ${i+1}: ${esc(p.title)}"><span class="pic"><svg viewBox="0 0 800 500" aria-hidden="true">${SCENES[p.scene]()}</svg></span><span class="cap">${i+1}. ${esc(p.title)}</span></button>`).join('')}</div></div>`;
 const wbook=NW?`<div class="wbook"><h3>🔤 Sổ từ tiếng Anh <span class="cnt" id="wbn">0/${NW}</span></h3><p>Trả lời đúng mỗi trang để mở từ mới. Chạm vào từ đã mở để nghe đọc.</p><div class="ws">${WORDS.map((ws,i)=>ws.map(w=>wchip(w,i)).join('')).join('')}</div></div>`:'';
 const end=`<section class="pg" id="giay-khen"><article class="sheet"><div class="body"><figure class="scene">${svg('end','May, Bơ, Jun ăn mừng bên ngôi sao lớn')}</figure>
-<div class="intro"><p class="big">Giấy khen</p><h3 id="endline">Con đã sưu tầm được 0/${N} ngôi sao!</h3><p>Con đã học tiếng Anh trong ${N} tình huống. Bố mẹ rất tự hào về con!</p>
+<div class="intro"><p class="big">Giấy khen</p><h3 id="endline">Con đã sưu tầm được 0/${N} ngôi sao!</h3>
 <button class="btn" type="button" id="again">Đọc lại từ đầu</button>
-<div class="parent"><h3>Dành cho bố mẹ</h3><p>Chọn một "câu tiếng Anh của tuần" dán lên tủ lạnh, cả nhà cùng dùng trong ngày. Khen con mỗi lần con nói được.</p>${CREDIT}</div></div></div>${album}${wbook}</article></section>`;
+<details class="parent"><summary>Dành cho bố mẹ</summary><p>Chọn một "câu tiếng Anh của tuần" dán lên tủ lạnh, cả nhà cùng dùng trong ngày. Khen con mỗi lần con nói được.</p>${CREDIT}</details></div></div>${album}${wbook}</article></section>`;
 const book=document.getElementById('book');
 book.innerHTML=cover+pages+end;
 const all=[...book.children],TOTAL=all.length;
@@ -809,7 +821,7 @@ async function findBase(b){
   return Math.max(t,0);
 }
 function loadPack(){
-  if(!packP&&HAS_AUD)packP=fetch(PACK).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(async b=>{base=await findBase(b);pack=b}).catch(()=>{packP=null});
+  if(!packP&&HAS_AUD)packP=fetch(PACK+'?v='+PACKLEN).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(async b=>{base=await findBase(b);pack=b}).catch(()=>{packP=null});
   return packP;
 }
 if(HAS_AUD)loadPack();

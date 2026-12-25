@@ -151,6 +151,9 @@ button{font-family:inherit}
 .nav{position:sticky;bottom:0;z-index:30;padding:14px 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(to top,var(--desk) 72%,transparent)}
 .top .home{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 .top .home:hover{filter:brightness(1.06)}
+.enw .wh,.album>p,.wbook>p{display:none}
+details.parent summary{font:800 16px/1.3 "Baloo 2",system-ui,sans-serif;cursor:pointer}
+details.parent[open] summary{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -632,6 +635,16 @@ const EN=[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg=(name,label)=>`<svg viewBox="0 0 800 500" role="img" aria-label="${esc(label)}">${SCENES[name]()}</svg>`;
 const bub=(b,k,i)=>`<div${i!=null?` data-k="b${i}_${k}" role="button" tabindex="0"`:''} class="b${b.tail?' '+b.tail:''}${b.shout?' shout':''}" style="left:${b.x}%;top:${b.y}%;max-width:${b.w}%">${esc(b.t)}</div>`;
+/* lean text: short story (src/lean/stories.json), short hints, one-line lesson */
+const LEAN_S=["Jun có ba quả bóng bay.","Táo xanh, cam, nho tím.","Lợn hồng, gấu nâu, mèo đen.","Cầu vồng sau cơn mưa.","Mẹ hỏi: \"How many apples?\"","Cô viết số 6 đến 10.","Bố hỏi: \"How many fingers?\"","May pha đỏ với vàng.","Đèn chuyển sang xanh.","Số 11, 12 và 20."];
+{const sents=s=>String(s).replace(/([.!?…])\s+/g,'$1\u0001').split('\u0001').map(x=>x.trim()).filter(Boolean);
+PAGES.forEach((p,i)=>{
+  if(LEAN_S[i])p.story=LEAN_S[i];
+  p.opts=p.opts.map((o,j)=>{const ss=sents(o[1]);let f=ss[0]||'';
+    if(j!==p.ok){f='';for(const x of ss){f=(f?f+' ':'')+x;if(f.length>=18)break}}
+    return [String(o[0]).replace(/([^.])\.$/,'$1'),f]});
+  if(Array.isArray(p.lesson)&&p.lesson.length){const L=p.lesson;p.lesson=[L[0],...L.slice(1).filter(x=>x.includes('='))].slice(0,3)}
+});}
 const WORDS=PAGES.map((p,i)=>(typeof EN!=='undefined'&&EN[i])||p.en||[]);
 const AUD={"b0_0":[0,6192],"b2_0":[6192,3792],"b3_0":[9984,4512],"b4_0":[14496,6312],"b6_0":[20808,6552],"b7_0":[27360,3192],"b8_0":[30552,5232],"e0":[35784,85872],"e1":[121656,71592],"e2":[193248,70272],"e3":[263520,60072],"e4":[323592,68232],"e5":[391824,75672],"e6":[467496,78432],"e7":[545928,77472],"e8":[623400,75192],"e9":[698592,81072],"w:black":[779664,3312],"w:blue":[782976,2952],"w:brown":[785928,3432],"w:color":[789360,3312],"w:eight":[792672,3072],"w:eleven":[795744,3792],"w:fingers":[799536,4152],"w:go":[803688,2952],"w:green":[806640,3432],"w:hands":[810072,3792],"w:how many":[813864,4272],"w:make":[818136,3312],"w:mix":[821448,3432],"w:one":[824880,3312],"w:orange":[828192,3792],"w:pink":[831984,3192],"w:purple":[835176,3792],"w:rainbow":[838968,4032],"w:red":[843000,3312],"w:seven":[846312,3552],"w:six":[849864,3672],"w:stop":[853536,3672],"w:ten":[857208,3312],"w:three":[860520,3072],"w:twelve":[863592,3912],"w:twenty":[867504,3792],"w:two":[871296,3072],"w:wait":[874368,3432],"w:yellow":[877800,3432]};const PACK='audio/english-colours-numbers.mp3';const PACKLEN=881232;
 const ENS=[{"t":"Red, blue, yellow","s":"Jun gets three balloons. May teaches Jun the names of the colors in English.","b":["Red, blue, yellow!"],"q":"A tomato is this color, and so is a fire truck. Which color is it?","o":["Blue.","Yellow.","Red."]},{"t":"Green, orange, purple","s":"At the market, there are green apples, oranges, and a bunch of purple grapes.","b":["What color is it?"],"q":"What color are the grapes?","o":["Purple.","Green.","Orange."]},{"t":"Pink, brown, black","s":"On the farm, there is a pink pig, a brown bear, and a black cat.","b":["A ___ bear!"],"q":"Look at the bear. \"A ___ bear.\" Which word is missing?","o":["Pink.","Brown.","Black."]},{"t":"Rainbow","s":"After the rain, a rainbow appears in the sky.","b":["A rainbow!"],"q":"How many colors are in a rainbow?","o":["Three.","Five.","Seven."]},{"t":"How many apples?","s":"Mom puts some apples on the kitchen shelf and asks Bơ, \"How many apples?\"","b":["How many apples?"],"q":"What does Bơ say?","o":["Two.","Three.","Four."]},{"t":"Six to ten","s":"The teacher writes the numbers from six to ten on the board. She asks which number is \"eight\".","b":["Which one is eight?"],"q":"Which number is \"eight\"?","o":["Number six.","Number ten.","Number eight."]},{"t":"How many fingers?","s":"May and Bơ hold up their two hands. Dad asks, \"How many fingers?\"","b":["How many fingers?"],"q":"How many fingers are there on two hands?","o":["Ten fingers.","Five fingers.","Two fingers."]},{"t":"Red and yellow make...","s":"May mixes red paint with yellow paint. Bơ guesses the name of the new color in English.","b":["It's...?"],"q":"\"Red and yellow make ___.\" Which color is it?","o":["Green.","Orange.","Pink."]},{"t":"Red means stop","s":"Dad says, \"Red means stop. Green means go.\" The traffic light is turning green.","b":["Green means...?"],"q":"\"Green means ___.\" Which word is missing?","o":["Go.","Stop.","Jump."]},{"t":"Eleven, twelve, twenty","s":"The teacher writes eleven, twelve and twenty on the board. Bơ doesn't know how to say twenty yet.","b":["How do you say it?"],"q":"Which word is the number twenty?","o":["Twelve.","Twenty.","Two."]}];
@@ -641,8 +654,7 @@ const wchip=(w,i)=>`<button class="w" type="button" data-en="${esc(w[0])}" data-
 const enw=i=>WORDS[i].length?`<div class="enw"><h4>🎁 Quà tiếng Anh: ${WORDS[i].length} từ mới</h4><div class="ws">${WORDS[i].map(w=>wchip(w,i)).join('')}</div><p class="wh">Chạm vào từ để nghe đọc tiếng Anh.</p></div>`:'';
 const N=PAGES.length;
 const cover=`<section class="pg" id="bia"><article class="sheet"><div class="body"><figure class="scene">${svg('cover','May, Bơ và Jun vẫy chào dưới cầu vồng, bên bảng màu và con số')}</figure>
-<div class="intro"><p class="big">English 2: Colors & Numbers</p><h3>Tập 39: Tiếng Anh cho bé</h3><p>${N} tình huống, ${N} câu hỏi. Con xem tranh, chọn cách làm đúng và sưu tầm thật nhiều ngôi sao nhé!</p>
-<ul class="cast"><li><b>May</b>, 7 tuổi: chị cả, hay suy nghĩ, thích tìm hiểu.</li><li><b>Bơ</b>, 6 tuổi: em trai hiếu động, tò mò mọi thứ.</li><li><b>Jun</b>, 2 tuổi: em gái út bé xíu, lúc nào cũng đòi theo anh chị.</li></ul>
+<div class="intro"><p class="big">English 2: Colors & Numbers</p><h3>Tập 39: Tiếng Anh cho bé</h3>
 <button class="btn" type="button" data-go="1">Mở trang 1 ›</button></div></div></article></section>`;
 const pages=PAGES.map((p,i)=>`<section class="pg" id="trang-${i+1}" data-i="${i}"><article class="sheet"><header class="ph"><span class="no">${i+1}</span><h2>${esc(p.title)}</h2></header>
 <div class="body"><figure class="scene">${svg(p.scene,p.title)}${p.bubbles.map((b,k)=>bub(b,k,i)).join('')}</figure>
@@ -653,9 +665,9 @@ const NW=WORDS.reduce((a,w)=>a+w.length,0);
 const album=`<div class="album"><h3>📒 Album sticker <span class="cnt" id="albn">0/${N}</span></h3><p>Mỗi câu trả lời đúng mở một sticker. Chạm vào sticker để mở lại trang đó.</p><div class="stks">${PAGES.map((p,i)=>`<button class="stk" type="button" data-go="${i+1}" data-k="${i}" aria-label="Trang ${i+1}: ${esc(p.title)}"><span class="pic"><svg viewBox="0 0 800 500" aria-hidden="true">${SCENES[p.scene]()}</svg></span><span class="cap">${i+1}. ${esc(p.title)}</span></button>`).join('')}</div></div>`;
 const wbook=NW?`<div class="wbook"><h3>🔤 Sổ từ tiếng Anh <span class="cnt" id="wbn">0/${NW}</span></h3><p>Trả lời đúng mỗi trang để mở từ mới. Chạm vào từ đã mở để nghe đọc.</p><div class="ws">${WORDS.map((ws,i)=>ws.map(w=>wchip(w,i)).join('')).join('')}</div></div>`:'';
 const end=`<section class="pg" id="giay-khen"><article class="sheet"><div class="body"><figure class="scene">${svg('end','May, Bơ, Jun ăn mừng bên ngôi sao lớn')}</figure>
-<div class="intro"><p class="big">Giấy khen</p><h3 id="endline">Con đã sưu tầm được 0/${N} ngôi sao!</h3><p>Con đã học tiếng Anh trong ${N} tình huống. Bố mẹ rất tự hào về con!</p>
+<div class="intro"><p class="big">Giấy khen</p><h3 id="endline">Con đã sưu tầm được 0/${N} ngôi sao!</h3>
 <button class="btn" type="button" id="again">Đọc lại từ đầu</button>
-<div class="parent"><h3>Dành cho bố mẹ</h3><p>Chơi trò "I spy": bố mẹ nói "I spy something red", con tìm đồ vật màu đỏ trong nhà. Đếm đồ vật bằng tiếng Anh khi dọn đồ chơi.</p>${CREDIT}</div></div></div>${album}${wbook}</article></section>`;
+<details class="parent"><summary>Dành cho bố mẹ</summary><p>Chơi trò "I spy": bố mẹ nói "I spy something red", con tìm đồ vật màu đỏ trong nhà. Đếm đồ vật bằng tiếng Anh khi dọn đồ chơi.</p>${CREDIT}</details></div></div>${album}${wbook}</article></section>`;
 const book=document.getElementById('book');
 book.innerHTML=cover+pages+end;
 const all=[...book.children],TOTAL=all.length;
@@ -808,7 +820,7 @@ async function findBase(b){
   return Math.max(t,0);
 }
 function loadPack(){
-  if(!packP&&HAS_AUD)packP=fetch(PACK).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(async b=>{base=await findBase(b);pack=b}).catch(()=>{packP=null});
+  if(!packP&&HAS_AUD)packP=fetch(PACK+'?v='+PACKLEN).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(async b=>{base=await findBase(b);pack=b}).catch(()=>{packP=null});
   return packP;
 }
 if(HAS_AUD)loadPack();

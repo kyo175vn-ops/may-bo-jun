@@ -151,6 +151,9 @@ button{font-family:inherit}
 .nav{position:sticky;bottom:0;z-index:30;padding:14px 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(to top,var(--desk) 72%,transparent)}
 .top .home{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 .top .home:hover{filter:brightness(1.06)}
+.enw .wh,.album>p,.wbook>p{display:none}
+details.parent summary{font:800 16px/1.3 "Baloo 2",system-ui,sans-serif;cursor:pointer}
+details.parent[open] summary{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -633,6 +636,16 @@ const EN=[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg=(name,label)=>`<svg viewBox="0 0 800 500" role="img" aria-label="${esc(label)}">${SCENES[name]()}</svg>`;
 const bub=(b,k,i)=>`<div${i!=null?` data-k="b${i}_${k}" role="button" tabindex="0"`:''} class="b${b.tail?' '+b.tail:''}${b.shout?' shout':''}" style="left:${b.x}%;top:${b.y}%;max-width:${b.w}%">${esc(b.t)}</div>`;
+/* lean text: short story (src/lean/stories.json), short hints, one-line lesson */
+const LEAN_S=["Jun chỉ vào nải chuối.","\"Do you want some milk?\"","Cơm, cá và thịt gà.","Cà rốt, cà chua, bắp ngô.","\"Dad, I'm thirsty.\"","Bơ không thích hành tây.","Kem, bánh ngọt và kẹo.","Bơ vẫn còn đói.","Bố nấu mì thật ngon.","\"How much is it?\""];
+{const sents=s=>String(s).replace(/([.!?…])\s+/g,'$1\u0001').split('\u0001').map(x=>x.trim()).filter(Boolean);
+PAGES.forEach((p,i)=>{
+  if(LEAN_S[i])p.story=LEAN_S[i];
+  p.opts=p.opts.map((o,j)=>{const ss=sents(o[1]);let f=ss[0]||'';
+    if(j!==p.ok){f='';for(const x of ss){f=(f?f+' ':'')+x;if(f.length>=18)break}}
+    return [String(o[0]).replace(/([^.])\.$/,'$1'),f]});
+  if(Array.isArray(p.lesson)&&p.lesson.length){const L=p.lesson;p.lesson=[L[0],...L.slice(1).filter(x=>x.includes('='))].slice(0,3)}
+});}
 const WORDS=PAGES.map((p,i)=>(typeof EN!=='undefined'&&EN[i])||p.en||[]);
 const AUD={"b0_0":[0,3672],"b1_0":[3672,6792],"b3_0":[10464,4512],"b4_0":[14976,6552],"b6_0":[21528,4392],"b9_0":[25920,5712],"e0":[31632,74712],"e1":[106344,70032],"e2":[176376,65712],"e3":[242088,82032],"e4":[324120,76632],"e5":[400752,79152],"e6":[479904,74472],"e7":[554376,84912],"e8":[639288,77352],"e9":[716640,80472],"w:apple":[797112,3552],"w:banana":[800664,3672],"w:bread":[804336,3192],"w:buy":[807528,3192],"w:cake":[810720,3192],"w:candy":[813912,3552],"w:carrot":[817464,3432],"w:chicken":[820896,3792],"w:corn":[824688,3432],"w:delicious":[828120,4392],"w:don\u2019t like":[832512,3912],"w:egg":[836424,3072],"w:fish":[839496,3312],"w:how much":[842808,4392],"w:hungry":[847200,3912],"w:ice cream":[851112,4392],"w:juice":[855504,3672],"w:like":[859176,3192],"w:milk":[862368,3312],"w:more":[865680,3192],"w:noodles":[868872,4032],"w:onion":[872904,3432],"w:orange":[876336,3792],"w:please":[880128,3672],"w:rice":[883800,3672],"w:spoon":[887472,4032],"w:thirsty":[891504,4032],"w:tomato":[895536,4032],"w:watermelon":[899568,4872],"w:yummy":[904440,3432]};const PACK='audio/english-food.mp3';const PACKLEN=907872;
 const ENS=[{"t":"Apple, banana, orange","s":"At the market, Jun points at a bunch of yellow bananas.","b":["Banana!"],"q":"What is a \"banana\"?","o":["A round, red fruit.","A long, yellow fruit.","A round, orange fruit."]},{"t":"Breakfast","s":"For breakfast, there is bread, milk and eggs. Mom asks, \"Do you want some milk?\"","b":["Do you want some milk?"],"q":"What is \"milk\"?","o":["A white drink.","Bread.","Eggs."]},{"t":"Rice, fish, chicken","s":"For lunch, there is rice, fish and chicken. Bơ likes rice best.","b":["Yummy!"],"q":"What does Bơ like best?","o":["Fish.","Chicken.","Rice."]},{"t":"Vegetables","s":"Mom buys carrots, tomatoes and corn. Bơ picks up the orange one and asks what it is.","b":["What's this?"],"q":"What is a \"carrot\"?","o":["A round, red vegetable.","A long, orange vegetable.","Yellow corn."]},{"t":"I'm thirsty","s":"Bơ runs and plays in the hot sun. He says to Dad, \"Dad, I'm thirsty.\"","b":["Dad, I'm thirsty."],"q":"What does \"I'm thirsty\" mean?","o":["I want to eat.","I want to sleep.","I want a drink."]},{"t":"I don't like onions","s":"There are onions in Bơ's bowl. Bơ doesn't like onions.","b":["Oh, onions..."],"q":"What is a polite thing to say?","o":["I don't like onions, sorry.","I like onions!","Onions! Yuck! Take them away!"]},{"t":"Ice cream and cake","s":"At the shop, there is ice cream, cake and candy. Jun likes cold, sweet food.","b":["Ice cream!"],"q":"What is \"ice cream\"?","o":["Candy.","A cold, sweet dessert.","Cake."]},{"t":"More rice, please","s":"Bơ finishes his bowl of rice, but he is still hungry. He wants to ask Grandma for more.","b":["I'm still hungry!"],"q":"What does Bơ say?","o":["Rice! Rice!","Can I have more rice, please?","No rice, thank you."]},{"t":"It's delicious!","s":"Dad cooks a big bowl of noodles. May eats it and wants to say something nice to Dad.","b":["So good!"],"q":"What does May say?","o":["It's delicious! Thank you, Dad!","It's cold!","I'm hungry!"]},{"t":"How much is it?","s":"May wants to buy a watermelon. She asks the shop lady, \"How much is it?\"","b":["How much is it?"],"q":"What does \"How much is it?\" ask about?","o":["The name of the fruit.","If the fruit tastes good.","The price."]}];
@@ -642,8 +655,7 @@ const wchip=(w,i)=>`<button class="w" type="button" data-en="${esc(w[0])}" data-
 const enw=i=>WORDS[i].length?`<div class="enw"><h4>🎁 Quà tiếng Anh: ${WORDS[i].length} từ mới</h4><div class="ws">${WORDS[i].map(w=>wchip(w,i)).join('')}</div><p class="wh">Chạm vào từ để nghe đọc tiếng Anh.</p></div>`:'';
 const N=PAGES.length;
 const cover=`<section class="pg" id="bia"><article class="sheet"><div class="body"><figure class="scene">${svg('cover','May, Bơ và Jun vẫy chào dưới cầu vồng, bên quả táo và cốc sữa')}</figure>
-<div class="intro"><p class="big">English 5: Food & Drink</p><h3>Tập 42: Tiếng Anh cho bé</h3><p>${N} tình huống, ${N} câu hỏi. Con xem tranh, chọn cách làm đúng và sưu tầm thật nhiều ngôi sao nhé!</p>
-<ul class="cast"><li><b>May</b>, 7 tuổi: chị cả, hay suy nghĩ, thích tìm hiểu.</li><li><b>Bơ</b>, 6 tuổi: em trai hiếu động, tò mò mọi thứ.</li><li><b>Jun</b>, 2 tuổi: em gái út bé xíu, lúc nào cũng đòi theo anh chị.</li></ul>
+<div class="intro"><p class="big">English 5: Food & Drink</p><h3>Tập 42: Tiếng Anh cho bé</h3>
 <button class="btn" type="button" data-go="1">Mở trang 1 ›</button></div></div></article></section>`;
 const pages=PAGES.map((p,i)=>`<section class="pg" id="trang-${i+1}" data-i="${i}"><article class="sheet"><header class="ph"><span class="no">${i+1}</span><h2>${esc(p.title)}</h2></header>
 <div class="body"><figure class="scene">${svg(p.scene,p.title)}${p.bubbles.map((b,k)=>bub(b,k,i)).join('')}</figure>
@@ -654,9 +666,9 @@ const NW=WORDS.reduce((a,w)=>a+w.length,0);
 const album=`<div class="album"><h3>📒 Album sticker <span class="cnt" id="albn">0/${N}</span></h3><p>Mỗi câu trả lời đúng mở một sticker. Chạm vào sticker để mở lại trang đó.</p><div class="stks">${PAGES.map((p,i)=>`<button class="stk" type="button" data-go="${i+1}" data-k="${i}" aria-label="Trang ${i+1}: ${esc(p.title)}"><span class="pic"><svg viewBox="0 0 800 500" aria-hidden="true">${SCENES[p.scene]()}</svg></span><span class="cap">${i+1}. ${esc(p.title)}</span></button>`).join('')}</div></div>`;
 const wbook=NW?`<div class="wbook"><h3>🔤 Sổ từ tiếng Anh <span class="cnt" id="wbn">0/${NW}</span></h3><p>Trả lời đúng mỗi trang để mở từ mới. Chạm vào từ đã mở để nghe đọc.</p><div class="ws">${WORDS.map((ws,i)=>ws.map(w=>wchip(w,i)).join('')).join('')}</div></div>`:'';
 const end=`<section class="pg" id="giay-khen"><article class="sheet"><div class="body"><figure class="scene">${svg('end','May, Bơ, Jun ăn mừng bên ngôi sao lớn')}</figure>
-<div class="intro"><p class="big">Giấy khen</p><h3 id="endline">Con đã sưu tầm được 0/${N} ngôi sao!</h3><p>Con đã học tiếng Anh trong ${N} tình huống. Bố mẹ rất tự hào về con!</p>
+<div class="intro"><p class="big">Giấy khen</p><h3 id="endline">Con đã sưu tầm được 0/${N} ngôi sao!</h3>
 <button class="btn" type="button" id="again">Đọc lại từ đầu</button>
-<div class="parent"><h3>Dành cho bố mẹ</h3><p>Trong bữa ăn, hỏi con tên món ăn bằng tiếng Anh. Tập nói "Can I have more rice, please?" và "Thank you!"</p>${CREDIT}</div></div></div>${album}${wbook}</article></section>`;
+<details class="parent"><summary>Dành cho bố mẹ</summary><p>Trong bữa ăn, hỏi con tên món ăn bằng tiếng Anh. Tập nói "Can I have more rice, please?" và "Thank you!"</p>${CREDIT}</details></div></div>${album}${wbook}</article></section>`;
 const book=document.getElementById('book');
 book.innerHTML=cover+pages+end;
 const all=[...book.children],TOTAL=all.length;
@@ -809,7 +821,7 @@ async function findBase(b){
   return Math.max(t,0);
 }
 function loadPack(){
-  if(!packP&&HAS_AUD)packP=fetch(PACK).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(async b=>{base=await findBase(b);pack=b}).catch(()=>{packP=null});
+  if(!packP&&HAS_AUD)packP=fetch(PACK+'?v='+PACKLEN).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(async b=>{base=await findBase(b);pack=b}).catch(()=>{packP=null});
   return packP;
 }
 if(HAS_AUD)loadPack();

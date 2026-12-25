@@ -151,6 +151,9 @@ button{font-family:inherit}
 .nav{position:sticky;bottom:0;z-index:30;padding:14px 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(to top,var(--desk) 72%,transparent)}
 .top .home{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 .top .home:hover{filter:brightness(1.06)}
+.enw .wh,.album>p,.wbook>p{display:none}
+details.parent summary{font:800 16px/1.3 "Baloo 2",system-ui,sans-serif;cursor:pointer}
+details.parent[open] summary{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -632,6 +635,16 @@ const EN=[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg=(name,label)=>`<svg viewBox="0 0 800 500" role="img" aria-label="${esc(label)}">${SCENES[name]()}</svg>`;
 const bub=(b,k,i)=>`<div${i!=null?` data-k="b${i}_${k}" role="button" tabindex="0"`:''} class="b${b.tail?' '+b.tail:''}${b.shout?' shout':''}" style="left:${b.x}%;top:${b.y}%;max-width:${b.w}%">${esc(b.t)}</div>`;
+/* lean text: short story (src/lean/stories.json), short hints, one-line lesson */
+const LEAN_S=["May dạy Jun: \"This is Mother. This is Father.\"","\"Bơ is my brother. Jun is my sister.\"","\"Hello, Grandpa! Hello, Grandma!\"","May giới thiệu bố với Nhi.","Bedroom, kitchen, bathroom.","Mẹ nói: \"Time for bed!\"","\"The ball is ___ the table.\"","\"I can wash the dishes!\"","\"Bơ, open the window, please.\"","Cả nhà quây quần bên nhau."];
+{const sents=s=>String(s).replace(/([.!?…])\s+/g,'$1\u0001').split('\u0001').map(x=>x.trim()).filter(Boolean);
+PAGES.forEach((p,i)=>{
+  if(LEAN_S[i])p.story=LEAN_S[i];
+  p.opts=p.opts.map((o,j)=>{const ss=sents(o[1]);let f=ss[0]||'';
+    if(j!==p.ok){f='';for(const x of ss){f=(f?f+' ':'')+x;if(f.length>=18)break}}
+    return [String(o[0]).replace(/([^.])\.$/,'$1'),f]});
+  if(Array.isArray(p.lesson)&&p.lesson.length){const L=p.lesson;p.lesson=[L[0],...L.slice(1).filter(x=>x.includes('='))].slice(0,3)}
+});}
 const WORDS=PAGES.map((p,i)=>(typeof EN!=='undefined'&&EN[i])||p.en||[]);
 const AUD={"b0_0":[0,5472],"b1_0":[5472,6912],"b2_0":[12384,6072],"b5_0":[18456,5472],"b6_0":[23928,5592],"b7_0":[29520,7512],"b8_0":[37032,7632],"e0":[44664,72192],"e1":[116856,78432],"e2":[195288,84432],"e3":[279720,76152],"e4":[355872,84552],"e5":[440424,68712],"e6":[509136,73032],"e7":[582168,74352],"e8":[656520,80232],"e9":[736752,80472],"w:baby":[817224,3672],"w:bathroom":[820896,3912],"w:bed":[824808,3072],"w:bedroom":[827880,4032],"w:brother":[831912,3672],"w:chair":[835584,3312],"w:close":[838896,3672],"w:dad":[842568,3432],"w:dishes":[846000,3792],"w:family":[849792,3912],"w:father":[853704,3552],"w:grandma":[857256,4152],"w:grandpa":[861408,4272],"w:help":[865680,3312],"w:home":[868992,3432],"w:in":[872424,3072],"w:kitchen":[875496,3552],"w:love":[879048,3552],"w:mother":[882600,3432],"w:my":[886032,3192],"w:on":[889224,3072],"w:open":[892296,3432],"w:sister":[895728,4032],"w:table":[899760,3672],"w:this":[903432,3552],"w:together":[906984,3792],"w:under":[910776,3312],"w:wash":[914088,3552],"w:window":[917640,3792]};const PACK='audio/english-family-home.mp3';const PACKLEN=921432;
 const ENS=[{"t":"Mother and father","s":"Jun stands between Mom and Dad. May teaches Jun, \"This is Mother. This is Father.\"","b":["Mother! Father!"],"q":"Who is \"Mother\"?","o":["Mom.","Dad.","Grandma."]},{"t":"Brother and sister","s":"May says, \"Bơ is my brother. Jun is my sister.\"","b":["Jun is my sister!"],"q":"What is a \"sister\"?","o":["A boy in your family, like Bơ.","A girl in your family, like Jun.","A little baby."]},{"t":"Grandma and grandpa","s":"On the weekend, Grandma and Grandpa come to visit. May shouts, \"Hello, Grandpa! Hello, Grandma!\"","b":["Hello, Grandpa!"],"q":"Who is \"Grandpa\"?","o":["Mom's mom.","Dad's sister.","Mom's dad."]},{"t":"This is my dad","s":"Dad comes to pick May up. May wants to introduce Dad to her friend Nhi in English.","b":["Nhi!"],"q":"What does May say?","o":["This is my dad.","My name is Dad.","Goodbye, Dad."]},{"t":"Rooms in my house","s":"Looking at a picture of a house, May reads the names of the rooms: bedroom, kitchen, bathroom.","b":["Which room is the kitchen?"],"q":"What do we do in the kitchen?","o":["We sleep there.","We take a bath there.","We cook there."]},{"t":"Bed, table, chair","s":"In the evening, Jun is sleepy. Mom says, \"Time for bed!\"","b":["Time for bed!"],"q":"\"I sleep on the ___.\" Which word is missing?","o":["Bed.","Chair.","Table."]},{"t":"Where's the ball?","s":"Bơ is looking for his ball. May points: \"The ball is ___ the table.\"","b":["Where's my ball?"],"q":"The ball is below the table. Which word is missing?","o":["On.","Under.","In."]},{"t":"I can wash the dishes","s":"May helps Mom wash the dishes. May says, \"I can wash the dishes!\"","b":["I can wash the dishes!"],"q":"What does \"wash\" mean?","o":["Clean with water and soap.","Eat.","Break."]},{"t":"Open the window","s":"The room is a little hot. Dad says, \"Bơ, open the window, please.\"","b":["Open the window, please."],"q":"What does Dad want Bơ to do?","o":["Close the window.","Clean the window.","Open the window to let air in."]},{"t":"I love my family","s":"The whole family is together. May wants to tell them how much she loves them, in English.","b":["I love you all!"],"q":"What does May say?","o":["I love my family!","I like my food!","I am my family!"]}];
@@ -641,8 +654,7 @@ const wchip=(w,i)=>`<button class="w" type="button" data-en="${esc(w[0])}" data-
 const enw=i=>WORDS[i].length?`<div class="enw"><h4>🎁 Quà tiếng Anh: ${WORDS[i].length} từ mới</h4><div class="ws">${WORDS[i].map(w=>wchip(w,i)).join('')}</div><p class="wh">Chạm vào từ để nghe đọc tiếng Anh.</p></div>`:'';
 const N=PAGES.length;
 const cover=`<section class="pg" id="bia"><article class="sheet"><div class="body"><figure class="scene">${svg('cover','May, Bơ và Jun vẫy chào dưới cầu vồng, bên gia đình và ngôi nhà')}</figure>
-<div class="intro"><p class="big">English 4: Family & Home</p><h3>Tập 41: Tiếng Anh cho bé</h3><p>${N} tình huống, ${N} câu hỏi. Con xem tranh, chọn cách làm đúng và sưu tầm thật nhiều ngôi sao nhé!</p>
-<ul class="cast"><li><b>May</b>, 7 tuổi: chị cả, hay suy nghĩ, thích tìm hiểu.</li><li><b>Bơ</b>, 6 tuổi: em trai hiếu động, tò mò mọi thứ.</li><li><b>Jun</b>, 2 tuổi: em gái út bé xíu, lúc nào cũng đòi theo anh chị.</li></ul>
+<div class="intro"><p class="big">English 4: Family & Home</p><h3>Tập 41: Tiếng Anh cho bé</h3>
 <button class="btn" type="button" data-go="1">Mở trang 1 ›</button></div></div></article></section>`;
 const pages=PAGES.map((p,i)=>`<section class="pg" id="trang-${i+1}" data-i="${i}"><article class="sheet"><header class="ph"><span class="no">${i+1}</span><h2>${esc(p.title)}</h2></header>
 <div class="body"><figure class="scene">${svg(p.scene,p.title)}${p.bubbles.map((b,k)=>bub(b,k,i)).join('')}</figure>
@@ -653,9 +665,9 @@ const NW=WORDS.reduce((a,w)=>a+w.length,0);
 const album=`<div class="album"><h3>📒 Album sticker <span class="cnt" id="albn">0/${N}</span></h3><p>Mỗi câu trả lời đúng mở một sticker. Chạm vào sticker để mở lại trang đó.</p><div class="stks">${PAGES.map((p,i)=>`<button class="stk" type="button" data-go="${i+1}" data-k="${i}" aria-label="Trang ${i+1}: ${esc(p.title)}"><span class="pic"><svg viewBox="0 0 800 500" aria-hidden="true">${SCENES[p.scene]()}</svg></span><span class="cap">${i+1}. ${esc(p.title)}</span></button>`).join('')}</div></div>`;
 const wbook=NW?`<div class="wbook"><h3>🔤 Sổ từ tiếng Anh <span class="cnt" id="wbn">0/${NW}</span></h3><p>Trả lời đúng mỗi trang để mở từ mới. Chạm vào từ đã mở để nghe đọc.</p><div class="ws">${WORDS.map((ws,i)=>ws.map(w=>wchip(w,i)).join('')).join('')}</div></div>`:'';
 const end=`<section class="pg" id="giay-khen"><article class="sheet"><div class="body"><figure class="scene">${svg('end','May, Bơ, Jun ăn mừng bên ngôi sao lớn')}</figure>
-<div class="intro"><p class="big">Giấy khen</p><h3 id="endline">Con đã sưu tầm được 0/${N} ngôi sao!</h3><p>Con đã học tiếng Anh trong ${N} tình huống. Bố mẹ rất tự hào về con!</p>
+<div class="intro"><p class="big">Giấy khen</p><h3 id="endline">Con đã sưu tầm được 0/${N} ngôi sao!</h3>
 <button class="btn" type="button" id="again">Đọc lại từ đầu</button>
-<div class="parent"><h3>Dành cho bố mẹ</h3><p>Dán nhãn tiếng Anh lên đồ vật trong nhà (door, window, bed, table). Mỗi lần đi qua, cùng con đọc to.</p>${CREDIT}</div></div></div>${album}${wbook}</article></section>`;
+<details class="parent"><summary>Dành cho bố mẹ</summary><p>Dán nhãn tiếng Anh lên đồ vật trong nhà (door, window, bed, table). Mỗi lần đi qua, cùng con đọc to.</p>${CREDIT}</details></div></div>${album}${wbook}</article></section>`;
 const book=document.getElementById('book');
 book.innerHTML=cover+pages+end;
 const all=[...book.children],TOTAL=all.length;
@@ -808,7 +820,7 @@ async function findBase(b){
   return Math.max(t,0);
 }
 function loadPack(){
-  if(!packP&&HAS_AUD)packP=fetch(PACK).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(async b=>{base=await findBase(b);pack=b}).catch(()=>{packP=null});
+  if(!packP&&HAS_AUD)packP=fetch(PACK+'?v='+PACKLEN).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(async b=>{base=await findBase(b);pack=b}).catch(()=>{packP=null});
   return packP;
 }
 if(HAS_AUD)loadPack();
