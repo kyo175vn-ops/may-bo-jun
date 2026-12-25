@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tủ truyện May, Bơ &amp; Jun</title>
+<link rel="icon" href="../img/icon.png"><link rel="apple-touch-icon" href="../img/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:url" content="https://kyo175vn-ops.github.io/may-bo-jun/truyen/">
@@ -143,4 +144,15 @@ footer{padding:26px 0 40px;font-size:15px;opacity:.85}
 })();
 </script>
 <footer>Truyện, tranh và giọng đọc được làm với sự hỗ trợ của AI (Claude và giọng máy tạo).</footer>
-</main></body></html>
+</main><style>
+#mbj{position:fixed;z-index:15;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;padding:5px;background:#4a3542;border-radius:999px;box-shadow:0 4px 14px rgba(74,53,66,.35)}
+#mbj a{display:flex;align-items:center;gap:7px;min-height:48px;padding:0 20px;border-radius:999px;color:#fffaf2;text-decoration:none;white-space:nowrap;font:800 19px/1 "Baloo 2",system-ui,sans-serif}
+#mbj a[aria-current]{background:#ffd23f;color:#4a3542}
+#mbj a:focus-visible{outline:4px solid #7cc6ff;outline-offset:2px}
+body:has(#hub[hidden]) #mbj,body:has(#modal>*) #mbj{display:none}
+footer{padding-bottom:92px!important}
+.foot .btn{color:#4a3542}
+@media print{#mbj{display:none}}
+</style>
+<nav id="mbj" aria-label="Truyện và Game"><a href="../truyen/" aria-current="page">📖 Truyện</a><a href="../game/">🎮 Game</a></nav>
+</body></html>

@@ -1,5 +1,7 @@
 # May, Bơ & Jun
 
+Mở ở đây: https://kyo175vn-ops.github.io/may-bo-jun/
+
 - Truyện tranh kĩ năng sống: https://kyo175vn-ops.github.io/may-bo-jun/truyen/
 - Công viên trò chơi: https://kyo175vn-ops.github.io/may-bo-jun/game/
 
