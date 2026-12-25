@@ -41,4 +41,9 @@ ul{margin:0 0 14px;padding:0 0 0 20px}li{margin:5px 0}
 <li>Sao và sticker lưu trên máy của bé. Nên mở bằng cùng một trình duyệt.</li>
 <li>Mở từ Zalo hay Facebook mà bị lỗi thì chọn mở bằng Safari hoặc Chrome.</li>
 </ul></details>
-</main></body></html>
+</main><script>
+/* Tết Đinh Mùi: mùng 1 là 6/2/2027. Bật tới hết 20/2/2027 (rằm tháng Giêng) rồi tự tắt. Xem thử: ?tet=1 hoặc ?tet=0 */
+(function(){var h=Date.now()+252e5,n=Math.round((Date.UTC(2027,1,6)-Math.floor(h/864e5)*864e5)/864e5),q=/[?&]tet=([01])/.exec(location.search);
+if(q?q[1]==='0':(n>60||n<-14))return;window.TET_CON=n;window.TET_GOC='';var s=document.createElement('script');s.src='img/tet.js?v=b55c9124';document.body.appendChild(s)})();
+</script>
+</body></html>
