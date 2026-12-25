@@ -87,6 +87,23 @@ svg{display:block}
 .nghi-the span{font-size:96px;line-height:1.1}
 .nghi-the b{font:800 28px/1.2 var(--f);color:var(--ink)}
 
+/* ---------- áo Tết của sảnh ---------- */
+.hero.tet{background:#ffb08f}
+.hero.tet>.hz-c{position:absolute;z-index:-1;top:62px;width:clamp(120px,24vw,310px)}
+.hz-c.l{left:0}.hz-c.r{right:0;transform:scaleX(-1)}
+.hz-c svg{width:100%;height:auto;overflow:visible}
+.hero.tet h1{position:relative}
+.hz-ho{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.hz-ho i{position:absolute;top:-20px;width:13px;height:13px;background:var(--c);border:2px solid var(--ink);border-radius:80% 10% 80% 10%;animation:roi 9s linear infinite}
+@keyframes roi{to{transform:translate(60px,760px) rotate(540deg)}}
+.hz-b{display:flex;align-items:center;gap:0;border:0;background:none;padding:0;margin:14px 0 10px;color:#fff2b8}
+.hz-b>svg{width:clamp(96px,13vw,124px);height:auto;margin-right:-14px;position:relative;z-index:1}.hz-b>.emo{font-size:76px;line-height:1}
+.hz-b>span:not(.emo){display:grid;justify-items:center;gap:2px;background:#e5383b;border:4px solid var(--ink);outline:3px solid #ffd23f;outline-offset:-9px;border-radius:22px;padding:15px 22px 14px 26px;box-shadow:0 5px 0 var(--ink)}
+.hz-b b{font:800 clamp(20px,2.6vw,28px)/1.05 var(--f)}
+.hz-b em{font:800 clamp(18px,2vw,22px)/1.1 var(--f);color:#fff}
+@media(prefers-reduced-motion:reduce){.hz-ho{display:none}}
+@media(min-width:760px) and (max-height:760px){.hero.tet{padding-top:56px}.hero.tet .who button{width:128px}.hero.tet .who button[data-w=jun]{width:102px}.hero.tet h1{font-size:50px}.hz-b{margin:6px 0 4px}.hz-b>svg{width:92px}}
+
 /* ---------- khung chơi ---------- */
 #play{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:var(--bg,#cdefff)}
 .bar{flex:none;display:flex;align-items:center;gap:8px;padding:8px max(10px,env(safe-area-inset-left,0px)) 8px;z-index:6}
@@ -1594,6 +1611,38 @@ svg{display:block}
 .toa-can i{position:absolute;left:50%;top:22%;bottom:0;width:10px;margin-left:-5px;background:var(--ink);border-radius:5px}
 .toa-can i:after{content:"";position:absolute;left:50%;bottom:0;width:90px;height:16px;margin-left:-45px;border-radius:10px;background:#ffb020;border:4px solid var(--ink)}
 @media(max-height:600px){.toa-nh{gap:5px}.toa-in{font-size:26px}.toa-bu b{font-size:15px;padding:3px 7px}.toa-lo{gap:7px}.toa-lo .tile{min-height:50px;font-size:25px}.toa-th{gap:7px;font-size:28px}.toa-th div{padding:8px 14px}.toa-bq em{font-size:22px}.toa-bq i{height:24px}.toa-bq .h2 i{width:22px;height:22px}.toa-p .tile{min-height:48px;font-size:26px}.toa-n .tile{min-height:56px}.toa-c{font-size:34px;padding-bottom:8px}.toa-g .tile{min-height:62px}.btn.toa-pm{min-height:62px}}
+.te-dan{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:min(100%,640px)}
+.te-loi{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:7px 13px;min-height:46px;font:800 18px/1.15 var(--f)}
+.te-loi.sai{background:#ffd9d9;border-color:#d9304f}
+.te-dia{display:grid;grid-template-columns:repeat(var(--n),minmax(0,92px));gap:8px;justify-content:center;background:#e8b77f;border:5px solid var(--ink);border-radius:20px 20px 60px 60px;padding:14px 26px 20px;width:min(100%,620px)}
+.te-o{aspect-ratio:1;border:4px dashed var(--ink);border-radius:20px;background:#fff6e2;display:grid;place-items:center;padding:0}
+.te-o .emo{font-size:clamp(34px,9.5vw,58px);line-height:1}
+.te-qua{flex:none;display:grid;grid-template-columns:repeat(var(--n),minmax(0,96px));gap:9px;justify-content:center;width:100%}
+.te-qua .tile{min-height:68px;padding:2px}.te-qua .emo{font-size:clamp(34px,9vw,50px);line-height:1}
+.te-tien{display:flex;gap:16px;justify-content:center}
+.te-tien div{display:grid;justify-items:center;background:#fff;border:4px solid var(--ink);border-radius:24px;padding:8px 20px 10px;min-width:112px;font:800 34px/1 var(--f)}
+.te-tien .emo{font-size:clamp(40px,8vh,64px);line-height:1.15}.te-tien small{font-size:16px}
+.te-ng{flex:1;min-height:0;display:grid;place-items:center;width:100%}.te-ng svg{height:100%;max-height:260px;max-width:100%}
+.te-cau{display:flex;flex-wrap:wrap;gap:6px 9px;justify-content:center;align-content:center;min-height:120px;width:min(100%,560px);background:#e5383b;border:5px solid #ffd23f;border-radius:24px;padding:16px;font:800 clamp(24px,6.4vw,34px)/1.15 var(--f);color:#fff2b8}
+.te-cay{flex:1;min-height:0;display:grid;place-items:center;width:100%}.te-cay svg{height:100%;max-height:290px}
+.te-can{background:#fff;border:3px solid var(--ink);border-radius:99px;padding:6px 16px;font:800 20px/1.2 var(--f)}
+.te-lich{flex:none;display:grid;grid-template-columns:repeat(7,1fr);gap:5px;width:min(100%,520px);background:#fff;border:4px solid var(--ink);border-top:16px solid #e5383b;border-radius:18px;padding:8px}
+.te-lich button{position:relative;border:2.5px solid #e6d3c4;border-radius:12px;background:#fffaf2;min-height:clamp(44px,6.6vh,54px);padding:0;font:800 20px/1 var(--f)}
+.te-lich button:disabled{opacity:.35}.te-lich .tet:disabled{opacity:1;background:#ffd23f;border-color:var(--ink)}
+.te-lich .tet b{display:block;font-size:20px}.te-lich .tet small{font-size:15px}
+.te-lich .nang{background:#ffe98a;border-color:var(--ink);font-size:26px}.te-lich .di{background:#c1f3dd;border-color:#5fd3b0}
+.te-hang{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:clamp(38px,9vw,58px);min-height:70px;line-height:1.1}
+.te-v .tile{justify-content:flex-start;text-align:left}.te-v .tile .emo{font-size:32px}
+.te-to{font-size:clamp(90px,20vh,170px);line-height:1}
+.te-vong{position:relative;width:min(100%,62vh,560px);aspect-ratio:1;border-radius:50%;background:#fff6dc;border:5px solid var(--ink)}
+.te-vong button{position:absolute;translate:-50% -50%;width:17%;aspect-ratio:1;min-width:52px;border:3px solid var(--ink);border-radius:50%;background:#fff;padding:0;display:grid;place-items:center}
+.te-vong .emo{font-size:clamp(28px,7vw,46px);line-height:1}
+.te-vong .nay{background:var(--sun);box-shadow:0 0 0 5px #ffb020}.te-vong .dung{background:#9ff0c9}
+.te-vong i{position:absolute;right:-6px;top:-8px;min-width:26px;height:26px;border-radius:13px;background:#2f7de1;color:#fff;font:800 16px/26px var(--f);text-align:center}
+.te-vong .g{position:absolute;inset:32%;display:grid;place-content:center;text-align:center;background:#e5383b;color:#fff2b8;border:4px solid #ffd23f;border-radius:50%;font:800 clamp(30px,8vw,54px)/1 var(--f)}.te-vong .g small{font-size:18px}
+.te-lx{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:min(100%,620px)}
+.te-lx button{border:0;background:none;padding:4px;height:clamp(130px,27vh,230px);display:grid;place-items:center}.te-lx svg{height:100%;max-height:220px;max-width:100%}.te-lx .emo{font-size:clamp(72px,20vw,120px);line-height:1}
+@media(max-height:600px){.te-dan{gap:5px}.te-loi{min-height:44px;padding:4px 10px;font-size:16px}.te-dia{padding:8px 20px 12px;grid-template-columns:repeat(var(--n),minmax(0,64px))}.te-o .emo{font-size:36px}.te-qua .tile{min-height:54px}.te-lich button{min-height:44px}.te-tien .emo{font-size:30px}.te-tien div{font-size:24px;padding:4px 14px}}
 
 </style>
 </head>
@@ -2036,6 +2085,37 @@ Art.bear=(m=0)=>E(0,14,92,12,'#4a3542',0,'opacity=".14"')
  +E(0,-88,68,64,'#7cc6ff',5)+E(0,-82,42,40,'#fff3d8',3)+G(0,-116,1,P('M0 0 L-24 -12 V12 Z M0 0 L24 -12 V12 Z','#ff6b8a',3.5)+dot(0,0,5,'#ffd23f'))
  +E(-72,-262,30,30,'#c98b5f',5)+E(72,-262,30,30,'#c98b5f',5)+E(-72,-262,16,16,'#ffc4d2',0)+E(72,-262,16,16,'#ffc4d2',0)
  +E(0,-200,92,80,'#c98b5f',5)+E(0,-168,42,32,'#ffe9cf',0)+(m===1?C('M-44 -204 Q-32 -218 -20 -204 M20 -204 Q32 -218 44 -204',6):E(-32,-204,11,14,INK,0)+E(32,-204,11,14,INK,0)+dot(-28,-209,4,'#fff')+dot(36,-209,4,'#fff'))+E(0,-184,14,10,INK,0)+(m===2?C('M-14 -150 Q0 -164 14 -150',5):P('M-17 -162 Q0 -134 17 -162 Z','#ff6b8a',4))+E(-60,-176,14,8,'#ff9fb6',0,'opacity=".8"')+E(60,-176,14,8,'#ff9fb6',0,'opacity=".8"');}
+/* Tranh Tết dùng chung cho trang công khai và video. Nhận SVG nhân vật có sẵn (thư viện truyện) rồi thay áo dài. */
+(function(G){
+const I='#4a3542';
+const mai=(x,y,s=1,c='#ffd23f',g='#ff9a3c',r=0)=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(${r})">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-10.5" rx="8.6" ry="10" transform="rotate(${a})" fill="${c}" stroke="${I}" stroke-width="2.4"/>`).join('')}<circle r="5" fill="${g}" stroke="${I}" stroke-width="1.8"/></g>`;
+const dao=(x,y,s=1,r=0)=>mai(x,y,s,'#ff9cc0','#ffe14d',r);
+/* cành cây: mọc từ góc trên trái; lật bằng scale(-1,1) */
+const canh=(kind)=>{const w='M-20 30 C60 34 120 60 190 118 M70 44 C110 20 150 16 196 24 M120 72 C130 110 126 140 112 172 M150 90 C190 84 222 92 250 110',f=kind==='mai'?(x,y,s,r)=>mai(x,y,s,'#ffd23f','#ff9a3c',r):dao;
+ return `<path d="${w}" fill="none" stroke="${I}" stroke-width="15" stroke-linecap="round"/><path d="${w}" fill="none" stroke="#a9745a" stroke-width="8.5" stroke-linecap="round"/>`+[[30,28,1.1],[74,40,1.3],[112,20,1.05],[152,14,1.25],[198,24,1.35],[118,74,1.35],[128,122,1.05],[112,174,1.35],[160,92,1.2],[198,122,1.4],[214,86,1.05],[252,110,1.3],[90,86,.9]].map(([x,y,s],i)=>f(x,y,s,i*31)).join('')+[[176,20],[140,140],[232,96],[56,56]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="${kind==='mai'?'#a6d96a':'#ff7fae'}" stroke="${I}" stroke-width="2"/>`).join('')};
+const lixi=(x,y,s=1,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><rect x="-27" y="-38" width="54" height="76" rx="7" fill="#ff4d4d" stroke="${I}" stroke-width="3"/><path d="M-26 -30 Q0 6 26 -30" fill="#e83a3a" stroke="${I}" stroke-width="2.6"/>${mai(0,14,.95)}</g>`;
+const chung=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-44" y="-44" width="88" height="88" rx="10" fill="#6fb85c" stroke="${I}" stroke-width="3.4"/><rect x="-35" y="-35" width="70" height="70" rx="6" fill="#8fd07c"/><path d="M-15 -43 V43 M15 -43 V43 M-43 -15 H43 M-43 15 H43" stroke="${I}" stroke-width="8"/><path d="M-15 -43 V43 M15 -43 V43 M-43 -15 H43 M-43 15 H43" stroke="#ffe9b0" stroke-width="4.4"/></g>`;
+const longden=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -90 V-44" stroke="${I}" stroke-width="4"/><ellipse rx="42" ry="40" fill="#ff5a4d" stroke="${I}" stroke-width="3.4"/><path d="M-20 -35 Q-34 0 -20 35 M20 -35 Q34 0 20 35 M0 -40 V40" fill="none" stroke="#c93434" stroke-width="3"/><rect x="-18" y="-46" width="36" height="11" rx="4" fill="#ffd23f" stroke="${I}" stroke-width="2.6"/><rect x="-18" y="35" width="36" height="11" rx="4" fill="#ffd23f" stroke="${I}" stroke-width="2.6"/><path d="M-8 47 V74 M0 47 V80 M8 47 V74" stroke="#ffb020" stroke-width="4" stroke-linecap="round"/></g>`;
+/* dê con: năm Đinh Mùi 2027 */
+const de=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="${I}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="-2" rx="46" ry="8" fill="rgba(74,53,66,.16)" stroke="none"/><path d="M-22 -34 V-5 M22 -34 V-5" stroke-width="19"/><path d="M-22 -34 V-8 M22 -34 V-8" stroke="#fff" stroke-width="13"/><path d="M-22 -7 V-5 M22 -7 V-5" stroke="#8a6a5a" stroke-width="13"/><ellipse cx="0" cy="-54" rx="42" ry="33" fill="#fff"/><path d="M-34 -84 L34 -84 L26 -66 Q0 -54 -26 -66 Z" fill="#ff4d4d"/><circle cx="0" cy="-60" r="9" fill="#ffd23f"/><path d="M-22 -150 C-34 -184 -62 -178 -58 -156 C-50 -164 -42 -156 -36 -138 Z M22 -150 C34 -184 62 -178 58 -156 C50 -164 42 -156 36 -138 Z" fill="#d9a066"/><path d="M-46 -124 C-84 -138 -92 -112 -74 -102 C-62 -96 -50 -102 -44 -110 Z M46 -124 C84 -138 92 -112 74 -102 C62 -96 50 -102 44 -110 Z" fill="#ffe2d6"/><ellipse cx="0" cy="-112" rx="50" ry="44" fill="#fff"/><path d="M-20 -152 Q-10 -172 0 -154 Q10 -172 20 -152 Q10 -138 0 -146 Q-10 -138 -20 -152 Z" fill="#fff6e6"/><circle cx="-20" cy="-114" r="6.5" fill="${I}" stroke="none"/><circle cx="20" cy="-114" r="6.5" fill="${I}" stroke="none"/><circle cx="-18" cy="-117" r="2.4" fill="#fff" stroke="none"/><circle cx="22" cy="-117" r="2.4" fill="#fff" stroke="none"/><ellipse cx="-32" cy="-100" rx="8" ry="5" fill="#ff9fb6" stroke="none"/><ellipse cx="32" cy="-100" rx="8" ry="5" fill="#ff9fb6" stroke="none"/><path d="M-5 -104 L5 -104 L0 -99 Z" fill="#ff8fa6" stroke-width="2"/><path d="M-9 -96 Q0 -86 9 -96" fill="none"/><path d="M-6 -70 Q0 -56 6 -70" fill="#fff" stroke-width="2.4"/></g>`;
+/* thay áo dài, đội khăn đóng */
+const AO={na:['#ff4d4d','#ffe14d','#e02f3f'],bin:['#2f8fe0','#ffe14d','#1f62b0'],jun:['#ff8fb1','#fff3a8','#ff5f8a']};
+const aodai=(h,k)=>{const [c,v,d]=AO[k],S=`stroke="${I}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+ const than=`<path d="M-31 -111 Q0 -118 31 -111 L36 -62 L49 -23 Q0 -11 -49 -23 L-36 -62 Z" fill="${c}" ${S}/><path d="M-34 -62 L-42 -20 M34 -62 L42 -20" fill="none" stroke="${d}" stroke-width="3"/><path d="M0 -114 Q8 -100 29 -97" fill="none" stroke="${v}" stroke-width="3.6" stroke-linecap="round"/>${mai(-12,-78,.62,v,'#ff9a3c')}${mai(14,-52,.8,v,'#ff9a3c',20)}${mai(-16,-38,.66,v,'#ff9a3c',40)}`;
+ h=h.replace(/<path d="M-3[34] -6[04] L3[34] -6[04][^>]*\/>/,'')                                        // váy, quần đùi
+  .replace(/<path d="M0\.0 -94\.0[^>]*\/>/,'').replace(/<path d="M5 -101 L-9 -81[^>]*\/>/,'')            // hình trên áo
+  .replace(/(?:<circle cx="[^"]*" cy="-(?:9|8|7)\d?(?:\.\d)?" r="(?:5\.5|4\.5)"[^>]*\/>)+/,'')
+  .replace(/<path d="M-31 -111 Q0 -118 31 -111 L36 -56[^>]*\/>/,than)
+  .replace(/(<rect x="(?:-19|6)" y="-38"[^>]*?fill=")#ffe2cf/g,'$1#fffaf2')
+  .replace(/(<ellipse cx="-?13" cy="-6"[^>]*?fill=")[^"]*/g,'$1#ffd23f')
+  .replace(/stroke="#ffe2cf" stroke-width="9.5"/g,`stroke="${c}" stroke-width="14.5"`).replace(/(<path d="[^"]*" stroke="#4a3542" stroke-width=")15"/g,'$120"')
+  .replace(/stroke="#(?:ffa6c6|7cc6ff|fff09a)" stroke-width="14.5"/g,`stroke="${c}" stroke-width="14.5"`);
+  h=h.replace(/<path d="M-?30 -104 L-?3\d\.\d+ [^>]*\/>/g,'');
+ if(k!=='jun'){const kh=`<path d="M-67 -16 C-84 -78 -46 -108 0 -108 C46 -108 84 -78 67 -16 C62 -52 40 -70 0 -70 C-40 -70 -62 -52 -67 -16 Z" fill="${c}" ${S}/><path d="M-71 -36 C-68 -76 -38 -90 0 -90 C38 -90 68 -76 71 -36" fill="none" stroke="${v}" stroke-width="5"/><path d="M-73 -54 C-62 -90 -34 -99 0 -99 C34 -99 62 -90 73 -54" fill="none" stroke="${d}" stroke-width="3"/>${k==='na'?mai(-44,-66,1.05):''}`;
+  const i=h.lastIndexOf('</g><path d="M-30 -104');const j=i<0?h.search(/<\/g><path d="M-?30 -104/):i;if(j>0)h=h.slice(0,j)+kh+h.slice(j)}
+ return h};
+G.TET={mai,dao,canh,lixi,chung,longden,de,aodai};if(typeof module!=='undefined')module.exports=G.TET;
+})(typeof window!=='undefined'?window:globalThis);
 /* ---------- chữ gọn ----------
    Màn hình chỉ hiện bản ngắn, giọng đọc vẫn đọc câu đầy đủ. Mỗi dòng: câu đầy đủ|bản ngắn (bỏ trống là không hiện).
    Tra cả câu trước, rồi tra từng câu nhỏ. Bấm vào khung câu hỏi thì thấy lại câu đầy đủ. */
@@ -3184,6 +3264,9 @@ function gallery(c){const l=pics(),o=c.add('phong',`<button class="ib x" type="b
 
 /* ---------- khung một ván chơi ---------- */
 const GAME=g=>{GAMES.push(g);byId[g.id]=g};
+/* Mùng 1 Tết theo lịch Việt Nam. Sảnh tự đổi áo Tết trước 45 ngày và tự về như cũ sau rằm tháng Giêng */
+const TETS=[['2027-02-06','🐐','Đinh Mùi','dê'],['2028-01-26','🐵','Mậu Thân','khỉ'],['2029-02-13','🐔','Kỷ Dậu','gà'],['2030-02-02','🐶','Canh Tuất','chó'],['2031-01-23','🐷','Tân Hợi','lợn'],['2032-02-11','🐭','Nhâm Tý','chuột']];
+const TET_GAN=(day=today())=>{const n=x=>Math.round((Date.parse(x+'T12:00Z')-Date.parse(day+'T12:00Z'))/864e5),t=TETS.find(x=>n(x[0])>-15)||TETS[TETS.length-1],con=n(t[0]);return{d:t[0],e:t[1],n:t[2],k:t[3],con,on:con<=45&&con>-15}};
 const YAY=['Giỏi quá!','Chính xác!','Tuyệt vời!','Đúng rồi!','Siêu quá!','Hay lắm!'],OOPS=['Thử lại nhé!','Suýt đúng rồi!','Không sao, thử cách khác nào!'];
 let cur=null;
 /* Ngón tay bé hay trượt nhẹ khi bấm, hoặc tì thêm ngón khác: trình duyệt sẽ bỏ qua cú bấm đó.
@@ -6612,6 +6695,7 @@ const nhap=(c,p,q,o={})=>{const g=c.add('toa-nh','','','div',p.w),bu=c.add('toa-
   const key=k=>{if(lock||done||!g.isConnected||c.over)return;if(k==='x')v=v.slice(0,-1);else if(k==='ok'){if(v)send();return}else{if(v==='0')v='';if(v.length>=3)return;v+=k}sfx.tap();mark()};
   const bs=[1,2,3,4,5,'x',6,7,8,9,0,'ok'].map(k=>{const b=h('button','tile'+(k==='ok'?' toa-ok1':k==='x'?' toa-x':''),k==='ok'?'✓':k==='x'?'⌫':String(k));b.v=k;b.ariaLabel=k==='ok'?'Xong':k==='x'?'Xóa':String(k);pad.append(b);c.tap(b,()=>key(k));return b});
   c.on(window,'keydown',e=>{if(!g.isConnected||e.metaKey||e.ctrlKey)return;const k=/^\d$/.test(e.key)?+e.key:e.key==='Backspace'?'x':e.key==='Enter'?'ok':null;if(k!==null){e.preventDefault();if(!e.repeat)key(k)}});mark();return{g,u}};
+Kit.nhap=nhap;
 /* phải xem lời giải thì làm thêm một câu cùng kiểu rồi mới qua lượt */
 const xong=(c,K,bad,ms)=>{if(bad>2&&K.re!==K.i){K.re=K.i;c.after(ms,()=>{c.say('Thử một câu giống vậy nhé!',{r:1});K.next()})}else K.ok(ms)};
 const het=c=>()=>({text:`Con đúng ngay lần đầu ${c.t1||0} trên ${c.tn||0} câu!`});
@@ -6805,6 +6889,115 @@ start(c){const lv=c.lv,[u,st,M]=[[5,10,20],[10,30,100],[100,300,1000]][lv-1],ro=
   },het(c));K.next()}});
 })();
 
+/* Khu Tết: mâm quả, tiền lì xì, lời chúc, canh hoa nở, việc ngày Tết, 12 con giáp, và lì xì cho Jun */
+(()=>{
+const {INK,P,E,R,L,T,C,G,dot,smile,star,kid,adult}=Art;
+const em=(e,x,y,z)=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="middle">${e}</text>`;
+const bao=(x,y,s=1,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${R(-30,-42,60,84,8,'#e5383b',4)+P('M-30 -34 Q0 2 30 -34 V-38 Q30 -42 22 -42 H-22 Q-30 -42 -30 -38 Z','#ff6b5e',3.5)+E(0,-6,12,12,'#ffd23f',3.5)+star(0,-6,7,'#fff6c9',0)}</g>`;
+const hoa=(x,y,r,c='#ff9fc0')=>[0,72,144,216,288].map(a=>E(x+r*Math.sin(a/57.3),y-r*Math.cos(a/57.3),r*.72,r*.72,c,1.8)).join('')+E(x,y,r*.5,r*.5,'#ffd23f',1.5);
+const long=(x,y,s)=>G(x,y,s,C('M0 -60 V-34',4,INK)+R(-14,-38,28,9,3,'#ffd23f',3)+E(0,0,38,32,'#ff5d5d',4)+C('M-14 -28 Q-24 0 -14 28 M14 -28 Q24 0 14 28',3,'#c9252d')+R(-14,29,28,9,3,'#ffd23f',3)+C('M0 38 V58',5,'#ffd23f'));
+const nen=c=>`<rect width="320" height="200" fill="${c}"/>`;
+const xauLuot=K=>()=>K.miss++;
+
+/* 1. Mâm quả: đọc lời dặn rồi suy ra chỗ của từng quả */
+const QU=[['🍌','chuối'],['🥭','xoài'],['🥥','dừa'],['🍊','quýt'],['🍎','táo'],['🍇','nho'],['🍍','dứa']];
+const hoanvi=l=>l.length<2?[l]:l.flatMap((x,i)=>hoanvi([...l.slice(0,i),...l.slice(i+1)]).map(p=>[x,...p]));
+const deMam=(q,lv)=>{const n=q.length,ps=hoanvi(range(n)),dg=ps[ri(0,ps.length-1)],at=p=>range(n).map(i=>p.indexOf(i)),V=at(dg),t=i=>q[i],l=[];
+  const add=(h,s,f)=>{if(f(V))l.push({h,s,f})};
+  range(n).forEach(i=>{const [e,w]=t(i);add(`${e} ở đầu bên trái`,`${w} ở đầu bên trái`,v=>v[i]===0);add(`${e} ở đầu bên phải`,`${w} ở đầu bên phải`,v=>v[i]===n-1);if(n%2)add(`${e} ở chính giữa`,`${w} ở chính giữa`,v=>v[i]===(n-1)/2);add(`${e} không ở hai đầu`,`${w} không ở hai đầu`,v=>v[i]>0&&v[i]<n-1);
+    range(n).forEach(j=>{if(i===j)return;const [e2,w2]=t(j);add(`${e} ngay bên trái ${e2}`,`${w} ngay bên trái ${w2}`,v=>v[j]-v[i]===1);if(lv>1){if(i<j)add(`${e} không cạnh ${e2}`,`${w} không cạnh ${w2}`,v=>Math.abs(v[i]-v[j])>1);if(i<j)add(`${e} cạnh ${e2}`,`${w} cạnh ${w2}`,v=>Math.abs(v[i]-v[j])===1)}})});
+  let s=[];const con=k=>ps.filter(p=>{const v=at(p);return k.every(c=>c.f(v))}).length;for(const c of shuffle(l)){if(con([...s,c])<con(s)||!s.length)s.push(c);if(con(s)===1)break}
+  for(const c of [...s]){const k=s.filter(x=>x!==c);if(k.length&&con(k)===1)s=k}return{dg,s}};
+GAME({id:'tet-mam',zone:'tet',title:'Mâm quả ngày Tết',skill:'Đọc lời dặn, suy luận',bg:'#ffe3c2',
+how:['Đọc lời bà dặn rồi nghĩ xem mỗi quả nằm ở đâu.','Bấm vào quả để đặt lên đĩa. Bấm quả trên đĩa để lấy xuống.','Đúng hết lời dặn rồi mới bấm Xong.'],
+lesson:'Đọc hết các lời dặn rồi mới đặt. Lời dặn chắc chắn nhất thì làm trước.',ask:'Mâm quả nhà mình năm nay nên có quả gì hả con?',
+art:()=>nen('#ff9d7a')+long(38,58,.7)+long(282,58,.7)+P('M50 140 H270 Q250 182 200 184 H120 Q70 182 50 140 Z','#e8b77f',5)+em('🍌',92,142,58)+em('🍍',160,122,72)+em('🥭',226,142,56)+em('🍊',128,150,44)+em('🍎',192,150,44),
+start(c){const lv=c.lv,n=[3,4,5][lv-1],K=Kit.run(c,[4,4,4][lv-1],()=>{
+  const q=take(QU,n),{dg,s}=deMam(q,lv),p=Kit.page(c,{bg:'linear-gradient(#ffe3c2,#ffc9a3)',ask:'Bà dặn xếp quả thế nào?',say:'Bà dặn. '+s.map(x=>x.s).join('. ')+'.'}),g=c.add('te-dan','','','div',p.area);
+  const cl=s.map(x=>{const e=h('button','te-loi',x.h);g.append(e);c.tap(e,()=>c.say(x.s,{force:true}));return e});
+  const dia=c.add('te-dia','',`--n:${n}`,'div',p.area),kh=c.add('te-qua','',`--n:${n}`,'div',p.w);p.w.insertBefore(kh,p.bar);const o=Array(n).fill(null);let fin=false;
+  const sl=range(n).map(i=>{const e=h('button','te-o','');dia.append(e);c.tap(e,()=>{if(fin||o[i]===null)return;o[i]=null;sfx.pick();ve()});return e});
+  const bs=q.map((x,i)=>{const b=h('button','tile',Kit.emo(x[0]));b.ariaLabel=x[1];kh.append(b);c.tap(b,()=>{if(fin||o.includes(i))return;const k=o.indexOf(null);o[k]=i;sfx.drop();ve()});return b});
+  const go=p.btn('Xong','go',()=>{if(fin||o.includes(null))return;const v=range(n).map(i=>o.indexOf(i)),bad=s.map(x=>!x.f(v));if(!bad.includes(true)){fin=true;ve();c.good(dia,'Đẹp quá! Đúng lời bà dặn.');K.ok(1700);return}
+    K.miss++;cl.forEach((e,i)=>e.classList.toggle('sai',bad[i]));const x=s[bad.indexOf(true)];c.bad(dia,false);c.toast('Chưa đúng lời dặn!','bad',{say:`Con xem lại nhé: ${x.s}.`,ms:2200})});
+  const ve=()=>{cl.forEach(e=>e.classList.remove('sai'));sl.forEach((e,i)=>{e.innerHTML=o[i]===null?'':Kit.emo(q[o[i]][0]);e.ok=!fin&&o[i]!==null&&o[i]!==dg[i]});const k=o.indexOf(null),sach=!sl.some(e=>e.ok);bs.forEach((b,i)=>{b.classList.toggle('k-used',o.includes(i));b.ok=!fin&&sach&&k>=0&&dg[k]===i});go.disabled=k>=0||fin;go.ok=k<0&&sach&&!fin};ve();
+},{text:'Mâm quả đẹp nhất nhà!'});K.next();c.bot={}}});
+
+/* 2. Tiền lì xì: tự tính, tự nhập */
+GAME({id:'tet-tien',zone:'tet',title:'Heo đất ngày Tết',skill:'Cộng trừ tiền lì xì',bg:'#ffd9d0',
+how:['Nghe câu chuyện rồi nghĩ xem phải cộng hay trừ.','Tính ra đáp số, bấm số rồi bấm dấu tích.','Tiền tính bằng nghìn đồng.'],
+lesson:'Tiền lì xì chia làm ba phần: để dành, mua thứ mình cần, và tặng người khác.',ask:'Năm nay con muốn để dành tiền lì xì cho việc gì?',
+art:()=>nen('#ffc2b3')+bao(64,96,1.25,-12)+bao(258,92,1.25,12)+em('🐷',160,150,110)+em('🪙',160,52,40),
+start(c){const lv=c.lv,B=[[2,3,4,5,6,8,10],[10,15,20,25,30,35,50],[50,100,120,150,200,250]][lv-1],MX=[20,100,500][lv-1],kieu=shuffle(['cong','cong','tieu','thieu','danh',...(lv>1?['danh']:[])]);
+  const AI=[['bà','👵'],['ông','👴'],['cô','👩'],['chú','👨'],['bác','🧔']],MUA=[['cuốn truyện','📚'],['hộp màu','🖍️'],['quả bóng','⚽'],['con diều','🪁']];
+  const K=Kit.run(c,kieu.length,i=>{let a,b,q,h0,t,line;const k=kieu[i],[x,y]=take(AI,2),[m,me]=pick(MUA),cap1=s=>s[0].toUpperCase()+s.slice(1);
+    do{a=pick(B);b=pick(B)}while(k==='cong'?a+b>MX:a<=b);
+    if(k==='cong'){q={a,s:1,b,r:a+b};h0=[[x[1],a],[y[1],b]];t=`${cap1(x[0])} lì xì ${a} nghìn, ${y[0]} lì xì ${b} nghìn. Có tất cả bao nhiêu?`;line='Tất cả: □ nghìn'}
+    else if(k==='tieu'){q={a,s:-1,b,r:a-b};h0=[['🧧',a],[me,b]];t=`Con có ${a} nghìn, mua ${m} hết ${b} nghìn. Còn lại bao nhiêu?`;line='Còn lại: □ nghìn'}
+    else if(k==='thieu'){q={a,s:-1,b,r:a-b};h0=[['🧧',b],[me,a]];t=`Con có ${b} nghìn, ${m} giá ${a} nghìn. Còn thiếu bao nhiêu?`;line='Còn thiếu: □ nghìn'}
+    else{q={a,s:-1,b,r:a-b};h0=[['🧧',a],['🎁',b]];t=`Con có ${a} nghìn, tặng quỹ vì bạn nghèo ${b} nghìn, còn lại bỏ heo đất. Heo đất được bao nhiêu?`;line='🐷 □ nghìn'}
+    const p=Kit.page(c,{bg:'linear-gradient(#ffe9df,#ffcdbd)',ask:t,bar:false}),e=c.add('te-tien',h0.map(([e,v])=>`<div><span class="emo">${e}</span><b>${v}</b><small>nghìn</small></div>`).join(''),'','div',p.area);
+    Kit.nhap(c,p,q,{line,no:n=>K.miss+=n<2?.6:.4,soi:v=>v===q.a-q.s*q.b?['Cộng hay trừ?',q.s>0?'Hai người cùng cho thì tiền nhiều lên, con dùng phép cộng nhé.':'Con nghĩ lại nhé, chỗ này phải dùng phép trừ.']:null,yes:()=>{c.good(e,false);c.toast(`${q.a} ${q.s>0?'+':'−'} ${q.b} = ${q.r}`,'ok',{say:`Đúng rồi! ${q.a} ${q.s>0?'cộng':'trừ'} ${q.b} bằng ${q.r} nghìn.`});K.ok(1500)}});
+  },{text:'Con tính tiền giỏi quá!'});K.next();c.bot={}}});
+
+/* 3. Lời chúc Tết */
+const CH=[['grandma','Bà','Gặp bà sáng mùng một, con nói gì?','Con chúc bà mạnh khỏe, sống lâu ạ!',['Bà ơi lì xì con đi!','Con chúc bà học giỏi!'],'Chúc bà sức khỏe là hợp nhất.'],['teacher','Cô giáo','Tới nhà cô giáo, con chúc thế nào?','Con chúc cô vui, khỏe và dạy thật hay ạ!',['Con chúc cô mau lớn!','Nhà cô có bánh không?'],'Chúc cô về sức khỏe và công việc.'],['aunt','Cô hàng xóm','Cô hàng xóm mở cửa hàng, con chúc gì?','Con chúc cô buôn may bán đắt ạ!',['Con chúc cô được điểm mười!','Cô bán ít thôi nhé!'],'Người buôn bán thích lời chúc đắt khách.'],['jun','Em bé','Chúc em bé thế nào?','Chúc em hay ăn chóng lớn!',['Chúc em làm ăn phát tài!','Chúc em sống lâu trăm tuổi!'],'Em bé thì mong hay ăn, chóng lớn.'],['grandpa','Ông','Ông đưa bao lì xì, con làm gì?','Nhận hai tay và nói: Con cảm ơn ông!',['Mở ra đếm luôn','Giật lấy rồi chạy'],'Nhận bằng hai tay và cảm ơn. Về nhà mới mở.'],['bin','Bơ','Bạn được lì xì nhiều hơn con, con nói gì?','Chúc bạn năm mới vui vẻ nhé!',['Không công bằng!','Cho tớ một nửa đi!'],'Lì xì là lời chúc may mắn, không phải để so sánh.'],['dad','Bố','Bố mẹ bận dọn nhà đón Tết, con nói gì?','Con lau bàn giúp bố mẹ nhé!',['Con đi xem tivi đây!','Dọn làm gì cho mệt!'],'Cả nhà cùng làm thì Tết đến vui hơn.'],['aunt','Cô','Cô mời ăn kẹo mứt, con đang no, con nói gì?','Con cảm ơn cô, con xin phép ăn sau ạ!',['Con không thích!','Im lặng quay đi'],'Từ chối cũng cần lễ phép.']];
+const CAU=[['Con','chúc','ông bà','mạnh khỏe!'],['Con','chúc','bố mẹ','năm mới','bình an!'],['Chúc','bạn','năm mới','học giỏi!'],['Con','cảm ơn','bà','đã lì xì','cho con!'],['Cả nhà','mình','cùng','đón Tết','thật vui!']];
+GAME({id:'tet-chuc',zone:'tet',title:'Lời chúc năm mới',skill:'Chúc Tết lễ phép',bg:'#ffe2ea',
+how:['Xem mình đang gặp ai, rồi chọn lời hợp với người đó.','Cuối trò, bấm các từ theo thứ tự để ghép thành lời chúc.'],
+lesson:'Lời chúc hay là lời chúc đúng điều người ấy mong.',ask:'Con thử chúc Tết bố mẹ một câu xem nào?',
+art:()=>nen('#ff8f86')+hoa(30,30,15)+hoa(70,18,11)+hoa(292,34,15)+`<g transform="translate(92 196) scale(.6)">${adult({who:'grandma',x:0,y:0,e:'happy',a:'down'})}</g>`+`<g transform="translate(226 196) scale(.62)">${kid({who:'na',x:0,y:0,e:'joy',a:'wave'})}</g>`+em('🧧',160,150,46),
+start(c){const lv=c.lv,A=[4,4,5][lv-1],Z=[1,2,2][lv-1],l=take(CH,A),z=take(CAU.filter(x=>lv===1?x.length===4:lv===3?x.length===5:1),Z),K=Kit.run(c,A+Z,i=>{
+  if(i<A){const [w,t,q,a,x,y]=l[i],p=Kit.page(c,{bg:'linear-gradient(#ffe2ea,#ffc7cf)',ask:q,bar:false}),nh=Art.KID[w],e=c.add('te-ng',nh?kidS(w,'happy','down'):manS(w,'happy','down'),'','div',p.area);
+    Kit.choose(c,p.w,shuffle([{html:a,ok:1},...x.map(v=>({html:v}))]),{n:1,yes:b=>{c.good(e,false);c.toast('Hay quá!','ok',{say:`${a} ${y}`});K.ok(1800)},no:b=>{K.miss++;c.toast('Chưa hợp lắm!','bad',{say:`Con nghĩ xem, ${t.toLowerCase()} sẽ thấy thế nào?`})}});return}
+  const s=z[i-A],p=Kit.page(c,{bg:'linear-gradient(#ffe2ea,#ffc7cf)',ask:'Ghép thành lời chúc!',say:'Con bấm các từ theo thứ tự để ghép thành lời chúc nhé.',bar:false}),b=c.add('te-cau','','','div',p.area);
+  Kit.order(c,p.w,s,{n:2,no:xauLuot(K),yes:k=>{b.insertAdjacentHTML('beforeend',`<span class="pop">${s[k]}</span>`)},done:()=>{c.good(b,false);c.say(s.join(' '),{r:1});K.ok(1700)}});
+},{text:'Ai nghe cũng vui!'});K.next();c.bot={}}});
+
+/* 4. Canh hoa nở đúng Tết: đếm ngược trên lịch */
+const cay=(n,k)=>P('M-58 96 H58 L46 150 H-46 Z','#c96f4a',5)+R(-66,84,132,18,8,'#e08a5f',5)+C('M0 86 Q-6 40 4 0 M-2 50 Q-40 34 -62 -4 M2 34 Q40 22 66 -14 M4 0 Q-14 -34 -34 -52 M4 0 Q22 -34 40 -58',10,'#7a4b35')+[[-62,-8],[-36,-56],[42,-62],[68,-18],[4,-14],[-30,16],[36,10],[-12,-40],[20,-36],[-50,10],[54,-2],[4,24]].map(([x,y],i)=>k===2?hoa(x,y,12):k===1&&i<n?E(x,y,7,8,'#ff9fc0',2.5):E(x,y,5,6,'#a6e38a',2.5)).join('');
+GAME({id:'tet-hoa',zone:'tet',title:'Canh hoa nở đúng Tết',skill:'Đếm ngược trên lịch',bg:'#dff3ff',
+how:['Xem nụ hoa cần mấy ngày để nở và Tết là ngày nào.','Đếm lùi trên lịch rồi bấm vào ngày cần mang cây ra nắng.','Sớm quá hoa tàn, muộn quá hoa chưa nở.'],
+lesson:'Muốn kịp một việc quan trọng, mình tính lùi từ ngày đó trở về.',ask:'Còn mấy tuần nữa thì tới Tết hả con?',
+art:()=>nen('#bfe6ff')+G(106,96,.72,cay(12,2))+R(186,34,112,120,12,'#fff',5)+R(186,34,112,30,12,'#e5383b',5)+em('🧧',242,130,52)+em('☀️',40,52,48),
+start(c){const lv=c.lv,K=Kit.run(c,5,i=>{let D,a,b=0;if(lv===1){a=ri(2,6);D=ri(a+4,18)}else if(lv===2){a=ri(6,13);D=ri(a+4,28)}else{a=pick([7,14,5,8]);b=ri(3,6);D=ri(a+b+2,28)}const r=D-a-b,tu=a%7||lv<3?`${a} ngày`:`${a/7} tuần`;
+  const q=lv<3?`Tết là ngày ${D}. Hoa cần ${tu} để nở. Mang cây ra nắng ngày nào?`:`Tết là ngày ${D}. Hoa cần ${tu} để ra nụ, rồi ${b} ngày để nở. Ra nắng ngày nào?`,p=Kit.page(c,{bg:'linear-gradient(#dff3ff,#fff3d9)',ask:q,bar:false}),t=c.add('te-cay',svg('-90 -84 180 240',cay(0,0)),'','div',p.area),lk=c.add('te-lich','','','div',p.w);c.add('te-can',lv<3?`☀️ ${tu} 🌸`:`☀️ ${tu} 🌱 ${b} ngày 🌸`,'','div',p.area);let fin=false,sai=0;
+  const bs=range(28).map(j=>{const d=j+1,e=h('button','',d===D?`<b>🧧</b><small>${d}</small>`:String(d));e.ok=d===r;if(d>=D)e.disabled=true;if(d===D)e.className='tet';lk.append(e);c.tap(e,()=>{if(fin||d>=D)return;if(d===r){fin=true;bs.forEach(x=>x.ok=false);e.classList.add('nang');e.textContent='☀️';let k=r;const st=()=>{k++;if(k<D){bs[k-1].classList.add('di');sfx.key(k-r);t.innerHTML=svg('-90 -84 180 240',cay(Math.ceil((k-r)/(D-r)*12),1));c.after(Math.min(260,1800/(D-r)),st)}else{t.innerHTML=svg('-90 -84 180 240',cay(12,2));t.classList.add('hop');c.good(t,false);confetti(50);c.toast('Nở đúng Tết!','ok',{say:`Hoa nở đúng Tết! ${D} trừ ${a+b} bằng ${r}.`});K.ok(1700)}};c.after(300,st);return}
+    K.miss++;sai++;const n=d+a+b-D;c.bad(e,false);c.toast(n>0?`Muộn ${n} ngày!`:`Sớm ${-n} ngày!`,'bad',{say:sai<2?(n>0?`Muộn mất ${n} ngày rồi, tới Tết hoa vẫn chưa nở.`:`Sớm mất ${-n} ngày rồi, hoa tàn trước Tết.`):`Con đếm lùi từ ngày ${D} nhé: lùi ${a+b} ngày.`,ms:2200})});return e});
+},{text:'Cả vườn nở rộ đúng Tết!'});K.next();c.bot={}}});
+
+/* 5. Việc ngày Tết */
+const VT=[['🐟','Ông Táo về trời','Hai mươi ba tháng Chạp, cá chép đưa ông Táo về trời.'],['🥬','Gói bánh 28 Tết','Hai mươi tám Tết, cả nhà gói bánh chưng.'],['🍲','Bữa cơm tất niên','Bữa cơm tất niên là bữa cơm cuối năm.'],['🎆','Đón giao thừa','Giao thừa là lúc năm cũ qua, năm mới tới.'],['🧧','Mùng 1 chúc ông bà','Mùng một, con chúc Tết ông bà.'],['👩‍🏫','Mùng 3 thăm thầy cô','Mùng ba, con thăm thầy cô.'],['🌕','Rằm tháng Giêng','Rằm tháng Giêng là đêm trăng tròn đầu năm.']];
+const HT=[['Vì sao cả nhà dọn dẹp trước Tết?','Để năm mới sạch sẽ, tươi mới',['Để bán bớt nhà','Vì nhà hết chỗ ngồi']],['Người đầu tiên vào nhà sáng mùng 1 gọi là gì?','Người xông đất',['Người gác cổng','Người đưa thư']],['Bánh chưng hình gì?','Hình vuông',['Hình tròn','Hình tam giác']],['Giao thừa là lúc nào?','Nửa đêm, năm cũ sang năm mới',['Trưa mùng 1','Sáng 23 tháng Chạp']],['Cây hoa màu vàng của Tết miền Nam?','Hoa mai',['Hoa đào','Hoa sen']],['Bao lì xì đỏ có ý nghĩa gì?','Chúc may mắn',['Trả tiền công','Mua đồ chơi']],['Bữa cơm tất niên có ai?','Cả nhà sum họp',['Chỉ người lớn','Chỉ trẻ con']],['Tết Nguyên đán tính theo lịch nào?','Âm lịch',['Dương lịch','Thời khóa biểu']]];
+GAME({id:'tet-viec',zone:'tet',title:'Tết có gì vui?',skill:'Phong tục ngày Tết',bg:'#fff0c4',
+how:['Xếp các việc theo thứ tự, việc nào tới trước thì bấm trước.','Rồi trả lời câu hỏi về ngày Tết.'],
+lesson:'Từ ông Táo về trời đến rằm tháng Giêng, mỗi ngày Tết có một việc riêng.',ask:'Con thích việc nào nhất trong những ngày Tết?',
+art:()=>nen('#3d3a78')+[[60,50,'#ff8fb1'],[160,34,'#ffd23f'],[258,54,'#5fd3b0']].map(([x,y,k])=>range(10).map(i=>L(x+12*Math.cos(i*.628),y+12*Math.sin(i*.628),x+30*Math.cos(i*.628),y+30*Math.sin(i*.628),k,5)).join('')).join('')+em('🐟',62,160,58)+em('🍲',160,164,64)+em('🧧',256,160,58),
+start(c){const lv=c.lv,n=[3,5,6][lv-1],l=take(HT,[4,5,5][lv-1]),K=Kit.run(c,l.length+1,i=>{
+  if(!i){const v=take(range(7),n).sort((a,b)=>a-b),p=Kit.page(c,{bg:'linear-gradient(#fff0c4,#ffd9a8)',ask:'Việc nào tới trước?',say:'Con xếp các việc ngày Tết theo thứ tự nhé. Việc nào tới trước?',bar:false}),h0=c.add('te-hang','','','div',p.area);Kit.order(c,p.w,v.map(k=>Kit.emo(VT[k][0])+VT[k][1]),{n:n>4?2:1,cls:'te-v',no:xauLuot(K),yes:k=>{h0.insertAdjacentHTML('beforeend',`<span class="emo pop">${VT[v[k]][0]}</span>`);c.say(VT[v[k]][2])},done:()=>{c.good(h0,false);K.ok(1700)}});return}
+  const [q,a,x]=l[i-1],p=Kit.page(c,{bg:'linear-gradient(#fff0c4,#ffd9a8)',ask:q,bar:false});c.add('te-to','🏮','','div',p.area);Kit.choose(c,p.w,shuffle([{html:a,ok:1},...x.map(v=>({html:v}))]),{n:1,yes:b=>{c.good(b,false);c.toast('Đúng rồi!','ok',{say:`Đúng rồi! ${a}.`});K.ok(1500)},no:xauLuot(K)});
+},{text:'Con hiểu Tết ghê!'});K.next();c.bot={}}});
+
+/* 6. Mười hai con giáp */
+const GI=[['🐭','Tý','chuột'],['🐃','Sửu','trâu'],['🐯','Dần','hổ'],['🐱','Mão','mèo'],['🐲','Thìn','rồng'],['🐍','Tỵ','rắn'],['🐴','Ngọ','ngựa'],['🐐','Mùi','dê'],['🐵','Thân','khỉ'],['🐔','Dậu','gà'],['🐶','Tuất','chó'],['🐷','Hợi','lợn']];
+GAME({id:'tet-giap',zone:'tet',title:'Vòng quay 12 con giáp',skill:'Đếm vòng 12 năm',bg:'#e6dcff',
+how:['Bắt đầu từ con vật đang sáng.','Đếm theo chiều kim đồng hồ, mỗi năm một con.','Đếm đủ số năm rồi bấm vào con vật đó.'],
+lesson:'Cứ 12 năm là vòng con giáp quay lại từ đầu.',ask:'Bố mẹ tuổi con gì, con tìm trên vòng xem nào?',
+art:()=>nen('#c9b6ff')+E(160,100,92,92,'#fff6dc',5)+GI.map((g,i)=>em(g[0],160+72*Math.sin(i*.5236),111-72*Math.cos(i*.5236),30)).join('')+em('🧧',160,116,44),
+start(c){const lv=c.lv,Y=new Date().getFullYear()+(TET_GAN().d.slice(0,4)>String(new Date().getFullYear())?1:0),K=Kit.run(c,6,i=>{const y0=i?Y+ri(-6,6):Y,k0=((y0-4)%12+12)%12,k=lv===1?ri(1,4):lv===2?pick([-1,1])*ri(2,7):pick([-1,1])*ri(8,15),r=((k0+k)%12+12)%12,g0=GI[k0],n=Math.abs(k);
+  const p=Kit.page(c,{bg:'linear-gradient(#e6dcff,#ffe9d6)',ask:`Năm ${y0} là năm con ${g0[2]}. ${n} năm ${k>0?'sau':'trước'} là năm con gì?`,bar:false}),v=c.add('te-vong',`<div class="g"><b>${k>0?'+':'−'}${n}</b><small>năm</small></div>`,'','div',p.area);let fin=false,sai=0;
+  const bs=GI.map((g,j)=>{const b=h('button','',`<span class="emo">${g[0]}</span>`);b.ariaLabel=g[2];b.style.left=50+41*Math.sin(j*Math.PI/6)+'%';b.style.top=50-41*Math.cos(j*Math.PI/6)+'%';if(j===k0)b.classList.add('nay');b.ok=j===r;v.append(b);c.tap(b,()=>{if(fin)return;if(j===r){fin=true;bs.forEach(x=>x.ok=false);b.classList.add('dung');c.good(b,false);c.toast(`${g[0]} Năm ${g[1]}`,'ok',{say:`Đúng rồi! Năm ${y0+k} là năm ${g[1]}, năm con ${g[2]}.`,ms:2000});K.ok(1800);return}
+    K.miss++;sai++;c.bad(v,false);if(sai<2)c.toast('Đếm lại nhé!','bad',{say:`Con đếm lại từ con ${g0[2]}, bước ${n} bước ${k>0?'theo':'ngược'} chiều kim đồng hồ.`});else{c.say(`Mình đếm cùng nhau nhé, từ con ${g0[2]}.`,{r:1});let q=0;const st=()=>{if(fin||q>=Math.min(n-1,11))return;q++;const e=bs[((k0+Math.sign(k)*q)%12+12)%12],s=h('i','pop',String(q));$('i',e)?.remove();e.append(s);sfx.key(q);c.after(330,st)};c.after(500,st)}});return b});
+},{text:'Vòng con giáp con thuộc rồi!'});K.next();c.bot={}}});
+
+/* 7. Jun mở lì xì */
+const TR=[['🐐','Dê con be be!'],['🌸','Bông hoa đào!'],['🍬','Kẹo ngọt quá!'],['🎆','Pháo hoa! Bùm bùm!'],['🐟','Con cá vàng!'],['🎈','Bóng bay!'],['🥁','Trống tùng tùng!'],['🍉','Dưa hấu đỏ!']];
+GAME({id:'jun-li-xi',zone:'jun',title:'Mở lì xì',skill:'Đoán xem có gì',bg:'#ffd9c9',how:['Chạm vào bao lì xì để xem có gì bên trong.'],lesson:'Bé gọi tên đồ vật quen thuộc.',ask:'Trong bao lì xì có gì hả Jun?',
+art:()=>nen('#ffb3a0')+bao(82,108,1.3,-8)+bao(238,108,1.3,8)+em('🐐',160,136,84),
+start(c){const p=Kit.page(c,{bg:'linear-gradient(#ffe3d3,#ffc2ae)',ask:'Chạm để mở lì xì!',bar:false}),g=c.add('te-lx','','','div',p.area),l=take(TR,6);let n=0;c.progress(0,6);
+  l.forEach(([e,t])=>{const b=h('button','',svg('-38 -50 76 100',bao(0,0)));b.ariaLabel='Bao lì xì';b.ok=true;g.append(b);c.tap(b,()=>{if(b.u){c.say(t,{force:true});return}b.u=1;b.ok=false;n++;b.innerHTML=`<span class="emo pop">${e}</span>`;sfx.pop();burstAt(b,14);c.say(t,{force:true});c.progress(n,6);if(n===6){confetti(90);c.after(2300,()=>c.win(3,{title:'Chúc mừng năm mới!'}))}})});c.bot={}}});
+})();
+
 
 /* ---------- sảnh công viên ---------- */
 const ZONES=[
@@ -6814,6 +7007,7 @@ const ZONES=[
   {id:'tu-lap',n:'Khu Tự làm',d:'Buổi sáng, tiền bạc, sức khỏe và nghề nghiệp.',c:'#ffe89c'},
   {id:'tri-tue',n:'Khu Trí tuệ',d:'Hack não, khoa học, thiên nhiên và cách học.',c:'#c5e6ff'},
   {id:'khoa-hoc',n:'Khu Khoa học vui',d:'Hành tinh, động vật, cơ thể, nam châm và khủng long.',c:'#c9f0b8'},
+  {id:'tet',n:'Khu Tết',d:'Mâm quả, lì xì, lời chúc, hoa nở và 12 con giáp.',c:'#ffb8a6'},
   {id:'viet-nam',n:'Khu Việt Nam và thế giới',d:'Tết, trò chơi dân gian, cổ tích, lịch sử, các nước.',c:'#ffcf9e'},
   {id:'english',n:'English Island',d:'Nghe, nói, ghép chữ và gọi món bằng tiếng Anh.',c:'#a5ebd9'},
   {id:'francais',n:'Île Française',d:'Chia động từ, chính tả, câu đố và nghe truyện bằng tiếng Pháp.',c:'#c9d8ff'},
@@ -6822,12 +7016,14 @@ const ZONES=[
   {id:'jun',n:'Góc của Jun',d:'Chạm là vui, dành cho em bé 2 đến 4 tuổi chơi cùng anh chị.',c:'#fff3bf'}
 ];
 const inZone=z=>GAMES.filter(g=>g.zone===z);
+/* khu Tết mời thêm các trò cũ hợp với Tết; mùa Tết thì khu này đứng đầu */
+const TET_KHACH=['banh-chung','phao-hoa','o-an-quan'];
 const seeded=n=>{let x=n%2147483647||7;return()=>(x=x*16807%2147483647)/2147483647};
 function daily(day=today(),w=S.who){
   const r=seeded([...day+w].reduce((a,c)=>(a*31+c.charCodeAt(0))%1e9,17));
   const pk=zs=>{const l=GAMES.filter(g=>zs.includes(g.zone));return l[Math.floor(r()*l.length)]?.id};
   if(w==='jun')return inZone('jun').map(g=>g.id).slice(0,3);
-  return[pk(['an-toan','trai-tim','tu-lap']),pk(day<'2026-12-26'?['tri-tue','khoa-hoc','viet-nam']:w==='may'&&r()<.5?['toan']:['toan','tri-tue','khoa-hoc','viet-nam']),pk(w==='may'?['english','francais']:['english'])].filter(Boolean);
+  return[pk(['an-toan','trai-tim','tu-lap']),pk(day>'2026-12-26'&&TET_GAN(day).on&&r()<.5?['tet']:day<'2026-12-26'?['tri-tue','khoa-hoc','viet-nam']:w==='may'&&r()<.5?['toan']:['toan','tri-tue','khoa-hoc','viet-nam']),pk(w==='may'?['english','francais']:['english'])].filter(Boolean);
 }
 const tickets=(w=S.who)=>Object.keys(S.p[w].d).filter(d=>{const l=daily(d,w);return l.length&&l.every(i=>S.p[w].d[d].includes(i))}).length;
 const sumS=id=>{const r=rec(id);return r.s[0]+r.s[1]+r.s[2]};
@@ -6836,32 +7032,37 @@ const isGold=(g,k)=>{const r=rec(g.id,k);return g.free||g.zone==='jun'?r.n>=3:r.
 const thumb=g=>svg('0 0 320 200',g.art(),'preserveAspectRatio="xMidYMid slice"');
 
 const {E:_E,R:_R,P:_P,L:_L,T:_T,cloud:_cl,INK:_I,bush:_bu,balloon:_ba}=Art;
-const hero=()=>{
-  const cab=['#ff8fb1','#ffd23f','#5fd3b0','#7cc6ff','#b39cff','#ffa96b','#ff6b6b','#8fe0b2'];
+const hero=(tet)=>{
+  const cab=tet?range(8).map(i=>i%2?'#ffd23f':'#ff5a4d'):['#ff8fb1','#ffd23f','#5fd3b0','#7cc6ff','#b39cff','#ffa96b','#ff6b6b','#8fe0b2'];
   const wheel=`<g transform="translate(330 322)">${_P('M0 0 L-82 232 M0 0 L82 232','none',11)}<path d="M0 0 L-82 232 M0 0 L82 232" stroke="#fff" stroke-width="5"/><g class="wheel" style="animation:spin 40s linear infinite">${_E(0,0,150,150,'none',9)}<circle r="150" fill="none" stroke="#fff" stroke-width="4"/>${_E(0,0,112,112,'none',3)}${cab.map((c,i)=>{const a=i*Math.PI/4;return _L(0,0,Math.cos(a)*150,Math.sin(a)*150,_I,4)}).join('')}${cab.map((c,i)=>{const a=i*Math.PI/4,x=Math.cos(a)*150,y=Math.sin(a)*150;return _E(x,y,25,25,c,4)+_E(x,y,11,11,'#fff',2.5)}).join('')}</g>${_E(0,0,19,19,'#ffd23f',4)}</g>`;
   const tent=`<g transform="translate(905 330)">${_P('M-150 60 L-128 226 L128 226 L150 60 Z','#fff6e8',4)}${[-3,-1,1,3].map(i=>_P(`M${i*37.5-18} 60 L${i*32-16} 226 L${i*32+16} 226 L${i*37.5+18} 60 Z`,'#ff7b8f',2.5)).join('')}${_P('M0 -96 Q-60 30 -170 60 Q-85 92 0 78 Q85 92 170 60 Q60 30 0 -96 Z','#ffd23f',4)}${_P('M0 -96 Q-24 20 -62 74 Q-30 84 0 78 Q30 84 62 74 Q24 20 0 -96 Z','#ff7b8f',3)}${_P('M-32 226 Q-32 120 0 112 Q32 120 32 226 Z','#5b3a5e',3)}${_L(0,-96,0,-150,_I,5)}${_P('M0 -150 Q24 -160 44 -146 Q24 -138 0 -126 Z','#5fd3b0',3)}</g>`;
   const slide=`<g transform="translate(1100 440)">${_P('M-30 90 L-30 -60 L34 -60 L34 90 Z','#b39cff',4)}${_P('M-46 -60 L2 -116 L50 -60 Z','#ff8fb1',4)}${_P('M-30 -30 Q-120 -10 -130 96 L-94 96 Q-88 30 -30 12 Z','#7cc6ff',4)}</g>`;
-  return svg('0 0 1200 600',`<defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc6ff"/><stop offset=".75" stop-color="#d9f3ff"/></linearGradient></defs><rect width="1200" height="600" fill="url(#hs)"/>`
-   +['#ff9aa8','#ffd23f','#8fe0b2','#8fcfff'].map((c,i)=>`<path d="M${130+i*24} 560 A${470-i*24} ${430-i*24} 0 0 1 ${1070-i*24} 560" fill="none" stroke="${c}" stroke-width="24" opacity=".8"/>`).join('')
+  return svg('0 0 1200 600',`<defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${tet?'#ff8a72':'#6cc6ff'}"/><stop offset=".75" stop-color="${tet?'#ffe6b0':'#d9f3ff'}"/></linearGradient></defs><rect width="1200" height="600" fill="url(#hs)"/>`
+   +(tet?`<circle cx="600" cy="330" r="250" fill="#ffd98a" opacity=".55"/><circle cx="600" cy="330" r="180" fill="#fff0c4" opacity=".7"/>`:'')+(tet?[]:['#ff9aa8','#ffd23f','#8fe0b2','#8fcfff']).map((c,i)=>`<path d="M${130+i*24} 560 A${470-i*24} ${430-i*24} 0 0 1 ${1070-i*24} 560" fill="none" stroke="${c}" stroke-width="24" opacity=".8"/>`).join('')
    +_cl(170,110,1.3)+_cl(520,92,.9)+_cl(1040,130,1.4)+_cl(610,190,.7)
    +`<path d="M0 470 Q180 400 420 462 T860 450 T1200 430 V600 H0 Z" fill="#8ddc8f" stroke="${_I}" stroke-width="4"/>`+wheel+tent.replace('translate(905 330)','translate(918 330)')+slide
    +`<path d="M0 540 Q300 486 600 522 T1200 512 V600 H0 Z" fill="#6fcf7c" stroke="${_I}" stroke-width="4"/><path d="M520 600 Q560 540 590 519 L640 520 Q690 548 760 600 Z" fill="#ffe9b8" stroke="${_I}" stroke-width="4"/>`
-   +_bu(90,548,1.3)+_bu(230,560,1)+_bu(1010,552,1.2)+_bu(1140,556,1.3)+_ba(96,300,'#ff6b6b')+_ba(150,340,'#ffd23f')+_ba(1040,280,'#5fd3b0')
+   +_bu(90,548,1.3)+_bu(230,560,1)+_bu(1010,552,1.2)+_bu(1140,556,1.3)+(tet?TET.chung(240,500,.7)+TET.lixi(960,520,.8,12)+TET.lixi(1010,530,.7,-10):_ba(96,300,'#ff6b6b')+_ba(150,340,'#ffd23f')+_ba(1040,280,'#5fd3b0'))
    +[[300,570,'#ff8fb1'],[440,582,'#fff'],[820,578,'#ffd23f'],[930,584,'#ff8fb1'],[380,556,'#ffd23f']].map(([x,y,c])=>[0,72,144,216,288].map(a=>_E(x+7*Math.sin(a/57.3),y-7*Math.cos(a/57.3),5,5,c,1.5)).join('')+_E(x,y,4,4,'#ffa96b',1.5)).join(''),'preserveAspectRatio="xMidYMax slice"')};
 
 const sunny=()=>svg('-84 -84 168 168',`${range(12).map(i=>`<path transform="rotate(${i*30})" d="M0 -54 L8 -76 L-8 -76 Z" fill="#ffb020"/>`).join('')}${_E(0,0,46,46,'#ffd23f',4)}<circle cx="-14" cy="-4" r="4.5" fill="${_I}"/><circle cx="14" cy="-4" r="4.5" fill="${_I}"/><path d="M-12 10 Q0 22 12 10" stroke="${_I}" stroke-width="4" fill="none" stroke-linecap="round"/>`,'class="sn"');
 const cardH=(g,o={})=>{const r=rec(g.id),one=g.zone==='jun'||g.free;return `<button class="gc" type="button" data-g="${g.id}"><span class="th">${thumb(g)}</span><b>${g.title}</b><span class="pips">${one?`<s>${starRow(r.s[0])}</s>`:r.s.map((n,i)=>`<s title="${LV[i]}">${starRow(n)}</s>`).join('')}</span>${o.done?`<span class="got">Xong!</span>`:isGold(g)?`<span class="got" style="background:var(--sun)">Vàng</span>`:''}</button>`};
 let hubY=0;
+/* ---------- áo Tết của sảnh: cành đào, cành mai, đèn lồng, cánh hoa bay, dê con và lịch đếm ngược ---------- */
+const tetCau=t=>t.con>1?`Còn ${t.con} ngày nữa là Tết!`:t.con===1?'Ngày mai là Tết!':t.con===0?'Mùng một Tết! Chúc mừng năm mới!':'Chúc mừng năm mới!';
+const tetDo=()=>`<div class="hz-c l">${svg('-24 0 300 210',TET.canh('dao'))}</div><div class="hz-c r">${svg('-24 0 300 210',TET.canh('mai'))}</div><div class="hz-ho" aria-hidden="true">${range(12).map(i=>`<i style="left:${(i*8.3+3).toFixed(0)}%;animation-duration:${8+i*7%6}s;animation-delay:-${i*5%11}s;--c:${i%3?'#ff9cc0':'#ffd23f'}"></i>`).join('')}</div>`;
+const tetBan=t=>`<button class="hz-b" id="hTet" type="button">${t.k==='dê'?svg('-94 -186 188 192',TET.de(0,0,1)):`<span class="emo">${t.e}</span>`}<span><b>Chúc mừng năm mới</b><em>${t.con>0?`🧧 Còn ${t.con} ngày`:`🧧 ${t.n}`}</em></span></button>`;
 function renderHub(){
   const w=S.who,jun=w==='jun',dl=daily(),done=S.p[w].d[today()]||[];
-  const zs=jun?['jun','sang-tao'].map(z=>ZONES.find(x=>x.id===z)):ZONES;
-  $('#hub').innerHTML=`<div class="hero">${hero()}${sunny()}
+  const tet=TET_GAN(),T0=tet.on,ao=(s,k)=>T0?TET.aodai(s,k):s;
+  const zs=jun?['jun','sang-tao'].map(z=>ZONES.find(x=>x.id===z)):T0?[ZONES.find(z=>z.id==='tet'),...ZONES.filter(z=>z.id!=='tet')]:ZONES;
+  $('#hub').innerHTML=`<div class="hero${T0?' tet':''}">${hero(T0)}${T0?tetDo():sunny()}
     <div class="topbar"><span class="chip" title="Tổng số sao">${st(1)}<span id="hStars">${totalStars()}</span></span><span class="sp"></span><button class="ib" id="hAlbum" type="button" aria-label="Sổ sticker">${IC.book}</button><button class="ib${S.music?'':' off'}" id="hMusic" type="button" aria-label="Bật tắt nhạc nền">${IC.music}</button><button class="ib${S.voice?'':' off'}" id="hVoice" type="button" aria-label="Bật tắt giọng đọc">${S.voice?IC.voice:IC.mute}</button></div>
     <h1>Công viên trò chơi<span>của May, Bơ và Jun</span></h1>
-    <div class="who">${['may','jun','bo'].map(k=>`<button type="button" data-w="${k}" aria-pressed="${k===w}">${kidS(BE[k].k,k===w?'joy':'smile',k===w?(k==='bo'?'cheer':'wave'):'down')}<b>${BE[k].n}</b></button>`).join('')}</div></div>
+    <div class="who">${['may','jun','bo'].map(k=>`<button type="button" data-w="${k}" aria-pressed="${k===w}">${ao(kidS(BE[k].k,k===w?'joy':'smile',k===w?(k==='bo'?'cheer':'wave'):'down'),BE[k].k)}<b>${BE[k].n}</b></button>`).join('')}</div>${T0?tetBan(tet):''}</div>
   ${jun?'':`<nav class="zones" aria-label="Các khu">${zs.map(z=>`<button type="button" data-z="${z.id}" style="--c:${z.c}">${z.n.replace('Khu ','')}</button>`).join('')}</nav>
   <section class="band day" style="--c:var(--sun2)"><h2>Hôm nay <span class="chip" title="Vé vàng: chơi xong 3 trò được một vé">🎟️ ${tickets()}</span></h2><div class="cards">${dl.map(id=>cardH(byId[id],{done:done.includes(id)})).join('')}</div></section>`}
-  ${zs.map(z=>`<section class="band" id="z-${z.id}" style="--c:${z.c}"><h2>${z.n.replace('Khu ','')}</h2><div class="cards">${inZone(z.id).map(g=>cardH(g)).join('')}</div></section>`).join('')}
+  ${zs.map(z=>`<section class="band" id="z-${z.id}" style="--c:${z.c}"><h2>${z.n.replace('Khu ','')}</h2><div class="cards">${[...inZone(z.id),...(z.id==='tet'?TET_KHACH.map(i=>byId[i]):[])].map(g=>cardH(g)).join('')}</div></section>`).join('')}
   <footer class="foot"><button class="btn alt sm" id="hPar" type="button">Góc bố mẹ</button></footer>`;
 }
 $('#hub').addEventListener('click',e=>{
@@ -6869,6 +7070,7 @@ $('#hub').addEventListener('click',e=>{
   if(t.dataset.g){sfx.tap();go(t.dataset.g)}
   else if(t.dataset.w){const y=scrollY;S.who=t.dataset.w;save();sfx.good();renderHub();scrollTo(0,y);speak(S.who==='jun'?'Jun ơi, chơi nào!':'Chào '+BE[S.who].n+'! Hôm nay mình chơi trò gì?')}
   else if(t.dataset.z){sfx.tap();$('#z-'+t.dataset.z).scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(t.id==='hTet'){const y=TET_GAN();sfx.win();confetti(90);t.classList.remove('hop');void t.offsetWidth;t.classList.add('hop');speak(tetCau(y)+(y.con>0?'':` Năm nay là năm con ${y.k}.`))}
   else if(t.id==='hAlbum')album();
   else if(t.id==='hMusic'){S.music=S.music?0:1;save();musicOn();t.classList.toggle('off',!S.music)}
   else if(t.id==='hVoice'){S.voice=S.voice?0:1;save();t.classList.toggle('off',!S.voice);t.innerHTML=S.voice?IC.voice:IC.mute;S.voice?speak('Đã bật giọng đọc'):hush()}
@@ -6947,7 +7149,7 @@ function album(){
 
 /* ---------- góc bố mẹ ---------- */
 /* chủ đề của bộ truyện và trò tương ứng */
-const CD=[['Toán cộng trừ','toan-cot toan-bong toan-cap toan-thap toan-dau toan-tau toan-dua toan-do toan-loi toan-thu toan-bo toan-cho toan-can toan-uoc'],['An toàn, giao thông','qua-duong tim-nguy-hiem noi-khong'],['Cảm xúc','nui-lua guong-cam-xuc'],['Bạn bè, làm việc nhóm','doi-ban cau-lam-hoa chia-banh'],['Gia đình','ca-nha'],['Tự lập, thói quen','buoi-sang jun-don-do gap-do xem-gio xep-vali'],['Tiền bạc','ba-lo-tien'],['Tình huống bất ngờ, sơ cứu','biet-doi thoat-chay nem-phao'],['Câu đố hack não','me-cung qua-song ket-sat sudoku-qua ghep-tranh bat-den thap-banh do-xe quy-luat rua-lenh noi-bon tim-chu'],['Thiên nhiên, môi trường','dong-song song-o-dau vuon-rau vong-doi'],['Thế giới số','tham-tu-mang'],['Sức khỏe, cơ thể','dia-com diet-khuan danh-rang bep-nhi co-the'],['Giá trị sống','co-thang'],['Giao tiếp, tự tin','noi-hay ke-chuyen loi-noi-dep'],['Học cách học','tri-nho ech-so can-bang'],['Khoa học','mach-dien pha-mau hanh-tinh noi-chim nam-cham khao-co'],['Văn hóa Việt và Tết','banh-chung o-an-quan den-trung-thu nhay-sap'],['Cổ tích, ngụ ngôn','cay-khe'],['Lịch sử Việt Nam','bach-dang thanh-giong'],['Khám phá thế giới','the-gioi tau-bac-nam'],['Nghề nghiệp','lam-nghe'],['Sáng tạo','ve to-mau nhac ke-chuyen thoi-trang quai-vat banh-kem phao-hoa'],['Tiếng Nhật','ja-kana ja-kaku ja-mimi ja-narabe ja-joshi ja-nazo ja-ohanashi ja-daruma ja-sushi ja-sencho ja-hon'],['Tiếng Pháp','fr-dictee fr-verbes fr-accords fr-sons fr-devine fr-histoires fr-cafe fr-jacques fr-fusee fr-livre'],['Tiếng Anh vui','en-pop en-spell en-memory en-simon en-cafe en-train en-put en-book en-bingo en-fishing en-rhyme en-follow'],['Riêng cho Jun','jun-bong-bong jun-u-oa jun-cho-an jun-don-do jun-dem jun-ngu-ngon jun-bong-ai jun-mau jun-thu-keu jun-tha-hinh jun-tam-vit']];
+const CD=[['Toán cộng trừ','toan-cot toan-bong toan-cap toan-thap toan-dau toan-tau toan-dua toan-do toan-loi toan-thu toan-bo toan-cho toan-can toan-uoc'],['An toàn, giao thông','qua-duong tim-nguy-hiem noi-khong'],['Cảm xúc','nui-lua guong-cam-xuc'],['Bạn bè, làm việc nhóm','doi-ban cau-lam-hoa chia-banh'],['Gia đình','ca-nha'],['Tự lập, thói quen','buoi-sang jun-don-do gap-do xem-gio xep-vali'],['Tiền bạc','ba-lo-tien'],['Tình huống bất ngờ, sơ cứu','biet-doi thoat-chay nem-phao'],['Câu đố hack não','me-cung qua-song ket-sat sudoku-qua ghep-tranh bat-den thap-banh do-xe quy-luat rua-lenh noi-bon tim-chu'],['Thiên nhiên, môi trường','dong-song song-o-dau vuon-rau vong-doi'],['Thế giới số','tham-tu-mang'],['Sức khỏe, cơ thể','dia-com diet-khuan danh-rang bep-nhi co-the'],['Giá trị sống','co-thang'],['Giao tiếp, tự tin','noi-hay ke-chuyen loi-noi-dep'],['Học cách học','tri-nho ech-so can-bang'],['Khoa học','mach-dien pha-mau hanh-tinh noi-chim nam-cham khao-co'],['Văn hóa Việt và Tết','tet-mam tet-tien tet-chuc tet-hoa tet-viec tet-giap banh-chung o-an-quan den-trung-thu nhay-sap'],['Cổ tích, ngụ ngôn','cay-khe'],['Lịch sử Việt Nam','bach-dang thanh-giong'],['Khám phá thế giới','the-gioi tau-bac-nam'],['Nghề nghiệp','lam-nghe'],['Sáng tạo','ve to-mau nhac ke-chuyen thoi-trang quai-vat banh-kem phao-hoa'],['Tiếng Nhật','ja-kana ja-kaku ja-mimi ja-narabe ja-joshi ja-nazo ja-ohanashi ja-daruma ja-sushi ja-sencho ja-hon'],['Tiếng Pháp','fr-dictee fr-verbes fr-accords fr-sons fr-devine fr-histoires fr-cafe fr-jacques fr-fusee fr-livre'],['Tiếng Anh vui','en-pop en-spell en-memory en-simon en-cafe en-train en-put en-book en-bingo en-fishing en-rhyme en-follow'],['Riêng cho Jun','jun-bong-bong jun-u-oa jun-cho-an jun-don-do jun-dem jun-ngu-ngon jun-bong-ai jun-mau jun-thu-keu jun-tha-hinh jun-tam-vit jun-li-xi']];
 function gate(){
   const a=ri(6,9),b=ri(6,9),ok=a*b,op=shuffle([ok,ok+a,ok-b,ok+10]);
   const p=modal(`<button class="ib x" type="button" data-x aria-label="Đóng">${IC.x}</button><h2>Góc bố mẹ</h2><p style="margin:8px 0 14px">Khu này dành cho người lớn. ${a} × ${b} bằng bao nhiêu?</p><div class="row">${op.map(n=>`<button class="btn alt" type="button" data-n="${n}">${n}</button>`).join('')}</div>`);
