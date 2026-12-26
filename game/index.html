@@ -7063,7 +7063,7 @@ function renderHub(){
   ${jun?'':`<nav class="zones" aria-label="Các khu">${zs.map(z=>`<button type="button" data-z="${z.id}" style="--c:${z.c}">${z.n.replace('Khu ','')}</button>`).join('')}</nav>
   <section class="band day" style="--c:var(--sun2)"><h2>Hôm nay <span class="chip" title="Vé vàng: chơi xong 3 trò được một vé">🎟️ ${tickets()}</span></h2><div class="cards">${dl.map(id=>cardH(byId[id],{done:done.includes(id)})).join('')}</div></section>`}
   ${zs.map(z=>`<section class="band" id="z-${z.id}" style="--c:${z.c}"><h2>${z.n.replace('Khu ','')}</h2><div class="cards">${[...inZone(z.id),...(z.id==='tet'?TET_KHACH.map(i=>byId[i]):[])].map(g=>cardH(g)).join('')}</div></section>`).join('')}
-  <footer class="foot"><button class="btn alt sm" id="hPar" type="button">Góc bố mẹ</button></footer>`;
+  <footer class="foot"><button class="btn alt sm" id="hPar" type="button">Góc bố mẹ</button><a class="btn sm" id="gop-y" href="https://docs.google.com/forms/d/e/1FAIpQLSdwIAJyAaEHZWT3M_7xgqu4U0PrhJfibWAfPPwRK3VPXlCIuQ/viewform" target="_blank" rel="noopener" data-goatcounter-click="gop-y" data-goatcounter-title="Bấm Góp ý">💬 Góp ý</a></footer>`;
 }
 $('#hub').addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
