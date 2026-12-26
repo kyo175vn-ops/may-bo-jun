@@ -652,7 +652,7 @@ const WORDS=PAGES.map((p,i)=>(typeof EN!=='undefined'&&EN[i])||p.en||[]);
 const AUD={"w:are you hurt?":[0,5232],"w:bump into":[5232,4992],"w:cheat":[10224,3432],"w:clean":[13656,3552],"w:cleaner":[17208,3552],"w:fair":[20760,3432],"w:fall down":[24192,4392],"w:forgive":[28584,4032],"w:give back":[32616,4152],"w:grateful":[36768,4272],"w:honest":[41040,3672],"w:humble":[44712,3552],"w:kind":[48264,3552],"w:later":[51816,3432],"w:lost dog":[55248,5112],"w:may i help?":[60360,5352],"w:new friend":[65712,4512],"w:notebook":[70224,4272],"w:owner":[74496,3312],"w:promise":[77808,3912],"w:proud":[81720,3552],"w:read a story":[85272,5592],"w:respect":[90864,4152],"w:score":[95016,3792],"w:sorry":[98808,3912],"w:stairs":[102720,4152],"w:voice":[106872,3672],"w:walking stick":[110544,5232],"w:wallet":[115776,3552],"w:well done":[119328,4272]};const PACK='audio/nhung-dieu-tot-dep.mp3';const PACKLEN=123600;
 const ENS=[];
 const ensBlock=i=>{const e=ENS[i];return e?`<details class="ens"><summary>🇺🇸 Truyện bằng tiếng Anh</summary><p lang="en">${esc(e.s)}</p><p lang="en"><b>${esc(e.q)}</b></p><p lang="en">${e.o.map((o,j)=>'ABC'[j]+'. '+esc(o)).join('<br>')}</p></details>`:''};
-const CREDIT=Object.keys(AUD).length?'<p class="credit">🔊 Giọng đọc: tiếng Anh Mỹ Kokoro-82M, giọng af_sarah (Apache 2.0). Phần tiếng Việt dùng giọng đọc có sẵn trên máy.</p>':'';
+const CREDIT='<p class="credit">© 2026 Thái Trường An. Chỉ dùng cá nhân, không sao chép hay bán lại.</p>'+(!Object.keys(AUD).length?'':'<p class="credit">🔊 Giọng đọc: tiếng Anh Mỹ Kokoro-82M, giọng af_sarah (Apache 2.0). Phần tiếng Việt dùng giọng đọc có sẵn trên máy.</p>');
 const wchip=(w,i)=>`<button class="w" type="button" data-en="${esc(w[0])}" data-p="${i}"><span class="em" aria-hidden="true">${w[2]||'🔤'}</span><span class="tx"><b lang="en">${esc(w[0])}</b><small>${esc(w[1])}</small></span></button>`;
 const enw=i=>WORDS[i].length?`<div class="enw"><h4>🎁 Quà tiếng Anh: ${WORDS[i].length} từ mới</h4><div class="ws">${WORDS[i].map(w=>wchip(w,i)).join('')}</div><p class="wh">Chạm vào từ để nghe đọc tiếng Anh.</p></div>`:'';
 const N=PAGES.length;
@@ -934,5 +934,11 @@ if(start>0)requestAnimationFrame(()=>{book.scrollLeft=start*book.clientWidth;syn
 sync();
 }
 </script>
+<script>
+/* Đếm lượt xem ẩn danh bằng GoatCounter, không cookie. Không tính lượt của mình: mở trang một lần với #toggle-goatcounter ở cuối địa chỉ. */
+(function(){var u=new URL(location.href);if(u.searchParams.has('fbclid')){u.searchParams.delete('fbclid');history.replaceState(history.state,'',u)}
+window.goatcounter={path:function(p){return p.split('?')[0]}}})();
+</script>
+<script data-goatcounter="https://kyo175vn.goatcounter.com/count" async src="../img/dem.js"></script>
 </body>
 </html>

@@ -664,7 +664,7 @@ const WORDS=PAGES.map((p,i)=>(typeof EN!=='undefined'&&EN[i])||p.en||[]);
 const AUD={"n0":[0,75024],"f0_0":[75024,4464],"b0_0":[79488,5616],"b0_1":[85104,8208],"w:おはよう":[93312,4464],"w:おかあさん":[97776,5040],"w:あさ":[102816,3024],"n1":[105840,67824],"f1_1":[173664,5328],"b1_0":[178992,8064],"w:ごはん":[187056,3600],"w:たまご":[190656,4464],"w:おちゃ":[195120,3600],"n2":[198720,67104],"f2_2":[265824,6048],"b2_0":[271872,5616],"w:がっこう":[277488,4752],"w:いってきます":[282240,5616],"w:うち":[287856,3600],"n3":[291456,87552],"f3_0":[379008,14544],"b3_0":[393552,9504],"w:ともだち":[403056,4608],"w:なまえ":[407664,3888],"w:はじめまして":[411552,6336],"n4":[417888,73872],"f4_1":[491760,7056],"b4_0":[498816,10080],"w:こんにちは":[508896,4896],"w:げんき":[513792,4320],"w:おじいさん":[518112,5040],"n5":[523152,64080],"f5_2":[587232,5472],"b5_0":[592704,3744],"w:えんぴつ":[596448,4896],"w:どうぞ":[601344,3744],"w:ありがとう":[605088,5472],"n6":[610560,82800],"f6_0":[693360,15552],"b6_0":[708912,4176],"b6_1":[713088,2304],"w:ボール":[715392,3888],"w:いたい":[719280,4176],"w:だいじょうぶ":[723456,4464],"n7":[727920,73584],"f7_1":[801504,5328],"b7_0":[806832,4608],"b7_1":[811440,6624],"w:すいか":[818064,4464],"w:くだもの":[822528,4752],"w:おおきい":[827280,4608],"n8":[831888,70992],"f8_2":[902880,5184],"b8_1":[908064,6336],"w:ただいま":[914400,5184],"w:おかえり":[919584,4320],"w:ゆうがた":[923904,4608],"n9":[928512,70992],"f9_0":[999504,6624],"b9_0":[1006128,5472],"b9_1":[1011600,4608],"w:おやすみ":[1016208,4896],"w:よる":[1021104,3168],"w:ねむい":[1024272,4608]};const PACK='audio/nihongo-hajimemashite.mp3';const PACKLEN=1028880;
 const ENS=[];
 const ensBlock=i=>{const e=ENS[i];return e?`<details class="ens"><summary>🇺🇸 Truyện bằng tiếng Anh</summary><p lang="en">${esc(e.s)}</p><p lang="en"><b>${esc(e.q)}</b></p><p lang="en">${e.o.map((o,j)=>'ABC'[j]+'. '+esc(o)).join('<br>')}</p></details>`:''};
-const CREDIT=Object.keys(AUD).length?'<p class="credit">🔊 Giọng đọc tiếng Nhật do máy tạo: Supertonic 3, giọng nữ.</p>':'';
+const CREDIT='<p class="credit">© 2026 Thái Trường An. Chỉ dùng cá nhân, không sao chép hay bán lại.</p>'+(!Object.keys(AUD).length?'':'<p class="credit">🔊 Giọng đọc tiếng Nhật do máy tạo: Supertonic 3, giọng nữ.</p>');
 const wchip=(w,i)=>`<button class="w" type="button" data-en="${esc(w[0])}" data-p="${i}"><span class="em" aria-hidden="true">${w[2]||'🔤'}</span><span class="tx"><b lang="ja">${esc(w[0])}</b><i>${esc(JW[w[0]]||"")}</i><small>${esc(w[1])}</small></span></button>`;
 const enw=i=>WORDS[i].length?`<div class="enw"><h4>🎁 Quà tiếng Nhật: ${WORDS[i].length} từ mới</h4><div class="ws">${WORDS[i].map(w=>wchip(w,i)).join('')}</div><p class="wh">Chạm vào từ để nghe đọc tiếng Nhật.</p></div>`:'';
 const N=PAGES.length;
@@ -944,5 +944,11 @@ sync();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-jt]');if(!b)return;const k=b.dataset.jt;V[k]=!V[k];try{localStorage.setItem('ja-'+k,V[k]?'1':'0')}catch(x){}p()})})();
 }
 </script>
+<script>
+/* Đếm lượt xem ẩn danh bằng GoatCounter, không cookie. Không tính lượt của mình: mở trang một lần với #toggle-goatcounter ở cuối địa chỉ. */
+(function(){var u=new URL(location.href);if(u.searchParams.has('fbclid')){u.searchParams.delete('fbclid');history.replaceState(history.state,'',u)}
+window.goatcounter={path:function(p){return p.split('?')[0]}}})();
+</script>
+<script data-goatcounter="https://kyo175vn.goatcounter.com/count" async src="../img/dem.js"></script>
 </body>
 </html>

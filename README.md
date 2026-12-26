@@ -15,3 +15,7 @@ Giọng đọc thu sẵn là giọng do máy tạo:
 ## Nguồn khác
 
 - Thứ tự nét chữ Nhật trong game: KanjiVG, © Ulrich Apel, giấy phép CC BY-SA 3.0.
+
+## Bản quyền
+
+© 2026 Thái Trường An. Mọi người được đọc và chơi miễn phí tại link trên. Không sao chép, đăng lại, sửa đổi hay bán lại nội dung khi chưa được đồng ý. Phần của bên thứ ba (giọng đọc, KanjiVG, dem.js của GoatCounter giấy phép ISC) theo giấy phép riêng của từng phần.

@@ -650,7 +650,7 @@ const WORDS=PAGES.map((p,i)=>(typeof EN!=='undefined'&&EN[i])||p.en||[]);
 const AUD={"n0":[0,99216],"f0_1":[99216,5328],"b0_0":[104544,15408],"w:une trace":[119952,5040],"w:une patte":[124992,4752],"w:disparaître":[129744,5760],"n1":[135504,83376],"f1_2":[218880,5472],"b1_0":[224352,7344],"w:un trésor":[231696,5328],"w:au milieu":[237024,4464],"w:non plus":[241488,4608],"n2":[246096,75312],"f2_0":[321408,3456],"b2_0":[324864,10368],"w:le plus grand":[335232,5616],"w:le plus petit":[340848,5616],"w:entre":[346464,3456],"n3":[349920,129600],"f3_1":[479520,5040],"b3_0":[484560,11808],"b3_1":[496368,5040],"w:un message":[501408,5472],"w:une clé":[506880,4176],"w:une lettre":[511056,4608],"n4":[515664,77040],"f4_2":[592704,5040],"b4_0":[597744,5328],"w:lourd":[603072,3888],"w:une plume":[606960,4896],"w:un piège":[611856,4608],"n5":[616464,109872],"f5_0":[726336,23904],"b5_0":[750240,10944],"w:inconnu":[761184,4752],"w:occupé":[765936,4320],"w:rappeler":[770256,4032],"n6":[774288,95184],"f6_1":[869472,5904],"b6_0":[875376,6912],"w:tout droit":[882288,3888],"w:tourner":[886176,3744],"w:une fontaine":[889920,6048],"n7":[895968,82368],"f7_2":[978336,3600],"b7_0":[981936,12384],"w:la vérité":[994320,5184],"w:casser":[999504,3888],"w:quelqu’un":[1003392,4464],"n8":[1007856,89856],"f8_0":[1097712,7632],"b8_0":[1105344,11376],"b8_1":[1116720,6912],"w:soixante-dix":[1123632,7200],"w:dix fois":[1130832,4032],"w:l’âge":[1134864,4464],"n9":[1139328,82656],"f9_1":[1221984,3744],"b9_0":[1225728,5328],"b9_1":[1231056,8496],"w:partager":[1239552,4752],"w:réussir":[1244304,5616],"w:chacun":[1249920,4032]};const PACK='audio/francais-enquete.mp3';const PACKLEN=1253952;
 const ENS=[];
 const ensBlock=i=>{const e=ENS[i];return e?`<details class="ens"><summary>🇺🇸 Truyện bằng tiếng Anh</summary><p lang="en">${esc(e.s)}</p><p lang="en"><b>${esc(e.q)}</b></p><p lang="en">${e.o.map((o,j)=>'ABC'[j]+'. '+esc(o)).join('<br>')}</p></details>`:''};
-const CREDIT=Object.keys(AUD).length?'<p class="credit">🔊 Giọng đọc tiếng Pháp do máy tạo: Supertonic 3, giọng nữ.</p>':'';
+const CREDIT='<p class="credit">© 2026 Thái Trường An. Chỉ dùng cá nhân, không sao chép hay bán lại.</p>'+(!Object.keys(AUD).length?'':'<p class="credit">🔊 Giọng đọc tiếng Pháp do máy tạo: Supertonic 3, giọng nữ.</p>');
 const wchip=(w,i)=>`<button class="w" type="button" data-en="${esc(w[0])}" data-p="${i}"><span class="em" aria-hidden="true">${w[2]||'🔤'}</span><span class="tx"><b lang="fr">${esc(w[0])}</b><small>${esc(w[1])}</small></span></button>`;
 const enw=i=>WORDS[i].length?`<div class="enw"><h4>🎁 Quà tiếng Pháp: ${WORDS[i].length} từ mới</h4><div class="ws">${WORDS[i].map(w=>wchip(w,i)).join('')}</div><p class="wh">Chạm vào từ để nghe đọc tiếng Pháp.</p></div>`:'';
 const N=PAGES.length;
@@ -926,5 +926,11 @@ if(start>0)requestAnimationFrame(()=>{book.scrollLeft=start*book.clientWidth;syn
 sync();
 }
 </script>
+<script>
+/* Đếm lượt xem ẩn danh bằng GoatCounter, không cookie. Không tính lượt của mình: mở trang một lần với #toggle-goatcounter ở cuối địa chỉ. */
+(function(){var u=new URL(location.href);if(u.searchParams.has('fbclid')){u.searchParams.delete('fbclid');history.replaceState(history.state,'',u)}
+window.goatcounter={path:function(p){return p.split('?')[0]}}})();
+</script>
+<script data-goatcounter="https://kyo175vn.goatcounter.com/count" async src="../img/dem.js"></script>
 </body>
 </html>

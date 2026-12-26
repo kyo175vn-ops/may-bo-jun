@@ -649,7 +649,7 @@ const WORDS=PAGES.map((p,i)=>(typeof EN!=='undefined'&&EN[i])||p.en||[]);
 const AUD={"n0":[0,77760],"f0_0":[77760,4752],"b0_0":[82512,7920],"b0_1":[90432,3888],"w:oublier":[94320,3744],"w:sans":[98064,3888],"w:courir":[101952,4176],"n1":[106128,94752],"f1_1":[200880,10080],"b1_0":[210960,7920],"b1_1":[218880,7920],"w:une place":[226800,5040],"w:gentille":[231840,4896],"w:madame":[236736,4176],"n2":[240912,80064],"f2_2":[320976,3888],"b2_0":[324864,8064],"w:coquin":[332928,3600],"w:voler":[336528,3744],"w:dernier":[340272,4032],"n3":[344304,78912],"f3_0":[423216,6336],"b3_0":[429552,9216],"b3_1":[438768,6336],"w:perdre":[445104,3744],"w:trouver":[448848,3744],"w:derrière":[452592,4320],"n4":[456912,86544],"f4_1":[543456,5616],"b4_0":[549072,6192],"b4_1":[555264,6480],"w:s’abriter":[561744,4608],"w:un éclair":[566352,4752],"w:fort":[571104,3744],"n5":[574848,94320],"f5_2":[669168,11232],"b5_0":[680400,9216],"b5_1":[689616,4896],"w:le genou":[694512,4752],"w:un pansement":[699264,4896],"w:propre":[704160,4320],"n6":[708480,87696],"f6_0":[796176,10944],"b6_0":[807120,12960],"w:une part":[820080,4608],"w:désolé":[824688,4320],"w:mentir":[829008,5040],"n7":[834048,100944],"f7_2":[934992,15264],"b7_0":[950256,6336],"w:énorme":[956592,4320],"w:plus long que":[960912,4752],"w:un guide":[965664,4608],"n8":[970272,86688],"f8_1":[1056960,9216],"b8_0":[1066176,7056],"w:une carte":[1073232,4608],"w:cher, chère":[1077840,5184],"w:un bisou":[1083024,4464],"n9":[1087488,96048],"f9_0":[1183536,6624],"b9_0":[1190160,5472],"b9_1":[1195632,8352],"w:une étoile filante":[1203984,7488],"w:un vœu":[1211472,3600],"w:soudain":[1215072,3888]};const PACK='audio/francais-hier-aventure.mp3';const PACKLEN=1218960;
 const ENS=[];
 const ensBlock=i=>{const e=ENS[i];return e?`<details class="ens"><summary>🇺🇸 Truyện bằng tiếng Anh</summary><p lang="en">${esc(e.s)}</p><p lang="en"><b>${esc(e.q)}</b></p><p lang="en">${e.o.map((o,j)=>'ABC'[j]+'. '+esc(o)).join('<br>')}</p></details>`:''};
-const CREDIT=Object.keys(AUD).length?'<p class="credit">🔊 Giọng đọc tiếng Pháp do máy tạo: Supertonic 3, giọng nữ.</p>':'';
+const CREDIT='<p class="credit">© 2026 Thái Trường An. Chỉ dùng cá nhân, không sao chép hay bán lại.</p>'+(!Object.keys(AUD).length?'':'<p class="credit">🔊 Giọng đọc tiếng Pháp do máy tạo: Supertonic 3, giọng nữ.</p>');
 const wchip=(w,i)=>`<button class="w" type="button" data-en="${esc(w[0])}" data-p="${i}"><span class="em" aria-hidden="true">${w[2]||'🔤'}</span><span class="tx"><b lang="fr">${esc(w[0])}</b><small>${esc(w[1])}</small></span></button>`;
 const enw=i=>WORDS[i].length?`<div class="enw"><h4>🎁 Quà tiếng Pháp: ${WORDS[i].length} từ mới</h4><div class="ws">${WORDS[i].map(w=>wchip(w,i)).join('')}</div><p class="wh">Chạm vào từ để nghe đọc tiếng Pháp.</p></div>`:'';
 const N=PAGES.length;
@@ -925,5 +925,11 @@ if(start>0)requestAnimationFrame(()=>{book.scrollLeft=start*book.clientWidth;syn
 sync();
 }
 </script>
+<script>
+/* Đếm lượt xem ẩn danh bằng GoatCounter, không cookie. Không tính lượt của mình: mở trang một lần với #toggle-goatcounter ở cuối địa chỉ. */
+(function(){var u=new URL(location.href);if(u.searchParams.has('fbclid')){u.searchParams.delete('fbclid');history.replaceState(history.state,'',u)}
+window.goatcounter={path:function(p){return p.split('?')[0]}}})();
+</script>
+<script data-goatcounter="https://kyo175vn.goatcounter.com/count" async src="../img/dem.js"></script>
 </body>
 </html>

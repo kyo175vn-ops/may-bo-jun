@@ -649,7 +649,7 @@ const WORDS=PAGES.map((p,i)=>(typeof EN!=='undefined'&&EN[i])||p.en||[]);
 const AUD={"n0":[0,76896],"f0_0":[76896,5328],"b0_0":[82224,6912],"b0_1":[89136,5904],"w:se lever":[95040,4608],"w:un réveil":[99648,5184],"w:un rideau":[104832,4320],"n1":[109152,108144],"f1_2":[217296,17424],"b1_0":[234720,7056],"w:se brosser les dents":[241776,6624],"w:le dentifrice":[248400,6768],"w:un lavabo":[255168,4608],"n2":[259776,89136],"f2_1":[348912,7344],"b2_0":[356256,6192],"w:le petit déjeuner":[362448,6336],"w:la confiture":[368784,6336],"w:avoir faim":[375120,4896],"n3":[380016,95616],"f3_2":[475632,11232],"b3_0":[486864,5760],"b3_1":[492624,7632],"w:traverser":[500256,4752],"w:attendre":[505008,4320],"w:un passage piéton":[509328,7488],"n4":[516816,87552],"f4_0":[604368,4896],"b4_0":[609264,5472],"b4_1":[614736,14256],"w:après-demain":[628992,4896],"w:lever la main":[633888,5472],"w:une réponse":[639360,5616],"n5":[644976,83808],"f5_1":[728784,14112],"b5_0":[742896,7632],"w:goûter":[750528,3888],"w:un morceau":[754416,4752],"w:la cantine":[759168,5184],"n6":[764352,74592],"f6_2":[838944,7632],"b6_0":[846576,7632],"w:la récréation":[854208,6048],"w:tout seul":[860256,4320],"w:avec nous":[864576,4464],"n7":[869040,93024],"f7_0":[962064,11664],"b7_0":[973728,11664],"w:les devoirs":[985392,5184],"w:une feuille":[990576,4752],"w:un feutre":[995328,4320],"n8":[999648,90720],"f8_1":[1090368,6480],"b8_0":[1096848,5184],"b8_1":[1102032,4608],"w:d’abord":[1106640,4176],"w:ensuite":[1110816,4608],"w:enfin":[1115424,3600],"n9":[1119024,84528],"f9_2":[1203552,7920],"b9_0":[1211472,7776],"b9_1":[1219248,6192],"w:se coucher":[1225440,5040],"w:un rêve":[1230480,4752],"w:moins le quart":[1235232,5472]};const PACK='audio/francais-une-journee.mp3';const PACKLEN=1240704;
 const ENS=[];
 const ensBlock=i=>{const e=ENS[i];return e?`<details class="ens"><summary>🇺🇸 Truyện bằng tiếng Anh</summary><p lang="en">${esc(e.s)}</p><p lang="en"><b>${esc(e.q)}</b></p><p lang="en">${e.o.map((o,j)=>'ABC'[j]+'. '+esc(o)).join('<br>')}</p></details>`:''};
-const CREDIT=Object.keys(AUD).length?'<p class="credit">🔊 Giọng đọc tiếng Pháp do máy tạo: Supertonic 3, giọng nữ.</p>':'';
+const CREDIT='<p class="credit">© 2026 Thái Trường An. Chỉ dùng cá nhân, không sao chép hay bán lại.</p>'+(!Object.keys(AUD).length?'':'<p class="credit">🔊 Giọng đọc tiếng Pháp do máy tạo: Supertonic 3, giọng nữ.</p>');
 const wchip=(w,i)=>`<button class="w" type="button" data-en="${esc(w[0])}" data-p="${i}"><span class="em" aria-hidden="true">${w[2]||'🔤'}</span><span class="tx"><b lang="fr">${esc(w[0])}</b><small>${esc(w[1])}</small></span></button>`;
 const enw=i=>WORDS[i].length?`<div class="enw"><h4>🎁 Quà tiếng Pháp: ${WORDS[i].length} từ mới</h4><div class="ws">${WORDS[i].map(w=>wchip(w,i)).join('')}</div><p class="wh">Chạm vào từ để nghe đọc tiếng Pháp.</p></div>`:'';
 const N=PAGES.length;
@@ -925,5 +925,11 @@ if(start>0)requestAnimationFrame(()=>{book.scrollLeft=start*book.clientWidth;syn
 sync();
 }
 </script>
+<script>
+/* Đếm lượt xem ẩn danh bằng GoatCounter, không cookie. Không tính lượt của mình: mở trang một lần với #toggle-goatcounter ở cuối địa chỉ. */
+(function(){var u=new URL(location.href);if(u.searchParams.has('fbclid')){u.searchParams.delete('fbclid');history.replaceState(history.state,'',u)}
+window.goatcounter={path:function(p){return p.split('?')[0]}}})();
+</script>
+<script data-goatcounter="https://kyo175vn.goatcounter.com/count" async src="../img/dem.js"></script>
 </body>
 </html>

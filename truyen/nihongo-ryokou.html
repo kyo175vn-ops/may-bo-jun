@@ -665,7 +665,7 @@ const WORDS=PAGES.map((p,i)=>(typeof EN!=='undefined'&&EN[i])||p.en||[]);
 const AUD={"n0":[0,95760],"f0_0":[95760,6480],"b0_0":[102240,6480],"b0_1":[108720,6048],"w:ひこうき":[114768,4608],"w:にほん":[119376,4032],"w:なつやすみ":[123408,5472],"n1":[128880,69840],"f1_1":[198720,6192],"b1_0":[204912,4752],"w:くつ":[209664,3312],"w:ぬぎます":[212976,5184],"w:げんかん":[218160,4464],"n2":[222624,93312],"f2_2":[315936,9360],"b2_0":[325296,4752],"b2_1":[330048,5040],"w:でんしゃ":[335088,3600],"w:しずか":[338688,4464],"w:こえ":[343152,3168],"n3":[346320,88416],"f3_0":[434736,7056],"b3_0":[441792,4752],"b3_1":[446544,4896],"w:すし":[451440,3600],"w:えん":[455040,3600],"w:いくら":[458640,3744],"n4":[462384,91296],"f4_1":[553680,7920],"b4_0":[561600,6768],"b4_1":[568368,4176],"w:ふじさん":[572544,4896],"w:ゆき":[577440,3744],"w:たかい":[581184,3600],"n5":[584784,70272],"f5_2":[655056,4752],"b5_0":[659808,5328],"w:き":[665136,3312],"w:もり":[668448,3456],"w:かんじ":[671904,4608],"n6":[676512,96048],"f6_1":[772560,13824],"b6_0":[786384,7776],"w:まいご":[794160,4320],"w:こうばん":[798480,4176],"w:たすけて":[802656,4464],"n7":[807120,83664],"f7_0":[890784,11952],"b7_0":[902736,7488],"b7_1":[910224,7056],"w:ごみ":[917280,3744],"w:ふくろ":[921024,3888],"w:こうえん":[924912,4320],"n8":[929232,75888],"f8_2":[1005120,4896],"b8_0":[1010016,4896],"b8_1":[1014912,3888],"w:じゃんけん":[1018800,4896],"w:かみ":[1023696,3456],"w:かちます":[1027152,4464],"n9":[1031616,89568],"f9_1":[1121184,6480],"b9_0":[1127664,4608],"b9_1":[1132272,5616],"w:また":[1137888,3888],"w:てがみ":[1141776,4032],"w:りょこう":[1145808,4320]};const PACK='audio/nihongo-ryokou.mp3';const PACKLEN=1150128;
 const ENS=[];
 const ensBlock=i=>{const e=ENS[i];return e?`<details class="ens"><summary>🇺🇸 Truyện bằng tiếng Anh</summary><p lang="en">${esc(e.s)}</p><p lang="en"><b>${esc(e.q)}</b></p><p lang="en">${e.o.map((o,j)=>'ABC'[j]+'. '+esc(o)).join('<br>')}</p></details>`:''};
-const CREDIT=Object.keys(AUD).length?'<p class="credit">🔊 Giọng đọc tiếng Nhật do máy tạo: Supertonic 3, giọng nữ.</p>':'';
+const CREDIT='<p class="credit">© 2026 Thái Trường An. Chỉ dùng cá nhân, không sao chép hay bán lại.</p>'+(!Object.keys(AUD).length?'':'<p class="credit">🔊 Giọng đọc tiếng Nhật do máy tạo: Supertonic 3, giọng nữ.</p>');
 const wchip=(w,i)=>`<button class="w" type="button" data-en="${esc(w[0])}" data-p="${i}"><span class="em" aria-hidden="true">${w[2]||'🔤'}</span><span class="tx"><b lang="ja">${esc(w[0])}</b><i>${esc(JW[w[0]]||"")}</i><small>${esc(w[1])}</small></span></button>`;
 const enw=i=>WORDS[i].length?`<div class="enw"><h4>🎁 Quà tiếng Nhật: ${WORDS[i].length} từ mới</h4><div class="ws">${WORDS[i].map(w=>wchip(w,i)).join('')}</div><p class="wh">Chạm vào từ để nghe đọc tiếng Nhật.</p></div>`:'';
 const N=PAGES.length;
@@ -945,5 +945,11 @@ sync();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-jt]');if(!b)return;const k=b.dataset.jt;V[k]=!V[k];try{localStorage.setItem('ja-'+k,V[k]?'1':'0')}catch(x){}p()})})();
 }
 </script>
+<script>
+/* Đếm lượt xem ẩn danh bằng GoatCounter, không cookie. Không tính lượt của mình: mở trang một lần với #toggle-goatcounter ở cuối địa chỉ. */
+(function(){var u=new URL(location.href);if(u.searchParams.has('fbclid')){u.searchParams.delete('fbclid');history.replaceState(history.state,'',u)}
+window.goatcounter={path:function(p){return p.split('?')[0]}}})();
+</script>
+<script data-goatcounter="https://kyo175vn.goatcounter.com/count" async src="../img/dem.js"></script>
 </body>
 </html>

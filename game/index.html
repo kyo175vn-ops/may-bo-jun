@@ -7211,5 +7211,18 @@ footer{padding-bottom:92px!important}
 @media print{#mbj{display:none}}
 </style>
 <nav id="mbj" aria-label="Truyện và Game"><a href="../truyen/">📖 Truyện</a><a href="../game/" aria-current="page">🎮 Game</a></nav>
+<script>
+/* Đếm lượt xem ẩn danh bằng GoatCounter, không cookie. Không tính lượt của mình: mở trang một lần với #toggle-goatcounter ở cuối địa chỉ. */
+(function(){var u=new URL(location.href);if(u.searchParams.has('fbclid')){u.searchParams.delete('fbclid');history.replaceState(history.state,'',u)}
+window.goatcounter={path:function(p){return p.split('?')[0]}}})();
+</script>
+<script data-goatcounter="https://kyo175vn.goatcounter.com/count" async src="../img/dem.js"></script>
+<style>.foot{flex-wrap:wrap}.foot:after{content:"© 2026 Thái Trường An. Chỉ dùng cá nhân, không sao chép hay bán lại.";flex:1 1 100%;font-size:14px;opacity:.85}.foot #gop-y{text-decoration:none}</style>
+<script>
+/* Đếm trò được mở: tro-<mã trò> */
+(function(){var c='';function d(){var g=byId[location.hash.slice(1)];if(!g){c='';return}if(g.id===c)return;c=g.id;
+(function gui(n){if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'tro-'+g.id,title:'Trò: '+g.title,event:true});else if(n)setTimeout(function(){gui(n-1)},500)})(20)}
+addEventListener('hashchange',d);d()})();
+</script>
 </body>
 </html>
