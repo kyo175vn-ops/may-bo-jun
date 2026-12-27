@@ -155,6 +155,7 @@ button{font-family:inherit}
 details.parent summary{font:800 16px/1.3 "Baloo 2",system-ui,sans-serif;cursor:pointer}
 details.parent[open] summary{margin-bottom:6px}
 </style>
+<style>.say.cho{animation:saycho 1s ease-in-out infinite}@keyframes saycho{50%{transform:scale(1.08);background:#ffd23f}}@media(prefers-reduced-motion:reduce){.say.cho{animation:none;background:#ffd23f}}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -650,7 +651,7 @@ const cover=`<section class="pg" id="bia"><article class="sheet"><div class="bod
 <button class="btn" type="button" data-go="1">Mở trang 1 ›</button></div></div></article></section>`;
 const pages=PAGES.map((p,i)=>`<section class="pg" id="trang-${i+1}" data-i="${i}"><article class="sheet"><header class="ph"><span class="no">${i+1}</span><h2>${esc(p.title)}</h2></header>
 <div class="body"><figure class="scene">${svg(p.scene,p.title)}${p.bubbles.map((b,k)=>bub(b,k,i)).join('')}</figure>
-<div class="quiz"><button class="say" type="button" data-say="${i}"><span aria-hidden="true">🔊</span> Nghe kể</button>${AUD['e'+i]?`<button class="say" type="button" data-sayen="${i}"><span aria-hidden="true">🇺🇸</span> Nghe tiếng Anh</button>`:''}<p class="story">${esc(p.story)}</p>${ensBlock(i)}<h3 class="q">${esc(p.q||'Bạn sẽ làm gì?')}</h3>
+<div class="quiz"><button class="say" type="button" data-say="${i}"><span aria-hidden="true">🔊</span> Nghe lại</button>${AUD['e'+i]?`<button class="say" type="button" data-sayen="${i}"><span aria-hidden="true">🇺🇸</span> Nghe tiếng Anh</button>`:''}<p class="story">${esc(p.story)}</p>${ensBlock(i)}<h3 class="q">${esc(p.q||'Bạn sẽ làm gì?')}</h3>
 ${p.opts.map((o,j)=>`<button class="opt" type="button" data-p="${i}" data-o="${j}"><span class="k">${'ABC'[j]}</span><span>${esc(o[0])}</span></button>`).join('')}
 <p class="fb" aria-live="polite"></p><div class="lesson" hidden><h3>⭐ ${esc(p.lt||'Bài học')}${(AUD['l'+i]||'speechSynthesis' in window)?`<button class="lsay" type="button" data-i="${i}" aria-label="Nghe bài học">🔊</button>`:''}</h3><ul>${p.lesson.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>${enw(i)}</div></div></div></article></section>`).join('');
 const NW=WORDS.reduce((a,w)=>a+w.length,0);
@@ -798,8 +799,8 @@ const voiceFor=lang=>{const L=lang.toLowerCase();return VO.find(v=>(v.lang||'').
 const HAS_AUD=Object.keys(AUD).length>0;
 if(HAS_AUD)document.documentElement.classList.add('has-aud');
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-const au=new Audio();au.preload='auto';
-let auQ=[],auTok=0,unlocked=false,fbTimer=0;
+const au=window.MBJ_AU||new Audio();au.preload='auto';
+let auQ=[],auTok=0,unlocked=false,fbTimer=0,docT=0;
 /* all clips of the book sit back to back in one mp3 (PACK); AUD gives each clip's [byte offset, length] */
 let pack=null,packP=null,base=0;const clipU={};
 /* a host may put a tag in front of the file (e.g. content credentials), so the clips start at
@@ -825,7 +826,7 @@ function unlock(){
 }
 ['pointerdown','touchend','keydown'].forEach(t=>document.addEventListener(t,unlock,{capture:true,passive:true}));
 function hush(){
-  clearTimeout(fbTimer);auQ=[];auTok++;try{au.pause()}catch(e){}
+  clearTimeout(fbTimer);clearTimeout(docT);auQ=[];auTok++;try{au.pause()}catch(e){}
   if(speakBtn){speakBtn.classList.remove('on');speakBtn=null}
   if(TTS)try{speechSynthesis.cancel()}catch(e){}
 }
@@ -900,9 +901,26 @@ book.addEventListener('click',ev=>{
 
 /* ---------- paging ---------- */
 let cur=0;
+/* mở trang nào thì tự đọc câu hỏi trang đó; tắt loa thì thôi */
+let docCho=false,daCham=!!window.MBJ_CHAM;
+const nutDoc=()=>{const p=cur>0&&PAGES[cur-1]&&all[cur];return p?p.querySelector('.say[data-sayen]')||p.querySelector('.say'):null};
+const boCho=()=>{docCho=false;book.querySelectorAll('.say.cho').forEach(x=>x.classList.remove('cho'))};
+function docNgay(){const b=nutDoc();if(!b||!sound||speakBtn||document.hidden)return;
+  if(b.dataset.sayen==null&&!AUD['n'+b.dataset.say]&&VO.length&&!document.documentElement.classList.contains('tts-vi'))return;
+  b.click()}
+function tuDoc(){clearTimeout(docT);boCho();const b=nutDoc();if(!b||!sound)return;
+  docT=setTimeout(()=>{docNgay();if(daCham)return;
+    /* chưa chạm lần nào: máy có thể chặn tiếng, nếu im thì chờ chạm */
+    docT=setTimeout(()=>{if(auQ.length||!au.paused||TTS&&speechSynthesis.speaking)return;hush();docCho=true;b.classList.add('cho')},900)},450)}
+document.addEventListener('click',ev=>{if(!ev.isTrusted)return;
+  if(!daCham){daCham=true;if(TTS&&!speechSynthesis.speaking)try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+  if(docCho){boCho();if(!ev.target.closest('button,a,.b[data-k],.opt,[data-go]'))docNgay()}
+},true);
+document.addEventListener('keydown',ev=>{if(ev.isTrusted)daCham=true},true);
+sndB.addEventListener('click',()=>{if(sound)tuDoc();else{hush();boCho()}});
 const go=i=>{i=Math.max(0,Math.min(TOTAL-1,i));book.scrollTo({left:i*book.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 function sync(){
-  const was=cur;cur=Math.round(book.scrollLeft/Math.max(1,book.clientWidth));if(was!==cur)hush();fit();
+  const was=cur;cur=Math.round(book.scrollLeft/Math.max(1,book.clientWidth));if(was!==cur){hush();tuDoc()}fit();
   document.getElementById('prev').disabled=cur===0;
   document.getElementById('next').disabled=cur===TOTAL-1;
   document.getElementById('where').textContent=cur===0?'Bìa':cur===TOTAL-1?'Giấy khen':`Trang ${cur}/${N}`;
@@ -915,10 +933,10 @@ let tick;book.addEventListener('scroll',()=>{cancelAnimationFrame(tick);tick=req
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-go]');if(t)go(+t.dataset.go)});
 document.getElementById('prev').addEventListener('click',()=>go(cur-1));
 document.getElementById('next').addEventListener('click',()=>go(cur+1));
-document.getElementById('again').addEventListener('click',()=>{st={solved:[],wrong:{}};save();PAGES.forEach((_,i)=>{paint(i);all[i+1].querySelector('.fb').textContent=''});tally();go(0)});
+document.getElementById('again').addEventListener('click',()=>{st={solved:[],wrong:{}};save();PAGES.forEach((_,i)=>{paint(i);all[i+1].querySelector('.fb').textContent=''});tally();go(1)});
 document.addEventListener('keydown',ev=>{if(ev.target.closest('input,textarea'))return;if(ev.key==='ArrowRight'){ev.preventDefault();go(cur+1)}if(ev.key==='ArrowLeft'){ev.preventDefault();go(cur-1)}});
 new ResizeObserver(()=>book.scrollLeft=cur*book.clientWidth).observe(book);
-const h=location.hash.slice(1),start=all.findIndex(s=>s.id===h);
+const h=location.hash.slice(1),start=h?all.findIndex(s=>s.id===h):1;
 if(start>0)requestAnimationFrame(()=>{book.scrollLeft=start*book.clientWidth;sync()});
 sync();
 }

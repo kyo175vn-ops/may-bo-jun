@@ -60,7 +60,7 @@ G.TET={mai,dao,canh,lixi,chung,longden,de,aodai};if(typeof module!=='undefined')
   var chuc=['Chúc bé hay ăn chóng lớn!','Chúc bé học giỏi, chơi vui!','Chúc cả nhà mạnh khỏe!','Chúc bé luôn cười tươi!','Chúc bé thêm bạn, thêm vui!'],truoc=-1,h=0;
   var d=D.createElement('dialog');d.id='boc';d.setAttribute('aria-label','Bốc lì xì');D.body.appendChild(d);
   function boc(){
-    var i;do{i=Math.floor(Math.random()*ds.length)}while(i===truoc);truoc=i;var x=ds[i].cloneNode(true);x.removeAttribute('style');
+    var i;do{i=Math.floor(Math.random()*ds.length)}while(i===truoc||!ds[i].offsetParent);truoc=i;var x=ds[i].cloneNode(true);x.removeAttribute('style');
     d.innerHTML='<div class="boc lac"><div class="bao"><div class="trong"></div><div class="nap"></div><div class="than"><svg viewBox="-24 -24 48 48" aria-hidden="true">'+T.mai(0,2,1)+'</svg></div></div><p role="status"></p><div class="hai"><a class="btn">Đọc ngay</a><button class="btn nhat" type="button">Bốc lại</button></div></div>';
     var k=d.firstChild;k.querySelector('.bao').insertBefore(x,k.querySelector('.nap'));k.querySelector('.hai a').href=x.href;
     k.querySelector('button').onclick=boc;
