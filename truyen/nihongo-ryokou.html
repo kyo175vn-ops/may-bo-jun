@@ -178,8 +178,11 @@ details.parent[open] summary{margin-bottom:6px}
 .dien .scene::before,.dien .scene::after{height:6%}
 .scene>svg{transition:transform 1.1s ease}
 .dien .scene .b{opacity:0;transform:scale(.4)}.dien .scene .b.hien{opacity:1;transform:none;transition:opacity .2s,transform .35s cubic-bezier(.3,1.7,.5,1)}
-.dien :is(.q,.opt,.fb,.ens){visibility:hidden}
-.hoi .q,.hoi .opt{animation:hienra .4s backwards}.hoi .opt:nth-of-type(2){animation-delay:.12s}.hoi .opt:nth-of-type(3){animation-delay:.24s}
+/* kin: chưa kể xong thì không thấy câu hỏi và đáp án; cho: đang đọc từng câu, đọc tới đâu hiện tới đó, đọc hết mới bấm được */
+.kin :is(.q,.opt,.fb,.ens,.lesson),.cho .opt:not(.ra),.cho .ens{visibility:hidden}.cho .opt{pointer-events:none}.cho .opt.ra{animation:hienra .4s backwards}
+.bam{position:absolute;inset:0;z-index:4;display:grid;place-items:center;border:0;margin:0;padding:0;background:rgba(43,34,48,.35);cursor:pointer}
+.bam span{display:grid;place-items:center;width:92px;height:92px;padding-left:8px;border:4px solid #4a3542;border-radius:50%;background:#ffd23f;color:#4a3542;font-size:42px;line-height:1;box-shadow:0 6px 0 #4a3542}
+.hoi .q{animation:hienra .4s backwards}
 @keyframes hienra{0%{opacity:0;translate:0 18px}}
 .opt.doc{outline:4px solid #ffb020;outline-offset:1px}
 .vao .nv{animation:nvvao .8s cubic-bezier(.2,.9,.3,1.15) backwards}@keyframes nvvao{0%{translate:var(--vx) 0}}
@@ -189,7 +192,7 @@ details.parent[open] summary{margin-bottom:6px}
 #next.sang{position:relative;overflow:hidden;isolation:isolate}#next.sang::before{content:"";position:absolute;inset:0;z-index:-1;background:#5fd3b0;transform-origin:0 50%;animation:sang 3.6s linear forwards}@keyframes sang{0%{transform:scaleX(0)}}
 #next.cho-chon{opacity:.55}
 .dots .dot:first-child{display:none}.dots{gap:0}
-@media(prefers-reduced-motion:reduce){.hoi .q,.hoi .opt,.nv,.vao .nv,.nv.noi,.vui .nv,.lac .scene{animation:none!important}.scene>svg,.scene::before,.scene::after{transition:none}}
+@media(prefers-reduced-motion:reduce){.hoi .q,.cho .opt.ra,.nv,.vao .nv,.nv.noi,.vui .nv,.lac .scene{animation:none!important}.scene>svg,.scene::before,.scene::after{transition:none}}
 </style>
 </head>
 <body>
@@ -721,10 +724,10 @@ let st={solved:[],wrong:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.solved))st={solved:s.solved,wrong:s.wrong||{}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 function paint(i,anim){
-  const sec=all[i+1],p=PAGES[i],solved=st.solved.includes(i),wrong=st.wrong[i]||[];
-  sec.querySelectorAll('.opt').forEach(b=>{const j=+b.dataset.o;b.classList.toggle('ok',solved&&j===p.ok);b.classList.toggle('no',wrong.includes(j));b.disabled=solved||wrong.includes(j)});
+  const sec=all[i+1],p=PAGES[i],solved=st.solved.includes(i),wrong=st.wrong[i]||[],xong=solved&&!sec.classList.contains('lai');
+  sec.querySelectorAll('.opt').forEach(b=>{const j=+b.dataset.o;b.classList.toggle('ok',xong&&j===p.ok);b.classList.toggle('no',wrong.includes(j));b.disabled=xong||wrong.includes(j)});
   const fb=sec.querySelector('.fb'),ls=sec.querySelector('.lesson');
-  ls.hidden=!solved;if(solved&&anim)ls.classList.add('pop');
+  ls.hidden=!xong;if(xong&&anim)ls.classList.add('pop');
   const sk=book.querySelector(`.stk[data-k="${i}"]`);if(sk)sk.classList.toggle('got',solved);
   book.querySelectorAll(`.wbook .w[data-p="${i}"]`).forEach(w=>{w.classList.toggle('got',solved);w.disabled=!solved});
   return {fb};
@@ -931,7 +934,7 @@ book.addEventListener('keydown',ev=>{
 book.addEventListener('click',ev=>{
   const b=ev.target.closest('.opt');if(!b)return;
   const i=+b.dataset.p,j=+b.dataset.o,p=PAGES[i],fresh=j===p.ok&&!st.solved.includes(i);
-  if(j===p.ok){if(!st.solved.includes(i))st.solved.push(i)}else{st.wrong[i]=[...new Set([...(st.wrong[i]||[]),j])]}
+  if(j===p.ok){all[i+1].classList.remove('lai');if(!st.solved.includes(i))st.solved.push(i)}else{st.wrong[i]=[...new Set([...(st.wrong[i]||[]),j])]}
   save();const {fb}=paint(i,j===p.ok);fb.textContent=p.opts[j][1];fb.className='fb '+(j===p.ok?'good':'bad');tally();
   if(j===p.ok)celebrate(b,fresh);else wobble(b);
   voiceFb(i,j,p.ok);
@@ -942,20 +945,26 @@ let cur=0;
 /* cảnh có người bị nạn nặng thì không cho nhân vật cười */
 const KHONG_VUI=[];
 /* ---------- clip ---------- */
-let clipT=0,auXong=null;
+let clipT=0,auXong=null,dangKe=false;
 const ngu=ms=>new Promise(r=>setTimeout(r,ms));
 /* đọc một câu, xong mới chạy tiếp; tắt loa hoặc máy không có giọng thì chờ đủ thời gian để tự đọc chữ */
 function noi(keys,text,lang='vi-VN'){
-  const ids=(keys||[]).map(k=>AUD[k]).filter(Boolean),lau=Math.min(9000,900+String(text||'').length*55);
+  const ids=(keys||[]).map(k=>AUD[k]).filter(Boolean),dai=String(text||'').length,lau=sound?Math.min(9000,900+dai*55):Math.min(3500,500+dai*32);
   return new Promise(r=>{
     let xong=false;const x=()=>{if(!xong){xong=true;clearTimeout(h);r()}};let h=0;
     if(sound&&ids.length&&ids.length===keys.length){auXong=x;auQ=ids;unlocked=true;h=setTimeout(x,90000);auNext(auTok);return}
-    if(sound&&TTS&&lang==='vi-VN'&&(!VO.length||document.documentElement.classList.contains('tts-vi')))try{
-      const u=new SpeechSynthesisUtterance(text);window.__u=u;u.lang=lang;u.rate=.95;const v=voiceFor(lang);if(v)u.voice=v;
+    if(sound&&TTS&&(lang==='en-US'||lang==='vi-VN')&&(!VO.length||lang==='en-US'||document.documentElement.classList.contains('tts-vi')))try{
+      const u=new SpeechSynthesisUtterance(text);window.__u=u;u.lang=lang;u.rate=.95;const v=lang==='en-US'?giongAnh():voiceFor(lang);if(v)u.voice=v;
       let chay=false;u.onstart=()=>{chay=true};u.onend=x;u.onerror=()=>{if(!xong){clearTimeout(h);h=setTimeout(x,lau)}};
       speechSynthesis.speak(u);h=setTimeout(x,lau*2+4000);setTimeout(()=>{if(!chay&&!xong&&!speechSynthesis.speaking){clearTimeout(h);h=setTimeout(x,lau)}},1200);return;
     }catch(e){}
     h=setTimeout(x,lau)})}
+/* A, B, C đọc bằng giọng Mỹ của máy; máy không có giọng Anh thì ghi theo âm Việt */
+const giongAnh=()=>{const e=VO.filter(v=>/^en[-_]us/i.test(v.lang||''));return e.find(v=>/samantha|google us|aria|jenny|zira/i.test(v.name))||e.find(v=>v.default)||null};
+async function docChon(j,t,chu){
+  if(!sound)await noi(null,chu);
+  else if(!VO.length||VO.some(v=>/^en/i.test(v.lang||''))){await noi(null,'ABC'[j],'en-US');if(t!==clipT)return;await noi(null,chu)}
+  else await noi(null,['Ây','Bi','Xi'][j]+'. '+chu)}
 const canhCua=sec=>sec&&sec.querySelector('.scene');
 /* nhân vật là nhóm có bóng đổ dưới chân */
 const nvCua=sec=>{const f=canhCua(sec);if(!f)return[];const n=[...f.querySelectorAll('svg g')].filter(g=>{const c=g.firstElementChild;return c&&c.tagName==='ellipse'&&c.getAttribute('fill')==='rgba(74,53,66,.16)'});
@@ -963,8 +972,9 @@ const nvCua=sec=>{const f=canhCua(sec);if(!f)return[];const n=[...f.querySelecto
 function aiNoi(b,ns){const r=b.getBoundingClientRect(),x=b.classList.contains('r')?r.right-20:b.classList.contains('c')?(r.left+r.right)/2:r.left+20;let t=null,d=1e9;
   if(!b.classList.contains('n'))ns.forEach(n=>{const q=n.getBoundingClientRect(),k=Math.abs((q.left+q.right)/2-x);if(k<d){d=k;t=n}});return t}
 /* dừng clip và hiện đủ mọi thứ */
-function dungClip(){clipT++;auXong=null;nextB.classList.remove('sang');
-  book.querySelectorAll('.dien,.vao,.hoi').forEach(s=>s.classList.remove('dien','vao','hoi'));
+function dungClip(){clipT++;dangKe=false;auXong=null;nextB.classList.remove('sang');
+  book.querySelectorAll('.dien,.vao,.hoi').forEach(s=>s.classList.remove('dien','vao','hoi'));book.querySelectorAll('.bam').forEach(x=>x.remove());
+  book.querySelectorAll('.pg.cho').forEach(s=>{s.classList.remove('cho');s.classList.add('kin')});
   book.querySelectorAll('.nv.noi,.opt.doc').forEach(s=>s.classList.remove('noi','doc'));
   book.querySelectorAll('.scene>svg').forEach(s=>s.style.transform='')}
 /* điện thoại: đưa tranh lên đầu màn hình */
@@ -972,15 +982,18 @@ function lenTranh(sec){book.scrollTop=0;fit();const y=sec.getBoundingClientRect(
 const nextB=document.getElementById('next');
 function khoaTiep(){const i=cur-1;nextB.classList.toggle('cho-chon',!!PAGES[i]&&!st.solved.includes(i))}
 async function hoiTiep(i,t){
-  const sec=all[i+1],p=PAGES[i];sec.classList.remove('dien','vao');sec.classList.add('hoi');fit();
-  if(AUD['e'+i]||AUD['n'+i])return;
-  await noi(null,p.q||'Bạn sẽ làm gì?');
-  const os=[...sec.querySelectorAll('.opt')];
-  for(let j=0;j<os.length;j++){if(t!==clipT)return;os[j].classList.add('doc');await noi(null,'ABC'[j]+'. '+p.opts[j][0]);if(t!==clipT)return;os[j].classList.remove('doc')}
+  const sec=all[i+1],p=PAGES[i],os=[...sec.querySelectorAll('.opt')];os.forEach(o=>o.classList.remove('ra'));
+  sec.classList.remove('dien','vao','kin');sec.classList.add('hoi');fit();
+  if(AUD['e'+i]||AUD['n'+i]){dangKe=false;return}
+  sec.classList.add('cho');await noi(null,p.q||'Bạn sẽ làm gì?');
+  for(let j=0;j<os.length;j++){if(t!==clipT)return;os[j].classList.add('ra','doc');await docChon(j,t,p.opts[j][0]);if(t!==clipT)return;os[j].classList.remove('doc')}
+  sec.classList.remove('cho');dangKe=false;
 }
+/* xem lại trang nào thì trang đó như mới: chưa hiện đáp án, sao vẫn giữ */
+function nhuMoi(i){const sec=all[i+1];sec.classList.add('lai');st.wrong[i]=[];paint(i);const f=sec.querySelector('.fb');f.textContent='';f.className='fb';if(st.solved.includes(i))canhVui(i,false)}
 async function chayClip(){
   const i=cur-1,sec=all[cur],p=PAGES[i];if(!p||document.hidden)return;
-  hush();const t=clipT,f=canhCua(sec),ns=nvCua(sec),bs=[...f.querySelectorAll('.b')],hinh=f.querySelector('svg');
+  hush();dangKe=true;nhuMoi(i);sec.classList.add('kin');const t=clipT,f=canhCua(sec),ns=nvCua(sec),bs=[...f.querySelectorAll('.b')],hinh=f.querySelector('svg');
   lenTranh(sec);
   if(!RM.matches)sec.classList.add('dien','vao');
   await ngu(650);if(t!==clipT)return;
@@ -993,7 +1006,8 @@ async function chayClip(){
     if(lien)await ngu(1500);else await noi(null,b.textContent);
     if(n)n.classList.remove('noi');if(t!==clipT)return;
   }
-  hinh.style.transform='';bs.forEach(b=>b.classList.remove('hien'));
+  hinh.style.transform='';bs.forEach(b=>b.classList.remove('hien'));sec.classList.remove('dien');
+  if(lien)await ke;if(t!==clipT)return;
   await hoiTiep(i,t);
 }
 /* chọn đúng: nhân vật vui lên, nghe bài học, rồi tự sang cảnh sau (chạm hoặc cuộn thì ở lại) */
@@ -1012,17 +1026,26 @@ async function sauChon(i,j,ok){
   nextB.classList.remove('sang');go(cur+1);
 }
 ['wheel','touchmove'].forEach(k=>addEventListener(k,()=>{if(nextB.classList.contains('sang')){clipT++;nextB.classList.remove('sang')}},{passive:true}));
-book.addEventListener('click',ev=>{ /* chạm vào tranh lúc đang diễn: tới câu hỏi luôn */
-  const sec=ev.target.closest('.pg');if(!sec||!sec.classList.contains('dien')||!ev.target.closest('.scene'))return;
-  ev.stopImmediatePropagation();const i=cur-1;hush();hoiTiep(i,clipT);
+book.addEventListener('click',ev=>{ /* đang kể thì chưa chọn được; tập đã làm xong thì chạm tranh để tới câu hỏi luôn */
+  const sec=ev.target.closest('.pg');if(!sec||!PAGES[cur-1]||sec!==all[cur])return;const kin=sec.classList.contains('kin');
+  if(ev.target.closest('.opt')&&(kin||sec.classList.contains('cho'))){ev.stopImmediatePropagation();return}
+  if(!kin||!dangKe||!ev.target.closest('.scene'))return;
+  ev.stopImmediatePropagation();const i=cur-1;if(st.solved.includes(i)){hush();dangKe=true;hoiTiep(i,clipT)}
 },true);
+/* lỡ dừng giữa chừng (tắt loa, bấm nút khác, đổi ứng dụng) mà chưa hiện đáp án thì kể lại */
+const keLai=()=>setTimeout(()=>{const s=all[cur];if(PAGES[cur-1]&&s.classList.contains('kin')&&!dangKe&&!docCho&&!docT0())chayClip()},700);
+const docT0=()=>TTS&&speechSynthesis.speaking||!au.paused&&!!auQ.length;
+document.addEventListener('click',ev=>{if(ev.isTrusted)keLai()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(dangKe)hush()}else keLai()});
+/* máy chặn tiếng khi chưa chạm: dừng, hiện nút ▶ lớn, chạm là kể từ đầu */
+function choCham(){const f=canhCua(all[cur]);hush();if(!f)return;f.insertAdjacentHTML('beforeend','<button class="bam" type="button" aria-label="Nghe truyện"><span aria-hidden="true">▶</span></button>');f.querySelector('.bam').onclick=ev=>{ev.stopPropagation();chayClip()}}
 nextB.addEventListener('click',ev=>{ /* chưa chọn đúng thì chưa đi tiếp; muốn bỏ qua thì bấm chấm tròn hoặc vuốt */
   const i=cur-1,sec=all[cur];if(!PAGES[i]||st.solved.includes(i))return;
-  ev.stopImmediatePropagation();const t=(hush(),clipT);sec.querySelectorAll('.opt:not(:disabled)').forEach(wobble);
+  ev.stopImmediatePropagation();if(sec.classList.contains('kin')||sec.classList.contains('cho')){if(!dangKe)chayClip();return}const t=(hush(),clipT);sec.querySelectorAll('.opt:not(:disabled)').forEach(wobble);
   sec.querySelector('.fb').textContent='Chọn đúng để xem tiếp nhé!';noi(null,'Con chọn đúng để xem tiếp nhé!').then(()=>t);
 },true);
-PAGES.forEach((_,i)=>{if(st.solved.includes(i))canhVui(i,true)});
-document.getElementById('again').addEventListener('click',()=>{PAGES.forEach((_,i)=>canhVui(i,false));khoaTiep()});
+PAGES.forEach((_,i)=>all[i+1].classList.add('kin'));
+document.getElementById('again').addEventListener('click',()=>{PAGES.forEach((_,i)=>{canhVui(i,false);all[i+1].classList.add('kin')});khoaTiep()});
 /* mở trang nào thì tự đọc câu hỏi trang đó; tắt loa thì thôi */
 let docCho=false,daCham=!!window.MBJ_CHAM;
 const nutDoc=()=>{const p=cur>0&&PAGES[cur-1]&&all[cur];return p?p.querySelector('.say[data-sayen]')||p.querySelector('.say'):null};
@@ -1031,7 +1054,7 @@ function docNgay(){if(!speakBtn)chayClip()}
 function tuDoc(){clearTimeout(docT);boCho();khoaTiep();const b=nutDoc();if(!b)return;
   docT=setTimeout(()=>{docNgay();if(daCham||!sound)return;
     /* chưa chạm lần nào: máy có thể chặn tiếng, nếu im thì chờ chạm */
-    docT=setTimeout(()=>{if(auQ.length||!au.paused||TTS&&speechSynthesis.speaking)return;docCho=true;b.classList.add('cho')},1900)},450)}
+    docT=setTimeout(()=>{if(auQ.length||!au.paused||TTS&&speechSynthesis.speaking)return;choCham();docCho=true;b.classList.add('cho')},1900)},450)}
 document.addEventListener('click',ev=>{if(!ev.isTrusted)return;
   if(!daCham){daCham=true;if(TTS&&!speechSynthesis.speaking)try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
   if(docCho){boCho();if(!ev.target.closest('button,a,.b[data-k],.opt,[data-go]'))docNgay()}
